@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="ItemArmorChest" load_steps=4 format=3 uid="uid://b5aghi63tib02"]
+[gd_resource type="Resource" script_class="ItemArmorChest" format=3 uid="uid://b5aghi63tib02"]
 
 [ext_resource type="Texture2D" uid="uid://te680n4o254u" path="res://items/vanity/empty/naked.png" id="1_1jc08"]
-[ext_resource type="Script" path="res://item_resources/item_classes/ItemArmorChest.gd" id="1_xkn3u"]
+[ext_resource type="Script" uid="uid://ctg6rkea1x3nl" path="res://item_resources/item_classes/ItemArmorChest.gd" id="1_xkn3u"]
 [ext_resource type="Texture2D" uid="uid://dhj4lc5dnd4lt" path="res://items/vanity/empty/nakedBody.png" id="3_1mik0"]
 
 [resource]
@@ -9,10 +9,7 @@ script = ExtResource("1_xkn3u")
 defense = 0
 armorTexture = ExtResource("1_1jc08")
 itemName = "Naked Shirt"
-subtext = ""
-desc = "used to visually remove armor
+desc = "Used to visually remove armor
 "
 texture = ExtResource("3_1mik0")
 maxStackSize = 1
-clickToUse = false
-infiniteReach = false

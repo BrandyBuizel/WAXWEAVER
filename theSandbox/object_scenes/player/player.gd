@@ -19,7 +19,7 @@ class_name Player
 var rotated = 0
 var rotationDelayTicks = 0
 
-var gravity = 1000
+var gravity = 500
 
 var previousChunk = Vector2.ZERO
 

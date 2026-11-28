@@ -15,4 +15,3 @@ func brap():
 		$backgroundLayer.modulate.a = 0.5
 	else:
 		$backgroundLayer.modulate = Color(0.369,0.812,1.0,0.082)
-

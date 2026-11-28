@@ -7,7 +7,11 @@ var type :String = "normal"
 
 var tick = 0
 
-var flashSpeed = 0.1
+var curTick: int = 0
+var modulation: float = 0
+var modulation2: float = 0.25
+
+var flashSpeed: float = 0.1
 
 func _ready():
 	rotation = GlobalRef.camera.rotation
@@ -28,7 +32,7 @@ func _ready():
 			flashSpeed = 1.0
 			z_index += 1
 	
-	await get_tree().create_timer(0.5).timeout
+	await get_tree().create_timer(1).timeout
 	queue_free()
 
 func _process(delta):
@@ -38,6 +42,8 @@ func _process(delta):
 	var l = 1 - pow(2, ( -delta/0.03803 ) )
 	velocity = lerp(velocity,Vector2.ZERO,l)
 	
-	modulate.a = 0.5 + (sin(tick * flashSpeed) * 0.25)
+	if curTick>40:
+		modulation += 0.01
+		modulation2 -= 0.005
+	modulate.a = 0.5 - modulation + (sin(tick * flashSpeed) * modulation2)
 	
-

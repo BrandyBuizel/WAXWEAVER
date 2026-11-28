@@ -1,7 +1,7 @@
-[gd_scene load_steps=9 format=3 uid="uid://bhm2hwrbyr14h"]
+[gd_scene format=3 uid="uid://bhm2hwrbyr14h"]
 
 [ext_resource type="Texture2D" uid="uid://mwjxc6goor4m" path="res://items/blocks/natural/dirt.png" id="1_38qci"]
-[ext_resource type="Script" path="res://object_scenes/ground_item/ground_item.gd" id="1_vgw6l"]
+[ext_resource type="Script" uid="uid://dirptpa4ba4rl" path="res://object_scenes/ground_item/ground_item.gd" id="1_vgw6l"]
 [ext_resource type="Material" uid="uid://hml1020mcabx" path="res://object_scenes/ground_item/groundItemOutlineShader.tres" id="3_tijq4"]
 [ext_resource type="Material" uid="uid://bgt1d2rew6mm5" path="res://object_scenes/ground_item/tintItemShader.tres" id="4_h5b80"]
 [ext_resource type="PackedScene" uid="uid://dbdj5a5aqufqf" path="res://object_scenes/entity/components/floor_detector.tscn" id="5_ji8vt"]
@@ -14,7 +14,7 @@ radius = 9.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_vmqcq"]
 radius = 3.0
 
-[node name="GroundItem" type="CharacterBody2D"]
+[node name="GroundItem" type="CharacterBody2D" unique_id=1261494958]
 collision_layer = 4
 collision_mask = 49
 floor_stop_on_slope = false
@@ -22,39 +22,39 @@ platform_on_leave = 2
 platform_floor_layers = 0
 script = ExtResource("1_vgw6l")
 
-[node name="stack" type="Area2D" parent="."]
+[node name="stack" type="Area2D" parent="." unique_id=1113738862]
 collision_layer = 0
 collision_mask = 4
 monitorable = false
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="stack"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="stack" unique_id=1235642524]
 shape = SubResource("CircleShape2D_husnc")
 
-[node name="Area2D" type="Area2D" parent="."]
+[node name="Area2D" type="Area2D" parent="." unique_id=1870346828]
 collision_layer = 0
 collision_mask = 16386
 monitorable = false
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=384076896]
 shape = SubResource("CircleShape2D_tnyss")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1295142385]
 shape = SubResource("CircleShape2D_vmqcq")
 
-[node name="textureRoot" type="Node2D" parent="."]
+[node name="textureRoot" type="Node2D" parent="." unique_id=224780893]
 
-[node name="back" type="Sprite2D" parent="textureRoot"]
+[node name="back" type="Sprite2D" parent="textureRoot" unique_id=471261847]
 modulate = Color(0.415686, 0.415686, 0.678431, 1)
 show_behind_parent = true
 position = Vector2(-1, 1)
 texture = ExtResource("1_38qci")
 
-[node name="texture" type="Sprite2D" parent="textureRoot"]
+[node name="texture" type="Sprite2D" parent="textureRoot" unique_id=815837046]
 clip_children = 2
 material = ExtResource("3_tijq4")
 texture = ExtResource("1_38qci")
 
-[node name="tint" type="ColorRect" parent="textureRoot/texture"]
+[node name="tint" type="ColorRect" parent="textureRoot/texture" unique_id=1209650323]
 material = ExtResource("4_h5b80")
 offset_left = -5.0
 offset_top = -8.0
@@ -63,11 +63,11 @@ offset_bottom = 8.0
 mouse_filter = 2
 color = Color(0.227451, 0.0470588, 0.207843, 0)
 
-[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1864795109]
 position = Vector2(-4.76837e-07, -4.76837e-07)
-rect = Rect2(-32, -32, 64, 64)
+rect = Rect2(-70, -70, 140, 140)
 
-[node name="FloorDetector" parent="." instance=ExtResource("5_ji8vt")]
+[node name="FloorDetector" parent="." unique_id=1491430993 instance=ExtResource("5_ji8vt")]
 
 [connection signal="body_entered" from="stack" to="." method="_on_stack_body_entered"]
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
