@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://btuok63qm5xgd"
-path="res://.godot/imported/spr.png-d7b41e3a3b2365a91eae318079659602.ctex"
+uid="uid://nya0jvihtm48"
+path="res://.godot/imported/fly3.png-000c4a2caa699365d3dbb608bcf9ddc1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://object_scenes/entity/enemy_scenes/evilBird/spr.png"
-dest_files=["res://.godot/imported/spr.png-d7b41e3a3b2365a91eae318079659602.ctex"]
+source_file="res://object_scenes/entity/enemy_scenes/evilBird/fly3.png"
+dest_files=["res://.godot/imported/fly3.png-000c4a2caa699365d3dbb608bcf9ddc1.ctex"]
 
 [params]
 

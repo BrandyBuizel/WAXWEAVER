@@ -1,24 +1,22 @@
-[gd_scene load_steps=12 format=3 uid="uid://id5vhltbu4de"]
+[gd_scene format=3 uid="uid://id5vhltbu4de"]
 
-[ext_resource type="Script" path="res://object_scenes/entity/enemy_scenes/firefly/firefly.gd" id="1_enuet"]
+[ext_resource type="Script" uid="uid://c3y8y6oaa41em" path="res://object_scenes/entity/enemy_scenes/firefly/firefly.gd" id="1_enuet"]
 [ext_resource type="PackedScene" uid="uid://meikam2oyy13" path="res://object_scenes/entity/components/health_component.tscn" id="2_5j4s5"]
-[ext_resource type="Script" path="res://object_scenes/specialResource/lootTables/LootTable.gd" id="3_wpxss"]
+[ext_resource type="Script" uid="uid://bsqkusqbdik1c" path="res://object_scenes/specialResource/lootTables/LootTable.gd" id="3_wpxss"]
 [ext_resource type="PackedScene" uid="uid://84sah16y8gwq" path="res://object_scenes/entity/components/delete_me_outside_of_chunk.tscn" id="3_ypvk5"]
 [ext_resource type="PackedScene" uid="uid://c05kukkqfrg40" path="res://object_scenes/entity/components/hitbox.tscn" id="4_kdmkk"]
-[ext_resource type="Script" path="res://object_scenes/specialResource/lootTables/RollableItem.gd" id="4_lpus1"]
+[ext_resource type="Script" uid="uid://le0x1mddfbgt" path="res://object_scenes/specialResource/lootTables/RollableItem.gd" id="4_lpus1"]
 [ext_resource type="Texture2D" uid="uid://c6s1ca7qi2sf7" path="res://object_scenes/entity/enemy_scenes/firefly/spr.png" id="5_i88w3"]
+[ext_resource type="Texture2D" uid="uid://phgw23m24vp7" path="res://object_scenes/entity/enemy_scenes/firefly/spr2.png" id="8_tllos"]
 
 [sub_resource type="Resource" id="Resource_sqiys"]
 script = ExtResource("4_lpus1")
 id = 3125
-amountMin = 1
-amountMax = 1
 weight = 333
 
 [sub_resource type="Resource" id="Resource_jmug5"]
 script = ExtResource("3_wpxss")
 rollType = 2
-rollCount = 1
 table = Array[ExtResource("4_lpus1")]([SubResource("Resource_sqiys")])
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_41jnv"]
@@ -27,38 +25,58 @@ radius = 5.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_lt0bf"]
 radius = 3.0
 
-[node name="firefly" type="CharacterBody2D" node_paths=PackedStringArray("groundCast", "airCast", "HC", "healthComp")]
+[sub_resource type="SpriteFrames" id="SpriteFrames_4kxuq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_i88w3")
+}],
+"loop": 1,
+"name": &"lit",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_tllos")
+}],
+"loop": 1,
+"name": &"unlit",
+"speed": 5.0
+}]
+
+[node name="firefly" type="CharacterBody2D" unique_id=1723642813 node_paths=PackedStringArray("groundCast", "airCast", "HC", "healthComp")]
 collision_layer = 128
 collision_mask = 17
 script = ExtResource("1_enuet")
 groundCast = NodePath("groundCast")
 airCast = NodePath("groundCast2")
 HC = NodePath("HealthComponent")
-creatureSlots = 1
+creatureSlots = 2
 passive = true
 healthComp = NodePath("HealthComponent")
 
-[node name="HealthComponent" parent="." instance=ExtResource("2_5j4s5")]
+[node name="HealthComponent" parent="." unique_id=31498015 instance=ExtResource("2_5j4s5")]
 maxHealth = 1
 loottable = SubResource("Resource_jmug5")
 
-[node name="DeleteMeOutsideOfChunk" parent="." instance=ExtResource("3_ypvk5")]
+[node name="DeleteMeOutsideOfChunk" parent="." unique_id=1917462085 instance=ExtResource("3_ypvk5")]
 
-[node name="Hitbox" parent="." node_paths=PackedStringArray("healthComponent", "colliderShape") instance=ExtResource("4_kdmkk")]
+[node name="Hitbox" parent="." unique_id=1176855435 node_paths=PackedStringArray("healthComponent", "colliderShape") instance=ExtResource("4_kdmkk")]
 healthComponent = NodePath("../HealthComponent")
 colliderShape = NodePath("CollisionShape2D")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1689858845]
 shape = SubResource("CircleShape2D_41jnv")
 
-[node name="Spr" type="Sprite2D" parent="."]
-texture = ExtResource("5_i88w3")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1283041803]
 shape = SubResource("CircleShape2D_lt0bf")
 
-[node name="groundCast" type="RayCast2D" parent="."]
+[node name="groundCast" type="RayCast2D" parent="." unique_id=1558278782]
 target_position = Vector2(0, 64)
 
-[node name="groundCast2" type="RayCast2D" parent="."]
+[node name="groundCast2" type="RayCast2D" parent="." unique_id=119232283]
 target_position = Vector2(0, 20)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=57055704]
+sprite_frames = SubResource("SpriteFrames_4kxuq")
+animation = &"unlit"

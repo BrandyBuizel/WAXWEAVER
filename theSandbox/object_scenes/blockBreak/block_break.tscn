@@ -26,14 +26,16 @@ modulate = Color(0.568627, 0.568627, 0.729412, 1)
 texture = ExtResource("3_3nge0")
 
 [node name="particles" type="CPUParticles2D" parent="." unique_id=511933280]
+position = Vector2(0, -3)
 amount = 10
 texture = ExtResource("4_m60a3")
-lifetime = 0.4
+lifetime = 0.52
 preprocess = 0.5
+speed_scale = 1.44
 fixed_fps = 30
-direction = Vector2(0, -1)
+direction = Vector2(0, 0)
 spread = 180.0
-gravity = Vector2(0, 0)
+gravity = Vector2(0, 50)
 initial_velocity_min = 22.6
 initial_velocity_max = 35.25
 damping_min = 68.8

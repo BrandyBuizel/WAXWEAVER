@@ -1,9 +1,10 @@
-[gd_scene load_steps=8 format=3 uid="uid://x0e1twxlt6d5"]
+[gd_scene format=3 uid="uid://x0e1twxlt6d5"]
 
-[ext_resource type="Script" path="res://object_scenes/entity/enemy_scenes/playerArrow/player_arrow.gd" id="1_ww77b"]
+[ext_resource type="Script" uid="uid://bvbmdkp4d3qep" path="res://object_scenes/entity/enemy_scenes/playerArrow/player_arrow.gd" id="1_ww77b"]
 [ext_resource type="Texture2D" uid="uid://cqtkayy2cs3q3" path="res://items/weapons/arrows/arrow.png" id="2_qm4ss"]
 [ext_resource type="PackedScene" uid="uid://8jw6pruiu3cf" path="res://object_scenes/entity/components/hurtbox.tscn" id="3_3h174"]
 [ext_resource type="PackedScene" uid="uid://84sah16y8gwq" path="res://object_scenes/entity/components/delete_me_outside_of_chunk.tscn" id="4_dr1do"]
+[ext_resource type="PackedScene" uid="uid://b4jffwp5ds3p" path="res://object_scenes/specialResource/statusEffects/effectParticles/burningPartDumb.tscn" id="5_wpy56"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_kj11q"]
 radius = 1.0
@@ -14,45 +15,48 @@ size = Vector2(17, 16)
 [sub_resource type="CircleShape2D" id="CircleShape2D_a7ctw"]
 radius = 8.0
 
-[node name="PlayerArrow" type="CharacterBody2D"]
+[node name="PlayerArrow" type="CharacterBody2D" unique_id=286839167]
 collision_layer = 128
 script = ExtResource("1_ww77b")
 creatureSlots = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1121251586]
 shape = SubResource("CircleShape2D_kj11q")
 
-[node name="DeleteMeOutsideOfChunk" parent="." instance=ExtResource("4_dr1do")]
+[node name="DeleteMeOutsideOfChunk" parent="." unique_id=202021692 instance=ExtResource("4_dr1do")]
 
-[node name="axis" type="Node2D" parent="."]
+[node name="axis" type="Node2D" parent="." unique_id=233175469]
 
-[node name="Arrow" type="Sprite2D" parent="axis"]
+[node name="Arrow" type="Sprite2D" parent="axis" unique_id=1517635548]
 position = Vector2(3.34601, 0.0505257)
 rotation = 1.5708
 texture = ExtResource("2_qm4ss")
 offset = Vector2(-0.0505136, 3.34601)
 
-[node name="Hurtbox" parent="axis" instance=ExtResource("3_3h174")]
+[node name="Hurtbox" parent="axis" unique_id=892129807 instance=ExtResource("3_3h174")]
 position = Vector2(-10, 0)
 enemyBox = false
 damage = 3
 damageType = 1
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="axis/Hurtbox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="axis/Hurtbox" unique_id=391270708]
 position = Vector2(8, 0)
 shape = SubResource("RectangleShape2D_janed")
 
-[node name="RayCast2D" type="RayCast2D" parent="axis"]
+[node name="RayCast2D" type="RayCast2D" parent="axis" unique_id=1949326314]
 target_position = Vector2(9, 0)
 hit_from_inside = true
 
-[node name="Area2D" type="Area2D" parent="."]
+[node name="Area2D" type="Area2D" parent="." unique_id=1846984267]
 collision_layer = 0
 collision_mask = 2
 monitorable = false
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=547289070]
 shape = SubResource("CircleShape2D_a7ctw")
+
+[node name="BurningPart" parent="." unique_id=991544947 instance=ExtResource("5_wpy56")]
+visible = false
 
 [connection signal="hitsomething" from="axis/Hurtbox" to="." method="_on_hurtbox_hitsomething"]
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

@@ -9,7 +9,7 @@ var money :int = -1
 
 var maxLife :float = 3
 
-var randRot :float = randf_range(0, 0.4)
+var randRot :float = randi_range(1, 5)*0.1
 
 var curTick: int = 0
 var modulation: float = 0
@@ -43,7 +43,7 @@ func _process(delta):
 	position += velocity * 60 * delta
 	curTick += 1
 	
-	if rotation > 0:
+	if rotation > GlobalRef.camera.rotation:
 		rotation -= randRot*0.1
 	
 	if curTick>40:

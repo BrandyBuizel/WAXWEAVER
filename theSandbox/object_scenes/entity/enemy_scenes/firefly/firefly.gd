@@ -6,10 +6,25 @@ extends Enemy
 
 var tick :float= 0
 
+var iTick : int = 0
+
+var light:bool = true
+
 var targetX :float= 0
 var targetY :float= -1
 
 func _process(delta):
+	iTick+=1
+	if iTick == (30) && light == true:
+		setLight(0.0)
+		$AnimatedSprite2D.play("unlit")
+		light = false
+	if iTick == (60) && light == false:
+		setLight(1.0)
+		$AnimatedSprite2D.play("lit")
+		light = true
+		iTick = 0
+	
 	var vel = getVelocity()
 	
 	if tick > 0.016:
@@ -41,4 +56,4 @@ func _process(delta):
 	if getWater() > 0.5:
 		HC.damage(1)
 	
-	setLight(1.0)
+	
