@@ -1,13 +1,43 @@
-># waxweaver
->this is the source code for waxweaver<br/>
->it uses c++ gdextension, so it must be opened in godot 4.2 or it won't work<br/>
->just the "theSandbox" folder is required if you would like to open the project<br/>
->"src" contains the c++ code which pertains to blocks and world generation and other intensive stuff<br/>
->you'll have to figure out how to compile the c++ code yourself if you'd like to play around with that stuff<br/>
->
->I NEVER GAVE THIS A LISCENSE SO UHH
->basically do whatever the hell u want with the code just no commercial use. I never made money off of waxweaver so neither can you !
----
-_[README.md](README.md) otherwise left untouched, but we now have a [AGPL-3.0 license](LICENSE) from December 28th 2025 onward._
+# WAXWEAVER [community edition]
+![waxweaver](https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3599070/extras/444bcc1631004be78059731eb4e44089.avif?t=1766893565)
 
-**bless [@kaiakairos](https://github.com/kaiakairos) for open-sourcing their code; you can [play free on steam](https://store.steampowered.com/app/3599070/waxweaver/) / [donate to kaia on itch.io](https://kaiakairos.itch.io/waxweaver)**
+## Table of Contents
+
+* [How to Build](#how-to-build)
+* [Intro to Modding](MODDING.md)
+* [Ways to Contribute](CONTRIBUTING.md)
+
+*Feel free to ask questions in our community **[Discord Server](https://discord.gg/ZpERRbpwrP)** <3*
+
+## How to Build
+
+open terminal in the `waxweaver` folder and type in the following commands in order:
+
+```bash
+git submodule add -b 4.2 https://github.com/godotengine/godot-cpp
+cd godot-cpp
+git submodule update --init
+```
+
+**Note that ```scons``` requires [Python](https://www.python.org/downloads/)!**
+
+* Windows: `scons platform=windows`
+* Linux: `scons platform=Linux`
+* macOS: `scons platform=macos`
+
+### GET EXTENSION API:
+`godot-cpp/gdextension/extension_api.json` is the magic file!
+
+#### For Windows:
+
+```bash
+scons platform=windows custom_api_file=godot-cpp/gdextension/extension_api.json
+```
+
+#### For macOS:
+
+```bash
+scons platform=macos arch=arm64 generate_bundle=yes custom_api_file=godot-cpp/gdextension/extension_api.json
+```
+
+### Ways to Contribute: [Report Bugs / Crashes](CONTRIBUTING.md#report-bugs-crashes) • [Improve the Documentation](CONTRIBUTING.md#improve-the-documentation) • [Submit Pull Requests](CONTRIBUTING.md#submit-pull-requests)
