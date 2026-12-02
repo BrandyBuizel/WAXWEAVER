@@ -3,7 +3,7 @@
 
 ## Table of Contents
 
-* [How to Build](#how-tp-build)
+* [How to Build](#how-to-build)
 * [Intro to Modding](MODDING.md)
 * [Ways to Contribute](CONTRIBUTING.md)
 

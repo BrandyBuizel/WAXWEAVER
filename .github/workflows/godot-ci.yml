@@ -1,5 +1,8 @@
 name: "godot-ci export"
-on: push
+on:
+  push:
+    branches:
+      - master
 
 env:
   GODOT_VERSION: 4.7
@@ -23,10 +26,12 @@ jobs:
           mkdir -v -p ~/.config/
           mv /root/.config/godot ~/.config/godot
           mv /root/.local/share/godot/export_templates/${GODOT_VERSION}.stable ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+      - name: Import project
+        run: godot --headless --editor --path "$PROJECT_PATH" --quit
       - name: Windows Build
         run: |
           mkdir -v -p builds/windows
-          EXPORT_DIR="$(readlink -f Builds)"
+          EXPORT_DIR="$(readlink -f builds)"
           cd $PROJECT_PATH
           godot --headless --verbose --export-release "Windows Desktop" "$EXPORT_DIR/windows/$EXPORT_NAME.exe"
       - name: Upload Artifact
@@ -35,31 +40,60 @@ jobs:
           name: windows
           path: builds/windows
 
-  # export-linux:
-  #   name: Linux Export
-  #   runs-on: ubuntu-24.04  # Use 24.04 with godot 4
-  #   container:
-  #     image: barichello/godot-ci:4.7
-  #   steps:
-  #     - name: Checkout
-  #       uses: actions/checkout@v4
-  #       with:
-  #         lfs: true
-  #     - name: Setup
-  #       run: |
-  #         mkdir -v -p ~/.local/share/godot/export_templates/
-  #         mv /root/.local/share/godot/export_templates/${GODOT_VERSION}.stable ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
-  #     - name: Linux Build
-  #       run: |
-  #         mkdir -v -p builds/linux
-  #         EXPORT_DIR="$(readlink -f build)"
-  #         cd $PROJECT_PATH
-  #         godot --headless --verbose --export-release "Linux/X11" "$EXPORT_DIR/linux/$EXPORT_NAME.x86_64"
-  #     - name: Upload Artifact
-  #       uses: actions/upload-artifact@v4
-  #       with:
-  #         name: linux
-  #         path: builds/linux
+  export-linux:
+    name: Linux Export (${{ matrix.architecture }})
+    runs-on: ubuntu-24.04  # Use 24.04 with godot 4
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - architecture: x86_64
+            preset: Linux
+          - architecture: arm64
+            preset: Linux ARM64
+    container:
+      image: barichello/godot-ci:4.7
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+          submodules: recursive
+      - name: Setup
+        run: |
+          mkdir -v -p ~/.local/share/godot/export_templates/
+          mv /root/.local/share/godot/export_templates/${GODOT_VERSION}.stable ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+      - name: Install Linux build tools
+        run: apt-get update && apt-get install -y build-essential scons g++-aarch64-linux-gnu
+      - name: Build Linux extension
+        env:
+          ARCHITECTURE: ${{ matrix.architecture }}
+        run: |
+          if [ "$ARCHITECTURE" = "arm64" ]; then
+            export LINUX_CC=aarch64-linux-gnu-gcc
+            export LINUX_CXX=aarch64-linux-gnu-g++
+          fi
+          scons platform=linux target=template_release arch="$ARCHITECTURE" \
+            custom_api_file=godot-cpp/gdextension/extension_api.json
+          EXTENSION="theSandbox/bin/libgdexample.linux.template_release.${ARCHITECTURE}.so"
+          test -f "$EXTENSION"
+          case "$ARCHITECTURE" in
+            arm64) readelf -h "$EXTENSION" | grep -Eq 'Machine:.*AArch64' ;;
+            x86_64) readelf -h "$EXTENSION" | grep -Eq 'Machine:.*X86-64' ;;
+          esac
+      - name: Import project
+        run: godot --headless --editor --path "$PROJECT_PATH" --quit
+      - name: Linux Build
+        run: |
+          mkdir -v -p "builds/linux/${{ matrix.architecture }}"
+          EXPORT_DIR="$(readlink -f builds)"
+          cd $PROJECT_PATH
+          godot --headless --verbose --export-release "${{ matrix.preset }}" "$EXPORT_DIR/linux/${{ matrix.architecture }}/$EXPORT_NAME.${{ matrix.architecture }}"
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-${{ matrix.architecture }}
+          path: builds/linux/${{ matrix.architecture }}
 
   export-web:
     name: Web Export
@@ -75,10 +109,12 @@ jobs:
         run: |
           mkdir -v -p ~/.local/share/godot/export_templates/
           mv /root/.local/share/godot/export_templates/${GODOT_VERSION}.stable ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+      - name: Import project
+        run: godot --headless --editor --path "$PROJECT_PATH" --quit
       - name: Web Build
         run: |
           mkdir -v -p builds/web
-          EXPORT_DIR="$(readlink -f Builds)"
+          EXPORT_DIR="$(readlink -f builds)"
           cd $PROJECT_PATH
           godot --headless --verbose --export-release "Web" "$EXPORT_DIR/web/index.html"
       - name: Upload Artifact
@@ -109,10 +145,12 @@ jobs:
         run: |
           mkdir -v -p ~/.local/share/godot/export_templates/
           mv /root/.local/share/godot/export_templates/${GODOT_VERSION}.stable ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+      - name: Import project
+        run: godot --headless --editor --path "$PROJECT_PATH" --quit
       - name: Mac Build
         run: |
           mkdir -v -p builds/mac
-          EXPORT_DIR="$(readlink -f Builds)"
+          EXPORT_DIR="$(readlink -f builds)"
           cd $PROJECT_PATH
           godot --headless --verbose --export-release "macOS" "$EXPORT_DIR/mac/$EXPORT_NAME.zip"
       - name: Upload Artifact
