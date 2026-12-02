@@ -6,6 +6,7 @@ class_name Player
 @onready var sprite = $PlayerLayers
 @onready var animationPlayer = $AnimationPlayer
 @onready var cameraOrigin = $CameraOrigin
+@onready var mouseIcon: Sprite2D = $rightClicker/MouseIcon
 
 @onready var shipDEBUG = preload("res://world_scenes/ship/ship.tscn")
 
@@ -51,6 +52,7 @@ var lastTileItemUsedOn := Vector2(-10,-10)
 
 var noClip = false
 var noClipSpeed = 200
+var _system_cursor_fallback_active := false
 
 var tick = 0
 var blinkTick :float= 0.0
@@ -124,7 +126,10 @@ func _ready():
 	healthComponent.health = GlobalRef.savedHealth
 	PlayerData.emit_signal("updateHealth")
 	
-	Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
+	if _has_cursor_texture(mouseIcon):
+		Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
+	else:
+		_use_system_cursor_fallback(mouseIcon)
 	
 	if healthComponent.health == 0 and Saving.worldType == 1:
 		dieAndRespawn() # for hardcore mode
@@ -132,6 +137,8 @@ func _ready():
 	Network.connect("updatePlayerList",newPlayerJoined)
 
 func _process(delta):
+	if not _has_cursor_texture(mouseIcon) or not mouseIcon.is_visible_in_tree():
+		_use_system_cursor_fallback(mouseIcon)
 	
 	tick+=1
 	
@@ -220,6 +227,18 @@ func _process(delta):
 			if invPacketTick > 25.0:
 				Network.send_p2p_packet(Network.lobby_host,{"packetType":"inventory","data":PlayerData.inventory},2)
 				invPacketTick = 0.0
+
+func _has_cursor_texture(cursor: Sprite2D) -> bool:
+	return is_instance_valid(cursor) and cursor.is_visible_in_tree() and cursor.texture != null and cursor.texture.get_width() > 0 and cursor.texture.get_height() > 0
+
+func _use_system_cursor_fallback(cursor: Sprite2D) -> void:
+	if is_instance_valid(cursor):
+		# 98% of the time
+		cursor.hide()
+	if not _system_cursor_fallback_active:
+		Input.set_custom_mouse_cursor(null)
+		_system_cursor_fallback_active = true
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	
 ######################################################################
 ############################## MOVEMENT ##############################
