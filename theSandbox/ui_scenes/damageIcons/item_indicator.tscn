@@ -1,6 +1,6 @@
-[gd_scene load_steps=4 format=3 uid="uid://cph0hhf8uc43d"]
+[gd_scene format=3 uid="uid://cph0hhf8uc43d"]
 
-[ext_resource type="Script" path="res://ui_scenes/damageIcons/item_indicator.gd" id="1_hfyta"]
+[ext_resource type="Script" uid="uid://cuj3r6u2mqmxx" path="res://ui_scenes/damageIcons/item_indicator.gd" id="1_hfyta"]
 [ext_resource type="FontFile" uid="uid://c3vw44vws5n61" path="res://zeeg/font/I-pixel-u.ttf" id="2_03ebh"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_57i4o"]
@@ -9,13 +9,13 @@ font_size = 8
 outline_size = 3
 outline_color = Color(0, 0, 0, 1)
 
-[node name="itemIndicator" type="Node2D"]
+[node name="itemIndicator" type="Node2D" unique_id=1852975458]
 modulate = Color(1, 1, 1, 0.392157)
 visibility_layer = 64
 z_index = 2000
 script = ExtResource("1_hfyta")
 
-[node name="Label" type="Label" parent="."]
+[node name="Label" type="Label" parent="." unique_id=957902549]
 offset_left = -50.0
 offset_top = -14.0
 offset_right = 50.0

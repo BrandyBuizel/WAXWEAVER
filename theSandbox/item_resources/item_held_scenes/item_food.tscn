@@ -1,35 +1,35 @@
-[gd_scene load_steps=5 format=3 uid="uid://dlew7jxmmutj7"]
+[gd_scene format=3 uid="uid://dlew7jxmmutj7"]
 
 [ext_resource type="Texture2D" uid="uid://33qpomexvcha" path="res://items/food/potatoBaked.png" id="1_6jra8"]
-[ext_resource type="Script" path="res://item_resources/item_held_scenes/item_food.gd" id="1_eso0p"]
+[ext_resource type="Script" uid="uid://baqsfhbw5uwun" path="res://item_resources/item_held_scenes/item_food.gd" id="1_eso0p"]
 [ext_resource type="Texture2D" uid="uid://bbhygnshkya87" path="res://object_scenes/player/hand.png" id="2_1wkdc"]
 
 [sub_resource type="Curve" id="Curve_7ldc0"]
-max_value = 2.0
+_limits = [0.0, 2.0, 0.0, 1.0]
 _data = [Vector2(0, 2), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 2
 
-[node name="item_food" type="Node2D" node_paths=PackedStringArray("sprite", "handSprite")]
+[node name="item_food" type="Node2D" unique_id=1365253855 node_paths=PackedStringArray("sprite", "handSprite")]
 script = ExtResource("1_eso0p")
 sprite = NodePath("origin/foodSprite")
 handSprite = NodePath("origin/handSprite")
 
-[node name="origin" type="Node2D" parent="."]
+[node name="origin" type="Node2D" parent="." unique_id=888405559]
 position = Vector2(2, 1)
 
-[node name="foodSprite" type="Sprite2D" parent="origin"]
+[node name="foodSprite" type="Sprite2D" parent="origin" unique_id=610913689]
 position = Vector2(3, -7)
 texture = ExtResource("1_6jra8")
 centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 8, 8)
 
-[node name="handSprite" type="Sprite2D" parent="origin"]
+[node name="handSprite" type="Sprite2D" parent="origin" unique_id=1126401163]
 modulate = Color(1, 0.784314, 0.333333, 1)
 position = Vector2(3, -1)
 texture = ExtResource("2_1wkdc")
 
-[node name="CPUParticles2D" type="CPUParticles2D" parent="origin"]
+[node name="CPUParticles2D" type="CPUParticles2D" parent="origin" unique_id=2068337706]
 position = Vector2(4, -2)
 amount = 2
 lifetime = 0.4

@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="CraftingRecipe" load_steps=5 format=3 uid="uid://cpdhkelpjqhjo"]
+[gd_resource type="Resource" script_class="CraftingRecipe" format=3 uid="uid://cpdhkelpjqhjo"]
 
-[ext_resource type="Script" path="res://item_resources/crafting/CraftingIngredient.gd" id="1_3j1s8"]
-[ext_resource type="Script" path="res://item_resources/crafting/CraftingRecipe.gd" id="2_y2bq4"]
+[ext_resource type="Script" uid="uid://bck0b4ekg0ttv" path="res://item_resources/crafting/CraftingIngredient.gd" id="1_3j1s8"]
+[ext_resource type="Script" uid="uid://dysud8qtkgqvl" path="res://item_resources/crafting/CraftingRecipe.gd" id="2_y2bq4"]
 
 [sub_resource type="Resource" id="Resource_n3n8r"]
 script = ExtResource("1_3j1s8")
@@ -11,13 +11,10 @@ amount = 8
 [sub_resource type="Resource" id="Resource_r8uei"]
 script = ExtResource("1_3j1s8")
 ingredient = 3059
-amount = 1
 
 [resource]
 script = ExtResource("2_y2bq4")
 itemToCraft = 3046
 amountToCraft = 8
 ingredients = Array[ExtResource("1_3j1s8")]([SubResource("Resource_n3n8r"), SubResource("Resource_r8uei")])
-requiresStation = true
 station = 20
-recipieType = 0

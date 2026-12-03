@@ -132,8 +132,25 @@ func _ready():
 	Network.connect("updatePlayerList",newPlayerJoined)
 
 func _process(delta):
-	
 	tick+=1
+	
+	#### rough animations
+	
+	var movementAngle: float = 0.08
+	
+	var jumpStretch: float = 0.2
+	
+	if Input.is_action_pressed("move_left") && !$wallCheck/RayCast2D.is_colliding(): 
+		$PlayerLayers.rotation += -movementAngle
+	if Input.is_action_pressed("move_right") && !$wallCheck/RayCast2D.is_colliding(): 
+		$PlayerLayers.rotation += movementAngle
+	#var holdTick: int = 0
+	#if Input.is_action_just_pressed("jump"):
+		#$PlayerLayers.scale += Vector2(0,jumpStretch)
+		#holdTick += 1
+	#if Input.is_action_just_released("jump") && holdTick != 0:
+		#$PlayerLayers.scale -= Vector2(0,jumpStretch)
+		#holdTick -= 1
 	
 	$rightClicker.global_position = get_global_mouse_position()
 	
@@ -293,6 +310,8 @@ func normalMovement(delta):
 	
 	var onFloor = isOnFloor(rotSource)
 	var speed = Stats.getSpeed()
+	
+	#$PlayerLayers.rotation = speed*0.5 
 	
 	if onFloor and !wasJustOnFloorEarlierActually:
 		playFootstepSound() # landing on floor sound effect

@@ -43,7 +43,7 @@ func _process(delta):
 	position += velocity * 60 * delta
 	curTick += 1
 	
-	if rotation > GlobalRef.camera.rotation:
+	if curTick <= 10:
 		rotation -= randRot*0.1
 	
 	if curTick>40:

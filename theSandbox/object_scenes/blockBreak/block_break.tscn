@@ -22,6 +22,7 @@ z_index = -1
 script = ExtResource("1_o2xuf")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=1422187136]
+visible = false
 modulate = Color(0.568627, 0.568627, 0.729412, 1)
 texture = ExtResource("3_3nge0")
 

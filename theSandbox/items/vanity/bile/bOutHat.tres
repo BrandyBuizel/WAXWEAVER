@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemArmorHelmet" format=3 uid="uid://b88g5ad8n0v0s"]
+
+[ext_resource type="Script" uid="uid://c7s4kqishde83" path="res://item_resources/item_classes/ItemArmorHelmet.gd" id="1_1h7k1"]
+[ext_resource type="Texture2D" uid="uid://berms7bs8ka2j" path="res://items/vanity/bile/bOutHat.png" id="1_dvvpv"]
+[ext_resource type="Texture2D" uid="uid://bufy7k75b8o53" path="res://items/vanity/bile/bOutShoesHat.png" id="3_mos0a"]
+
+[resource]
+script = ExtResource("1_1h7k1")
+armorTexture = ExtResource("1_dvvpv")
+itemName = "Mystery Hat"
+texture = ExtResource("3_mos0a")
+maxStackSize = 1
+metadata/_custom_type_script = "uid://c7s4kqishde83"

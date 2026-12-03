@@ -92,6 +92,10 @@ func _process(delta):
 			
 			if canMine:
 				var breakTime = BlockData.theChunker.getBlockDictionary(blockID)["breakTime"]
+				
+				$blockTexture.modulate.r += (damage / breakTime)*0.05
+				$blockTexture.modulate.g += (damage / breakTime)*0.05
+				$blockTexture.modulate.b += (damage / breakTime)*0.05
 				texture.position.x = ((randi() % 3)-1) * (damage / breakTime)
 				texture.position.y = ((randi() % 3)-1) * (damage / breakTime)
 				texture.rotation = baseRotation + ((randi() % 3)-1) * (damage / breakTime) * 0.1
@@ -102,8 +106,8 @@ func _process(delta):
 					GlobalRef.player.lastTileItemUsedOn = Vector2(-10,-10)
 					queue_free()
 			else:
-				if cantMineSparkTick >= 0.5: # do failure spark
-					cantMineSparkTick -= 0.5
+				if cantMineSparkTick >= 0.1: # do failure spark
+					cantMineSparkTick -= 0.1
 					$spark.emitting = true
 					SoundManager.playSound("mining/mineFail",global_position,0.7,0.05)
 			

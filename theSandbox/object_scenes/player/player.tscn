@@ -13,8 +13,11 @@
 [ext_resource type="Texture2D" uid="uid://celgr5v0qm8m3" path="res://ui_scenes/mouseCursor/mouseIcon.png" id="11_k042u"]
 [ext_resource type="PackedScene" uid="uid://c05kukkqfrg40" path="res://object_scenes/entity/components/hitbox.tscn" id="12_wduni"]
 [ext_resource type="Texture2D" uid="uid://mf6pwpiprm5c" path="res://items/material/string.png" id="13_1otht"]
+[ext_resource type="Texture2D" uid="uid://cplhcq6yo7xsx" path="res://ui_scenes/mouseCursor/mouseIconL.png" id="14_6eu4y"]
 [ext_resource type="PackedScene" uid="uid://dbdj5a5aqufqf" path="res://object_scenes/entity/components/floor_detector.tscn" id="14_7njdi"]
+[ext_resource type="Texture2D" uid="uid://doaoq3qudc4t8" path="res://ui_scenes/mouseCursor/mouseIconR.png" id="15_4usup"]
 [ext_resource type="Texture2D" uid="uid://fcvg6oig8nvy" path="res://items/trinket/bubble.png" id="15_76chl"]
+[ext_resource type="Texture2D" uid="uid://mey6hpxbsj60" path="res://ui_scenes/mouseCursor/mouseIconLR.png" id="15_ygr1y"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8s1yf"]
 size = Vector2(6, 6)
@@ -258,6 +261,41 @@ point_count = 3
 offsets = PackedFloat32Array(0.135246, 1)
 colors = PackedColorArray(1, 1, 1, 1, 0, 0.8, 1, 1)
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_4kxuq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_k042u")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("14_6eu4y")
+}],
+"loop": 1,
+"name": &"lclick",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("15_ygr1y")
+}],
+"loop": 1,
+"name": &"lrclick",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("15_4usup")
+}],
+"loop": 1,
+"name": &"rclick",
+"speed": 5.0
+}]
+
 [sub_resource type="Curve" id="Curve_7pmm8"]
 _data = [Vector2(0, 0.558157), 0.0, 4.87009, 0, 0, Vector2(0.238971, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -3.50529, 0.0, 0, 0]
 point_count = 3
@@ -278,6 +316,9 @@ script = ExtResource("1_7l8c2")
 shape = SubResource("RectangleShape2D_8s1yf")
 
 [node name="HealthComponent" parent="." unique_id=35314270 instance=ExtResource("2_vteuo")]
+isPlayer = true
+
+[node name="HealthComponent" parent="HealthComponent" unique_id=1454045977 instance=ExtResource("2_vteuo")]
 isPlayer = true
 
 [node name="PlayerLayers" type="Node2D" parent="." unique_id=1917637716]
@@ -451,9 +492,10 @@ visible = false
 position = Vector2(8, -1)
 texture = ExtResource("10_bh305")
 
-[node name="MouseIcon" type="Sprite2D" parent="rightClicker" unique_id=1144663517]
+[node name="MouseIcon" type="AnimatedSprite2D" parent="rightClicker" unique_id=1195483845]
 position = Vector2(4, 4)
-texture = ExtResource("11_k042u")
+sprite_frames = SubResource("SpriteFrames_4kxuq")
+animation = &"rclick"
 
 [node name="FloorDetector" parent="." unique_id=1079508223 instance=ExtResource("14_7njdi")]
 

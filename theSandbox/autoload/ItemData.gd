@@ -422,6 +422,15 @@ var data = {
 	
 	3223:load("res://items/vanity/miscacc/KuzyaPants.tres"),
 	
+	3224:load("res://items/armors/iron/IronHelmetRed.tres"),
+	3225:load("res://items/armors/iron/IronHelmetBlue.tres"),
+	
+	3226:load("res://items/vanity/bile/bOutArmor.tres"),
+	3227:load("res://items/vanity/bile/bOutHat.tres"),
+	3228:load("res://items/vanity/bile/bOutShoes.tres"),
+	
+	
+	
 	# chairs 6000 - 6049
 	6000:load("res://items/blocks/furniture/chairs/WoodenChair.tres"),
 	6001:load("res://items/blocks/furniture/chairs/Toilet.tres"),

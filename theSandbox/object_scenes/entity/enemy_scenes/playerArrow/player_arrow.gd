@@ -20,9 +20,6 @@ var itemID :int= 3004
 
 func _ready():
 	
-	if flame==true:
-		$BurningPart.show()
-	else : $BurningPart.hide()
 	
 	SoundManager.playSound("items/bowFire",global_position,5.0,0.1)
 	#setVelocity(dir.normalized() * speed)
@@ -40,6 +37,9 @@ func _ready():
 
 func _process(delta):
 	
+	if flame==true:
+		$BurningPart.show()
+	else : $BurningPart.hide()
 	
 	if state == 0:
 		fly(delta)

@@ -54,7 +54,7 @@ func chase(delta):
 		targetY = -2.0 # bird will not be able to enter water
 		targetX *= -1.0
 		
-	if ($axis/wallscanner.is_colliding()||$axis/floorScanner.is_colliding())&&(randi() % 10 == 0):
+	if ($pointAtPlayer/hideCheck.is_colliding())&&(randi() % 10 == 0):
 		playerHidden+=1
 
 	if (playerHidden==5):

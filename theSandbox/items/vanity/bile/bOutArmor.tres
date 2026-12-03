@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemArmorChest" format=3 uid="uid://cbrc7b1wmubef"]
+
+[ext_resource type="Texture2D" uid="uid://2pks6fui2yin" path="res://items/vanity/bile/bOutArmor.png" id="1_ck687"]
+[ext_resource type="Script" uid="uid://ctg6rkea1x3nl" path="res://item_resources/item_classes/ItemArmorChest.gd" id="2_5l3cn"]
+[ext_resource type="Texture2D" uid="uid://bbhvo5g48ivi7" path="res://items/vanity/bile/bOutArmorItem.png" id="3_i54al"]
+
+[resource]
+script = ExtResource("2_5l3cn")
+armorTexture = ExtResource("1_ck687")
+itemName = "Mystery Coat"
+texture = ExtResource("3_i54al")
+maxStackSize = 1

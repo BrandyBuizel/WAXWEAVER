@@ -69,6 +69,9 @@ rect = Rect2(-70, -70, 140, 140)
 
 [node name="FloorDetector" parent="." unique_id=1491430993 instance=ExtResource("5_ji8vt")]
 
+[node name="floorScanner" type="RayCast2D" parent="." unique_id=1922304798]
+target_position = Vector2(0, 5)
+
 [connection signal="body_entered" from="stack" to="." method="_on_stack_body_entered"]
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

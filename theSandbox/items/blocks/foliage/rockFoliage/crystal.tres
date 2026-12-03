@@ -1,14 +1,10 @@
-[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://dgdyw8m3jn1x4"]
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://dgdyw8m3jn1x4"]
 
-[ext_resource type="Script" path="res://item_resources/Item.gd" id="1_0uc4d"]
+[ext_resource type="Script" uid="uid://b4g81qy333ovv" path="res://item_resources/Item.gd" id="1_0uc4d"]
 [ext_resource type="Texture2D" uid="uid://bhc2yx43ssv6d" path="res://items/blocks/foliage/rockFoliage/crystalitem.png" id="2_ivuhd"]
 
 [resource]
 script = ExtResource("1_0uc4d")
 itemName = "Crystal"
-subtext = ""
-desc = ""
+desc = "Emits barely noticeable glow"
 texture = ExtResource("2_ivuhd")
-maxStackSize = 99
-clickToUse = false
-infiniteReach = false

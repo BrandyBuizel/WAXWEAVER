@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CraftingRecipe" format=3 uid="uid://b62bgwcmafepc"]
+
+[ext_resource type="Script" uid="uid://bck0b4ekg0ttv" path="res://item_resources/crafting/CraftingIngredient.gd" id="1_lijk5"]
+[ext_resource type="Script" uid="uid://dysud8qtkgqvl" path="res://item_resources/crafting/CraftingRecipe.gd" id="2_bfwib"]
+
+[sub_resource type="Resource" id="Resource_n3n8r"]
+script = ExtResource("1_lijk5")
+ingredient = 3048
+amount = 8
+
+[sub_resource type="Resource" id="Resource_r8uei"]
+script = ExtResource("1_lijk5")
+ingredient = 3059
+
+[resource]
+script = ExtResource("2_bfwib")
+itemToCraft = 3019
+amountToCraft = 8
+ingredients = Array[ExtResource("1_lijk5")]([SubResource("Resource_n3n8r"), SubResource("Resource_r8uei")])
+station = 20

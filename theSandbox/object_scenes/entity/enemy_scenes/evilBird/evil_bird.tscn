@@ -217,4 +217,7 @@ shape = SubResource("CircleShape2D_anxn3")
 
 [node name="pointAtPlayer" type="RayCast2D" parent="." unique_id=585378678]
 
+[node name="hideCheck" type="RayCast2D" parent="pointAtPlayer" unique_id=1095208380]
+target_position = Vector2(0, 5)
+
 [connection signal="smacked" from="HealthComponent" to="." method="_on_health_component_smacked"]

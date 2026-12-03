@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemArmorHelmet" format=3 uid="uid://c2swqduxf6qnk"]
+
+[ext_resource type="Texture2D" uid="uid://cbhe6xww3wujr" path="res://items/armors/iron/ironHeadBlue.png" id="1_hbjng"]
+[ext_resource type="Script" uid="uid://c7s4kqishde83" path="res://item_resources/item_classes/ItemArmorHelmet.gd" id="2_b7ckm"]
+[ext_resource type="Texture2D" uid="uid://dt32wg2gf7e3m" path="res://items/armors/iron/ironHeadBlueItem.png" id="3_b7ckm"]
+
+[resource]
+script = ExtResource("2_b7ckm")
+defense = 5
+armorTexture = ExtResource("1_hbjng")
+itemName = "Iron Helmet"
+desc = "Color: Blue"
+texture = ExtResource("3_b7ckm")
+maxStackSize = 1
