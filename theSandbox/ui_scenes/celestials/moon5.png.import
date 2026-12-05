@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bg5qjvk08r65d"
-path="res://.godot/imported/sun.png-466645dc973bef423c53d4950135dd4f.ctex"
+uid="uid://cbbwnga8fhcba"
+path="res://.godot/imported/moon5.png-1fc7471a38dd49c265c95c461a751994.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://ui_scenes/backgrounds/forest/sun.png"
-dest_files=["res://.godot/imported/sun.png-466645dc973bef423c53d4950135dd4f.ctex"]
+source_file="res://ui_scenes/celestials/moon5.png"
+dest_files=["res://.godot/imported/moon5.png-1fc7471a38dd49c265c95c461a751994.ctex"]
 
 [params]
 

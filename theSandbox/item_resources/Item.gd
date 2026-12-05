@@ -7,7 +7,7 @@ class_name Item
 
 @export var texture : Texture
 
-@export var maxStackSize := 99
+@export var maxStackSize := 999
 
 ## FALSE means item can be used continually while mouse is held down
 # TRUE means it's only used once

@@ -95,9 +95,9 @@ func _process(delta):
 	
 	var sinRot: float = 0
 	
-	if $floorScanner.is_colliding():
-		sinRot = (sin(ticks*0.02))*0.2
-	else: sinRot = 0.2*ticks
+	if !$floorScanner.is_colliding():
+		sinRot = 0.2*ticks 
+	else: sinRot = (sin(ticks*0.02))*0.2
 	
 	if parent is Ship:
 		$textureRoot.rotation = 0+ sinRot

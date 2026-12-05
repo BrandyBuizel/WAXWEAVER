@@ -3,6 +3,9 @@
 [sub_resource type="AudioEffectLimiter" id="AudioEffectLimiter_fvq1p"]
 resource_name = "Limiter"
 
+[sub_resource type="AudioEffectDelay" id="AudioEffectDelay_j3pel"]
+resource_name = "Delay"
+
 [sub_resource type="AudioEffectReverb" id="AudioEffectReverb_7jj48"]
 resource_name = "Reverb"
 room_size = 0.18
@@ -22,8 +25,10 @@ bus/1/volume_db = 0.0
 bus/1/send = &"Master"
 bus/1/effect/0/effect = SubResource("AudioEffectLimiter_fvq1p")
 bus/1/effect/0/enabled = true
-bus/1/effect/1/effect = SubResource("AudioEffectReverb_7jj48")
-bus/1/effect/1/enabled = true
+bus/1/effect/1/effect = SubResource("AudioEffectDelay_j3pel")
+bus/1/effect/1/enabled = false
+bus/1/effect/2/effect = SubResource("AudioEffectReverb_7jj48")
+bus/1/effect/2/enabled = false
 bus/2/name = &"BLOCKS"
 bus/2/solo = false
 bus/2/mute = false

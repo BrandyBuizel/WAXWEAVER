@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://copf1xjkj03ui" path="res://ui_scenes/mainMenu/folder.png" id="8_5uoko"]
 [ext_resource type="Texture2D" uid="uid://celgr5v0qm8m3" path="res://ui_scenes/mouseCursor/mouseIcon.png" id="8_d6c0u"]
 [ext_resource type="AudioStream" uid="uid://blyqbud5ad6xd" path="res://sound/music/mainTheme.ogg" id="9_ailx1"]
+[ext_resource type="Script" uid="uid://mpky5r4sat4t" path="res://ui_scenes/mainMenu/buttons.gd" id="9_gs0jr"]
 [ext_resource type="FontFile" uid="uid://bn0yrqolh4ms8" path="res://zeeg/font/Arcadepix Plus.ttf" id="9_j42vm"]
 [ext_resource type="Texture2D" uid="uid://cx2m6wjr7efm6" path="res://ui_scenes/mainMenu/reload.png" id="10_xaeay"]
 [ext_resource type="AudioStream" uid="uid://ce5rfwabi53cj" path="res://sound/ambient/softwind.ogg" id="11_ny3be"]
@@ -262,6 +263,7 @@ text = "v0.0.0"
 
 [node name="buttons" type="Node2D" parent="mainButtons" unique_id=140908630]
 position = Vector2(-3, 101)
+script = ExtResource("9_gs0jr")
 
 [node name="play" parent="mainButtons/buttons" unique_id=1302048321 instance=ExtResource("6_amthu")]
 offset_left = 359.0

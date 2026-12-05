@@ -140,9 +140,9 @@ func _process(delta):
 	
 	var jumpStretch: float = 0.2
 	
-	if Input.is_action_pressed("move_left") && !$wallCheck/RayCast2D.is_colliding(): 
+	if Input.is_action_pressed("move_left") && $rightClicker.position.x < $PlayerLayers.position.x: 
 		$PlayerLayers.rotation += -movementAngle
-	if Input.is_action_pressed("move_right") && !$wallCheck/RayCast2D.is_colliding(): 
+	if Input.is_action_pressed("move_right") && $rightClicker.position.x > $PlayerLayers.position.x: 
 		$PlayerLayers.rotation += movementAngle
 	#var holdTick: int = 0
 	#if Input.is_action_just_pressed("jump"):
@@ -361,10 +361,12 @@ func normalMovement(delta):
 	else:
 		newVel.x = lerp(newVel.x, (dir * speed) + speedAdd, 1.0-pow(2.0,(-delta/0.04)))
 	
+	########### DASH STUFF ############
 	if doubleTapped and canDash and dashDelaySecs <= 0 and Stats.hasProperty("dash"):
-		newVel.x = 1800.0 * dir * Stats.speedMult
+		SoundManager.playSound("items/dash",global_position,1)
+		newVel.x = 900.0 * dir * Stats.speedMult
 		canDash = false
-		dashDelaySecs = 0.5
+		dashDelaySecs = 1
 		dashParticleSecs = 0
 		beingKnockedback = false
 	if dashDelaySecs > 0:
@@ -411,7 +413,7 @@ func normalMovement(delta):
 	if onFloor and beingKnockedback and newVel.y > 0:
 		beingKnockedback = false
 	
-	
+	########### FALL STUFF ############
 	if !onFloor:
 		airTime += delta
 		if newVel.y < 0:
@@ -525,6 +527,7 @@ func WATERJUMPCAMERALETSGO(body,vel,rot,onFloor,delta):
 			jumpsRemaining -= 1
 			airTime = 0.0 # cancel fall damage
 			var fart = load("res://object_scenes/particles/doubleJump/doublejumpparticle.tscn").instantiate()
+			SoundManager.playSound("items/feather",global_position,0.8,0.2)
 			fart.position = position
 			fart.rotation = sprite.rotation
 			get_parent().add_child(fart)

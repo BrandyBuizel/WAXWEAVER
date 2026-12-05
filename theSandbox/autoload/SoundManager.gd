@@ -34,7 +34,9 @@ func _process(delta):
 		var wet = (depth - 20.5) / 100.0
 		wet = clamp(wet,0.0,0.5)
 		var effect = AudioServer.get_bus_effect(1,1) # gets reverb
-		effect.wet = wet
+		#effect.wet = wet
+		#effect.tap1_level_db = wet
+		#effect.tap2_level_db = wet
 		
 		if musicNode == null:
 			randomMusicTick += delta
@@ -46,7 +48,8 @@ func _process(delta):
 				
 				if GlobalRef.globalTick < 900:
 					penis = 3
-				
+				if GlobalRef.player.position.length() < 64:
+					penis = 7
 				
 				match penis:
 					0:
@@ -63,6 +66,8 @@ func _process(delta):
 						playMusic("music/eyes",0.2) # https://www.newgrounds.com/audio/listen/1381914
 					6:
 						playMusic("music/ticks",0.1) # https://www.newgrounds.com/audio/listen/1382542
+					7: 
+						playMusic("music/reweaverCore",0.1)
 				
 				lastplayedmusic = penis
 		

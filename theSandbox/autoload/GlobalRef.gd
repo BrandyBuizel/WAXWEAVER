@@ -33,9 +33,13 @@ var playerSpawnPlanet = null
 var savedHealth = 100
 
 # day cycle
-var dayLength :int= 9000
+var dayLength :int= 9000 #### better not touch that -B
 var currentTime :float= 0 # 0.0 - 1.0
 var daylightMult :float = 1.0
+
+var moonPhase :int = 0 # 0 - 10, 0 = full moon -B
+
+var dayCount :int = 0
 
 # game info
 var conveyorspeed :float= 30.0
@@ -90,6 +94,33 @@ func clearEverything():
 
 func _process(delta):
 	
+	##################### to improve using match because I cant figure this shit out rn
+	moonPhase = (GlobalRef.dayCount % 10) + 1
+	
+	
+	#if moon % 9 == 0: 
+		#moonPhase = 9
+	#elif moon % 8 == 0: 
+		#moonPhase = 8
+	#elif moon % 7 == 0: 
+		#moonPhase = 7
+	#elif moon % 6 == 0: 
+		#moonPhase = 6
+	#elif moon % 5 == 0: 
+		#moonPhase = 5
+	#elif moon % 4 == 0: 
+		#moonPhase = 4
+	#elif moon % 3 == 0: 
+		#moonPhase = 3
+	#elif moon % 2 == 0: 
+		#moonPhase = 2
+	#elif moon % 1 == 0: 
+		#moonPhase = 1
+	#else: 
+		#moonPhase = 10
+	
+	dayCount = GlobalRef.globalTick / GlobalRef.dayLength
+	
 	var isNight :bool= isNight()
 	
 	currentTime = (globalTick % dayLength) / float(dayLength)
@@ -100,8 +131,8 @@ func _process(delta):
 	## double-check night is over
 	if isNight() != isNight and !isNight():
 		emit_signal("newDay")
-		print("new day")
-	
+		print("Day: ", dayCount, " Moon Phase: ", moonPhase)
+		#print(moon)	
 func isNight():
 	return currentTime > 0.55
 

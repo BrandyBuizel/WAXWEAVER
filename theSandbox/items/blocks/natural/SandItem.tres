@@ -1,12 +1,10 @@
-[gd_resource type="Resource" script_class="ItemBlock" load_steps=3 format=3 uid="uid://bo4x4pfpx5hy0"]
+[gd_resource type="Resource" script_class="ItemBlock" format=3 uid="uid://bo4x4pfpx5hy0"]
 
-[ext_resource type="Script" path="res://item_resources/item_classes/ItemBlock.gd" id="1_oarr1"]
-[ext_resource type="Texture2D" uid="uid://c7sbh71uicxar" path="res://block_resources/block_textures/sand.png" id="2_a5xbg"]
+[ext_resource type="Script" uid="uid://dmkmw2v0hhw6i" path="res://item_resources/item_classes/ItemBlock.gd" id="1_oarr1"]
+[ext_resource type="Texture2D" uid="uid://c7sbh71uicxar" path="res://items/blocks/natural/sand.png" id="2_a5xbg"]
 
 [resource]
 script = ExtResource("1_oarr1")
 blockID = 14
 itemName = "Sand"
 texture = ExtResource("2_a5xbg")
-maxStackSize = 99
-clickToUse = false
