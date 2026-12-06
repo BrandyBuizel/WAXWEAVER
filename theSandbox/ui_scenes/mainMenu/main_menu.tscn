@@ -12,7 +12,6 @@
 [ext_resource type="Texture2D" uid="uid://bvsmd08binfgc" path="res://ui_scenes/mainMenu/star.png" id="7_vn5g5"]
 [ext_resource type="Texture2D" uid="uid://copf1xjkj03ui" path="res://ui_scenes/mainMenu/folder.png" id="8_5uoko"]
 [ext_resource type="Texture2D" uid="uid://celgr5v0qm8m3" path="res://ui_scenes/mouseCursor/mouseIcon.png" id="8_d6c0u"]
-[ext_resource type="AudioStream" uid="uid://blyqbud5ad6xd" path="res://sound/music/mainTheme.ogg" id="9_ailx1"]
 [ext_resource type="Script" uid="uid://mpky5r4sat4t" path="res://ui_scenes/mainMenu/buttons.gd" id="9_gs0jr"]
 [ext_resource type="FontFile" uid="uid://bn0yrqolh4ms8" path="res://zeeg/font/Arcadepix Plus.ttf" id="9_j42vm"]
 [ext_resource type="Texture2D" uid="uid://cx2m6wjr7efm6" path="res://ui_scenes/mainMenu/reload.png" id="10_xaeay"]
@@ -24,6 +23,7 @@
 [ext_resource type="Texture2D" uid="uid://6mmultwm20pw" path="res://ui_scenes/mainMenu/creditIcons.png" id="16_avgr1"]
 [ext_resource type="Texture2D" uid="uid://csibj827o7h0h" path="res://ui_scenes/mainMenu/saveSlot/rect.png" id="16_kilqg"]
 [ext_resource type="Script" uid="uid://xk50fps1r7rb" path="res://ui_scenes/mainMenu/joinLobbyScreen.gd" id="18_72svt"]
+[ext_resource type="AudioStream" uid="uid://bfyxmvere0cue" path="res://sound/music/reweaverMenu.ogg" id="24_gs0jr"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_e2jik"]
 atlas = ExtResource("2_q71dy")
@@ -1086,12 +1086,12 @@ centered = false
 
 [node name="Wind" type="AudioStreamPlayer" parent="." unique_id=1196843533]
 stream = ExtResource("11_ny3be")
-volume_db = -16.0
+volume_db = -20.0
 autoplay = true
 bus = &"AMBIENT"
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=1952884914]
-stream = ExtResource("9_ailx1")
+stream = ExtResource("24_gs0jr")
 volume_db = -12.0
 bus = &"MUSIC"
 

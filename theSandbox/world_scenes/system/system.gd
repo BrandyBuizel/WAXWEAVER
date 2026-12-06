@@ -169,6 +169,7 @@ func saveGameToFile():
 	gameData["worldType"] = Saving.worldType
 	gameData["cheats"] = GlobalRef.cheatsEnabled
 	gameData["mimicsSpawnable"] = GlobalRef.playerHasInteractedWithChest
+	gameData["fireflyNight"] = GlobalRef.isFireflyNight
 	if GlobalRef.playerSpawnPlanet != null:
 		gameData["spawnPlanet"] = planets.find(GlobalRef.playerSpawnPlanet) # gets planet id
 		gameData["spawnpoint"] = var_to_str(GlobalRef.playerSpawn)

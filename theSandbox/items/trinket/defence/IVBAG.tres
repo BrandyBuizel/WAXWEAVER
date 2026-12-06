@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemTrinket" format=3 uid="uid://b8xe05xedn1jw"]
+
+[ext_resource type="Script" uid="uid://b2wymlsi5uu4e" path="res://item_resources/item_classes/ItemTrinket.gd" id="1_hkjiu"]
+[ext_resource type="Texture2D" uid="uid://xb6gyqv7mxcm" path="res://items/trinket/defence/ivbag.png" id="2_yqwf3"]
+
+[resource]
+script = ExtResource("1_hkjiu")
+specialProperties = Array[String](["iv"])
+itemName = "IV Bag"
+desc = "+passive regeneration"
+texture = ExtResource("2_yqwf3")
+maxStackSize = 1

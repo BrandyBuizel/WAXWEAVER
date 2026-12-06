@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemTrinket" format=3 uid="uid://8d78saj41odc"]
+
+[ext_resource type="Script" uid="uid://b2wymlsi5uu4e" path="res://item_resources/item_classes/ItemTrinket.gd" id="1_gphsr"]
+[ext_resource type="Texture2D" uid="uid://c5leem4nyhw1n" path="res://items/trinket/mobility/superKicks.png" id="2_rsdv5"]
+
+[resource]
+script = ExtResource("1_gphsr")
+specialProperties = Array[String](["fallImmune"])
+addSpeed = 0.15
+addJump = 0.15
+addSwim = 1.0
+itemName = "Super Kicks"
+desc = "+15% jump height
++15% movement speed
++100% swim speed
++immunity to fall damage"
+texture = ExtResource("2_rsdv5")
+maxStackSize = 1

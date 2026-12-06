@@ -1,9 +1,9 @@
-[gd_scene load_steps=39 format=3 uid="uid://daqevwntvcp3o"]
+[gd_scene format=3 uid="uid://daqevwntvcp3o"]
 
-[ext_resource type="Script" path="res://ui_scenes/playerHUD/banner/hotbar_banner.gd" id="1_iyyfi"]
+[ext_resource type="Script" uid="uid://dw4wg8xg0t007" path="res://ui_scenes/playerHUD/banner/hotbar_banner.gd" id="1_iyyfi"]
 [ext_resource type="PackedScene" uid="uid://cr7y1t1hoywt1" path="res://ui_scenes/playerHUD/inventory/inventory_slot.tscn" id="2_il2kt"]
 [ext_resource type="Texture2D" uid="uid://bw4fq64a1ehwa" path="res://ui_scenes/playerHUD/armor/armoricons.png" id="3_8kb7t"]
-[ext_resource type="Script" path="res://ui_scenes/playerHUD/banner/Crafting.gd" id="3_i82mf"]
+[ext_resource type="Script" uid="uid://bhuqjr26o6flq" path="res://ui_scenes/playerHUD/banner/Crafting.gd" id="3_i82mf"]
 [ext_resource type="Texture2D" uid="uid://dx82ru7gr64h2" path="res://ui_scenes/playerHUD/inventory/nineRect.png" id="3_k7pwo"]
 [ext_resource type="Texture2D" uid="uid://bdqiwxyn3wg0y" path="res://ui_scenes/playerHUD/armor/vanityicons.png" id="4_50oir"]
 [ext_resource type="FontFile" uid="uid://n3r2v6m6uh2n" path="res://zeeg/font/GrapeSoda.ttf" id="5_3w5al"]
@@ -19,7 +19,7 @@
 [ext_resource type="Texture2D" uid="uid://dm3wgtc335j2b" path="res://ui_scenes/playerHUD/mana/bar under.png" id="14_gob8w"]
 [ext_resource type="Texture2D" uid="uid://ew4r1qdxj6uk" path="res://ui_scenes/playerHUD/bossBar/bossBarFull.png" id="14_ooqiu"]
 [ext_resource type="Texture2D" uid="uid://2p44fbnlgjrd" path="res://ui_scenes/playerHUD/mana/bar.png" id="15_h0jug"]
-[ext_resource type="Script" path="res://ui_scenes/playerHUD/banner/hb.gd" id="15_odhhx"]
+[ext_resource type="Script" uid="uid://42rb4upxe76p" path="res://ui_scenes/playerHUD/banner/hb.gd" id="15_odhhx"]
 [ext_resource type="Texture2D" uid="uid://bx5lqwndcg5cl" path="res://ui_scenes/creativeMenu/toggleCreative.png" id="15_yyi2s"]
 [ext_resource type="Texture2D" uid="uid://csibj827o7h0h" path="res://ui_scenes/mainMenu/saveSlot/rect.png" id="16_d7dbx"]
 [ext_resource type="PackedScene" uid="uid://b1mdxx5hdn5h0" path="res://ui_scenes/shop/shop.tscn" id="21_cffew"]
@@ -140,11 +140,11 @@ outline_color = Color(0, 0, 0, 1)
 shadow_size = 3
 shadow_color = Color(0, 0, 0, 1)
 
-[node name="HotbarBanner" type="Node2D"]
+[node name="HotbarBanner" type="Node2D" unique_id=1703425408]
 z_index = 170
 script = ExtResource("1_iyyfi")
 
-[node name="NinePatchRect2" type="NinePatchRect" parent="."]
+[node name="NinePatchRect2" type="NinePatchRect" parent="." unique_id=1768874979]
 offset_left = 2.0
 offset_top = 2.0
 offset_right = 400.0
@@ -155,58 +155,58 @@ patch_margin_top = 2
 patch_margin_right = 2
 patch_margin_bottom = 2
 
-[node name="Hotbar" type="Node2D" parent="."]
+[node name="Hotbar" type="Node2D" parent="." unique_id=91712466]
 position = Vector2(7, 6)
 
-[node name="slot0" parent="Hotbar" instance=ExtResource("2_il2kt")]
+[node name="slot0" parent="Hotbar" unique_id=1545480837 instance=ExtResource("2_il2kt")]
 
-[node name="slot1" parent="Hotbar" instance=ExtResource("2_il2kt")]
+[node name="slot1" parent="Hotbar" unique_id=12302600 instance=ExtResource("2_il2kt")]
 position = Vector2(18, 0)
 slotToDisplay = 1
 
-[node name="slot2" parent="Hotbar" instance=ExtResource("2_il2kt")]
+[node name="slot2" parent="Hotbar" unique_id=526794433 instance=ExtResource("2_il2kt")]
 position = Vector2(36, 0)
 slotToDisplay = 2
 
-[node name="slot3" parent="Hotbar" instance=ExtResource("2_il2kt")]
+[node name="slot3" parent="Hotbar" unique_id=702995340 instance=ExtResource("2_il2kt")]
 position = Vector2(54, 0)
 slotToDisplay = 3
 
-[node name="slot4" parent="Hotbar" instance=ExtResource("2_il2kt")]
+[node name="slot4" parent="Hotbar" unique_id=521548323 instance=ExtResource("2_il2kt")]
 position = Vector2(72, 0)
 slotToDisplay = 4
 
-[node name="slot5" parent="Hotbar" instance=ExtResource("2_il2kt")]
+[node name="slot5" parent="Hotbar" unique_id=1096369712 instance=ExtResource("2_il2kt")]
 position = Vector2(0, 17)
 slotToDisplay = 5
 
-[node name="slot6" parent="Hotbar" instance=ExtResource("2_il2kt")]
+[node name="slot6" parent="Hotbar" unique_id=1553266211 instance=ExtResource("2_il2kt")]
 position = Vector2(18, 17)
 slotToDisplay = 6
 
-[node name="slot7" parent="Hotbar" instance=ExtResource("2_il2kt")]
+[node name="slot7" parent="Hotbar" unique_id=2049173563 instance=ExtResource("2_il2kt")]
 position = Vector2(36, 17)
 slotToDisplay = 7
 
-[node name="slot8" parent="Hotbar" instance=ExtResource("2_il2kt")]
+[node name="slot8" parent="Hotbar" unique_id=799875603 instance=ExtResource("2_il2kt")]
 position = Vector2(54, 17)
 slotToDisplay = 8
 
-[node name="slot9" parent="Hotbar" instance=ExtResource("2_il2kt")]
+[node name="slot9" parent="Hotbar" unique_id=723862969 instance=ExtResource("2_il2kt")]
 position = Vector2(72, 17)
 slotToDisplay = 9
 
-[node name="holdingSlot" parent="." instance=ExtResource("2_il2kt")]
+[node name="holdingSlot" parent="." unique_id=1811892615 instance=ExtResource("2_il2kt")]
 z_index = 3
 position = Vector2(-24, 195)
 slotToDisplay = 49
 showOutline = false
 isHoldSlot = true
 
-[node name="Menu" type="Node2D" parent="."]
+[node name="Menu" type="Node2D" parent="." unique_id=26902019]
 position = Vector2(-1, -1)
 
-[node name="NinePatchRect" type="NinePatchRect" parent="Menu"]
+[node name="NinePatchRect" type="NinePatchRect" parent="Menu" unique_id=1334535046]
 offset_left = 3.0
 offset_top = 43.0
 offset_right = 190.0
@@ -217,142 +217,142 @@ patch_margin_top = 2
 patch_margin_right = 2
 patch_margin_bottom = 2
 
-[node name="Armoricons" type="Sprite2D" parent="Menu"]
+[node name="Armoricons" type="Sprite2D" parent="Menu" unique_id=866363925]
 position = Vector2(111, 75)
 texture = ExtResource("3_8kb7t")
 
-[node name="Vanityicons" type="Sprite2D" parent="Menu"]
+[node name="Vanityicons" type="Sprite2D" parent="Menu" unique_id=635575384]
 position = Vector2(130, 75)
 texture = ExtResource("4_50oir")
 
-[node name="InventoryBody" type="Node2D" parent="Menu"]
+[node name="InventoryBody" type="Node2D" parent="Menu" unique_id=2054106144]
 position = Vector2(8, 49)
 
-[node name="slot10" parent="Menu/InventoryBody" instance=ExtResource("2_il2kt")]
+[node name="slot10" parent="Menu/InventoryBody" unique_id=257824923 instance=ExtResource("2_il2kt")]
 slotToDisplay = 10
 
-[node name="slot11" parent="Menu/InventoryBody" instance=ExtResource("2_il2kt")]
+[node name="slot11" parent="Menu/InventoryBody" unique_id=2017947007 instance=ExtResource("2_il2kt")]
 position = Vector2(18, 0)
 slotToDisplay = 11
 
-[node name="slot12" parent="Menu/InventoryBody" instance=ExtResource("2_il2kt")]
+[node name="slot12" parent="Menu/InventoryBody" unique_id=1861617876 instance=ExtResource("2_il2kt")]
 position = Vector2(36, 0)
 slotToDisplay = 12
 
-[node name="slot13" parent="Menu/InventoryBody" instance=ExtResource("2_il2kt")]
+[node name="slot13" parent="Menu/InventoryBody" unique_id=1546424484 instance=ExtResource("2_il2kt")]
 position = Vector2(54, 0)
 slotToDisplay = 13
 
-[node name="slot14" parent="Menu/InventoryBody" instance=ExtResource("2_il2kt")]
+[node name="slot14" parent="Menu/InventoryBody" unique_id=153587536 instance=ExtResource("2_il2kt")]
 position = Vector2(72, 0)
 slotToDisplay = 14
 
-[node name="slot15" parent="Menu/InventoryBody" instance=ExtResource("2_il2kt")]
+[node name="slot15" parent="Menu/InventoryBody" unique_id=1912368011 instance=ExtResource("2_il2kt")]
 position = Vector2(0, 17)
 slotToDisplay = 15
 
-[node name="slot16" parent="Menu/InventoryBody" instance=ExtResource("2_il2kt")]
+[node name="slot16" parent="Menu/InventoryBody" unique_id=2131715695 instance=ExtResource("2_il2kt")]
 position = Vector2(18, 17)
 slotToDisplay = 16
 
-[node name="slot17" parent="Menu/InventoryBody" instance=ExtResource("2_il2kt")]
+[node name="slot17" parent="Menu/InventoryBody" unique_id=689805672 instance=ExtResource("2_il2kt")]
 position = Vector2(36, 17)
 slotToDisplay = 17
 
-[node name="slot18" parent="Menu/InventoryBody" instance=ExtResource("2_il2kt")]
+[node name="slot18" parent="Menu/InventoryBody" unique_id=792940279 instance=ExtResource("2_il2kt")]
 position = Vector2(54, 17)
 slotToDisplay = 18
 
-[node name="slot19" parent="Menu/InventoryBody" instance=ExtResource("2_il2kt")]
+[node name="slot19" parent="Menu/InventoryBody" unique_id=938270345 instance=ExtResource("2_il2kt")]
 position = Vector2(72, 17)
 slotToDisplay = 19
 
-[node name="slot20" parent="Menu/InventoryBody" instance=ExtResource("2_il2kt")]
+[node name="slot20" parent="Menu/InventoryBody" unique_id=392617513 instance=ExtResource("2_il2kt")]
 position = Vector2(0, 34)
 slotToDisplay = 20
 
-[node name="slot21" parent="Menu/InventoryBody" instance=ExtResource("2_il2kt")]
+[node name="slot21" parent="Menu/InventoryBody" unique_id=1075099713 instance=ExtResource("2_il2kt")]
 position = Vector2(18, 34)
 slotToDisplay = 21
 
-[node name="slot22" parent="Menu/InventoryBody" instance=ExtResource("2_il2kt")]
+[node name="slot22" parent="Menu/InventoryBody" unique_id=963691263 instance=ExtResource("2_il2kt")]
 position = Vector2(36, 34)
 slotToDisplay = 22
 
-[node name="slot23" parent="Menu/InventoryBody" instance=ExtResource("2_il2kt")]
+[node name="slot23" parent="Menu/InventoryBody" unique_id=1804081757 instance=ExtResource("2_il2kt")]
 position = Vector2(54, 34)
 slotToDisplay = 23
 
-[node name="slot24" parent="Menu/InventoryBody" instance=ExtResource("2_il2kt")]
+[node name="slot24" parent="Menu/InventoryBody" unique_id=281309531 instance=ExtResource("2_il2kt")]
 position = Vector2(72, 34)
 slotToDisplay = 24
 
-[node name="slot25" parent="Menu/InventoryBody" instance=ExtResource("2_il2kt")]
+[node name="slot25" parent="Menu/InventoryBody" unique_id=1758213536 instance=ExtResource("2_il2kt")]
 position = Vector2(0, 51)
 slotToDisplay = 25
 
-[node name="slot26" parent="Menu/InventoryBody" instance=ExtResource("2_il2kt")]
+[node name="slot26" parent="Menu/InventoryBody" unique_id=150315093 instance=ExtResource("2_il2kt")]
 position = Vector2(18, 51)
 slotToDisplay = 26
 
-[node name="slot27" parent="Menu/InventoryBody" instance=ExtResource("2_il2kt")]
+[node name="slot27" parent="Menu/InventoryBody" unique_id=1955298791 instance=ExtResource("2_il2kt")]
 position = Vector2(36, 51)
 slotToDisplay = 27
 
-[node name="slot28" parent="Menu/InventoryBody" instance=ExtResource("2_il2kt")]
+[node name="slot28" parent="Menu/InventoryBody" unique_id=1736044797 instance=ExtResource("2_il2kt")]
 position = Vector2(54, 51)
 slotToDisplay = 28
 
-[node name="slot29" parent="Menu/InventoryBody" instance=ExtResource("2_il2kt")]
+[node name="slot29" parent="Menu/InventoryBody" unique_id=1100604498 instance=ExtResource("2_il2kt")]
 position = Vector2(72, 51)
 slotToDisplay = 29
 
-[node name="slot30" parent="Menu/InventoryBody" instance=ExtResource("2_il2kt")]
+[node name="slot30" parent="Menu/InventoryBody" unique_id=1623997872 instance=ExtResource("2_il2kt")]
 position = Vector2(0, 68)
 slotToDisplay = 30
 
-[node name="slot31" parent="Menu/InventoryBody" instance=ExtResource("2_il2kt")]
+[node name="slot31" parent="Menu/InventoryBody" unique_id=854751465 instance=ExtResource("2_il2kt")]
 position = Vector2(18, 68)
 slotToDisplay = 31
 
-[node name="slot32" parent="Menu/InventoryBody" instance=ExtResource("2_il2kt")]
+[node name="slot32" parent="Menu/InventoryBody" unique_id=543225654 instance=ExtResource("2_il2kt")]
 position = Vector2(36, 68)
 slotToDisplay = 32
 
-[node name="slot33" parent="Menu/InventoryBody" instance=ExtResource("2_il2kt")]
+[node name="slot33" parent="Menu/InventoryBody" unique_id=437010293 instance=ExtResource("2_il2kt")]
 position = Vector2(54, 68)
 slotToDisplay = 33
 
-[node name="slot34" parent="Menu/InventoryBody" instance=ExtResource("2_il2kt")]
+[node name="slot34" parent="Menu/InventoryBody" unique_id=380878146 instance=ExtResource("2_il2kt")]
 position = Vector2(72, 68)
 slotToDisplay = 34
 
-[node name="slot35" parent="Menu/InventoryBody" instance=ExtResource("2_il2kt")]
+[node name="slot35" parent="Menu/InventoryBody" unique_id=1334941330 instance=ExtResource("2_il2kt")]
 position = Vector2(0, 85)
 slotToDisplay = 35
 
-[node name="slot36" parent="Menu/InventoryBody" instance=ExtResource("2_il2kt")]
+[node name="slot36" parent="Menu/InventoryBody" unique_id=2038753195 instance=ExtResource("2_il2kt")]
 position = Vector2(18, 85)
 slotToDisplay = 36
 
-[node name="slot37" parent="Menu/InventoryBody" instance=ExtResource("2_il2kt")]
+[node name="slot37" parent="Menu/InventoryBody" unique_id=917655026 instance=ExtResource("2_il2kt")]
 position = Vector2(36, 85)
 slotToDisplay = 37
 
-[node name="slot38" parent="Menu/InventoryBody" instance=ExtResource("2_il2kt")]
+[node name="slot38" parent="Menu/InventoryBody" unique_id=505513854 instance=ExtResource("2_il2kt")]
 position = Vector2(54, 85)
 slotToDisplay = 38
 
-[node name="slot39" parent="Menu/InventoryBody" instance=ExtResource("2_il2kt")]
+[node name="slot39" parent="Menu/InventoryBody" unique_id=639869965 instance=ExtResource("2_il2kt")]
 position = Vector2(72, 85)
 slotToDisplay = 39
 
-[node name="defense" type="Sprite2D" parent="Menu"]
+[node name="defense" type="Sprite2D" parent="Menu" unique_id=1577454640]
 position = Vector2(105, 104)
 texture = ExtResource("8_5tjvp")
 centered = false
 
-[node name="defenseAmount" type="Label" parent="Menu/defense"]
+[node name="defenseAmount" type="Label" parent="Menu/defense" unique_id=1293425415]
 offset_left = -7.0
 offset_right = 22.0
 offset_bottom = 13.0
@@ -362,7 +362,7 @@ text = "0"
 label_settings = SubResource("LabelSettings_0g03e")
 horizontal_alignment = 1
 
-[node name="thing" type="TextureRect" parent="Menu"]
+[node name="thing" type="TextureRect" parent="Menu" unique_id=163778062]
 offset_left = 153.0
 offset_top = 101.0
 offset_right = 177.0
@@ -373,7 +373,7 @@ texture = ExtResource("8_tkheo")
 expand_mode = 2
 stretch_mode = 2
 
-[node name="thing2" type="TextureRect" parent="Menu"]
+[node name="thing2" type="TextureRect" parent="Menu" unique_id=1249038162]
 offset_left = 126.0
 offset_top = 104.0
 offset_right = 150.0
@@ -384,88 +384,88 @@ texture = ExtResource("9_j450m")
 expand_mode = 2
 stretch_mode = 2
 
-[node name="ArmorSlots" type="Node2D" parent="Menu"]
+[node name="ArmorSlots" type="Node2D" parent="Menu" unique_id=216275575]
 position = Vector2(105, 50)
 
-[node name="slot40" parent="Menu/ArmorSlots" instance=ExtResource("2_il2kt")]
+[node name="slot40" parent="Menu/ArmorSlots" unique_id=1061022121 instance=ExtResource("2_il2kt")]
 slotToDisplay = 40
 
-[node name="slot41" parent="Menu/ArmorSlots" instance=ExtResource("2_il2kt")]
+[node name="slot41" parent="Menu/ArmorSlots" unique_id=760330439 instance=ExtResource("2_il2kt")]
 position = Vector2(0, 19)
 slotToDisplay = 41
 
-[node name="slot42" parent="Menu/ArmorSlots" instance=ExtResource("2_il2kt")]
+[node name="slot42" parent="Menu/ArmorSlots" unique_id=1374388897 instance=ExtResource("2_il2kt")]
 position = Vector2(0, 38)
 slotToDisplay = 42
 
-[node name="VanitySlots" type="Node2D" parent="Menu"]
+[node name="VanitySlots" type="Node2D" parent="Menu" unique_id=376450321]
 position = Vector2(124, 50)
 
-[node name="slot50" parent="Menu/VanitySlots" instance=ExtResource("2_il2kt")]
+[node name="slot50" parent="Menu/VanitySlots" unique_id=152836370 instance=ExtResource("2_il2kt")]
 slotToDisplay = 50
 
-[node name="slot51" parent="Menu/VanitySlots" instance=ExtResource("2_il2kt")]
+[node name="slot51" parent="Menu/VanitySlots" unique_id=1770395544 instance=ExtResource("2_il2kt")]
 position = Vector2(0, 19)
 slotToDisplay = 51
 
-[node name="slot52" parent="Menu/VanitySlots" instance=ExtResource("2_il2kt")]
+[node name="slot52" parent="Menu/VanitySlots" unique_id=499442047 instance=ExtResource("2_il2kt")]
 position = Vector2(0, 38)
 slotToDisplay = 52
 
-[node name="AccessorySlots" type="Node2D" parent="Menu"]
+[node name="AccessorySlots" type="Node2D" parent="Menu" unique_id=925760970]
 position = Vector2(150, 50)
 
-[node name="slot43" parent="Menu/AccessorySlots" instance=ExtResource("2_il2kt")]
+[node name="slot43" parent="Menu/AccessorySlots" unique_id=1800221017 instance=ExtResource("2_il2kt")]
 slotToDisplay = 43
 
-[node name="slot44" parent="Menu/AccessorySlots" instance=ExtResource("2_il2kt")]
+[node name="slot44" parent="Menu/AccessorySlots" unique_id=1013134880 instance=ExtResource("2_il2kt")]
 position = Vector2(0, 19)
 slotToDisplay = 44
 
-[node name="slot45" parent="Menu/AccessorySlots" instance=ExtResource("2_il2kt")]
+[node name="slot45" parent="Menu/AccessorySlots" unique_id=2105311688 instance=ExtResource("2_il2kt")]
 position = Vector2(0, 38)
 slotToDisplay = 45
 
-[node name="slot46" parent="Menu/AccessorySlots" instance=ExtResource("2_il2kt")]
+[node name="slot46" parent="Menu/AccessorySlots" unique_id=2127290236 instance=ExtResource("2_il2kt")]
 position = Vector2(17, 0)
 slotToDisplay = 46
 
-[node name="slot47" parent="Menu/AccessorySlots" instance=ExtResource("2_il2kt")]
+[node name="slot47" parent="Menu/AccessorySlots" unique_id=1322591122 instance=ExtResource("2_il2kt")]
 position = Vector2(17, 19)
 slotToDisplay = 47
 
-[node name="slot48" parent="Menu/AccessorySlots" instance=ExtResource("2_il2kt")]
+[node name="slot48" parent="Menu/AccessorySlots" unique_id=829520223 instance=ExtResource("2_il2kt")]
 position = Vector2(17, 38)
 slotToDisplay = 48
 
-[node name="Crafting" type="Node2D" parent="Menu"]
+[node name="Crafting" type="Node2D" parent="Menu" unique_id=1021948686]
 position = Vector2(6, 157)
 script = ExtResource("3_i82mf")
 
-[node name="itemInfo" type="Node2D" parent="Menu/Crafting"]
+[node name="itemInfo" type="Node2D" parent="Menu/Crafting" unique_id=1714121156]
 visible = false
 
-[node name="itemName" type="Label" parent="Menu/Crafting/itemInfo"]
+[node name="itemName" type="Label" parent="Menu/Crafting/itemInfo" unique_id=326001235]
 offset_left = 68.0
 offset_top = 4.0
 offset_right = 226.0
 offset_bottom = 22.0
 label_settings = SubResource("LabelSettings_bk67w")
 
-[node name="ingHolder" type="Node2D" parent="Menu/Crafting/itemInfo"]
+[node name="ingHolder" type="Node2D" parent="Menu/Crafting/itemInfo" unique_id=1930229571]
 position = Vector2(76, 31)
 
-[node name="ScrollContainer" type="ScrollContainer" parent="Menu/Crafting"]
+[node name="ScrollContainer" type="ScrollContainer" parent="Menu/Crafting" unique_id=1686327912]
 offset_right = 63.0
 offset_bottom = 141.0
 theme = SubResource("Theme_yy38c")
 horizontal_scroll_mode = 0
 
-[node name="GridContainer" type="GridContainer" parent="Menu/Crafting/ScrollContainer"]
+[node name="GridContainer" type="GridContainer" parent="Menu/Crafting/ScrollContainer" unique_id=1305589175]
 layout_mode = 2
 columns = 2
 
-[node name="craftingViSToggle" type="Button" parent="Menu"]
+[node name="craftingViSToggle" type="Button" parent="Menu" unique_id=1925865387]
 self_modulate = Color(1, 1, 1, 0)
 offset_left = 178.0
 offset_top = 142.0
@@ -473,13 +473,13 @@ offset_right = 187.0
 offset_bottom = 150.0
 tooltip_text = "show uncraftable items"
 
-[node name="VisibleEyes" type="Sprite2D" parent="Menu/craftingViSToggle"]
+[node name="VisibleEyes" type="Sprite2D" parent="Menu/craftingViSToggle" unique_id=1956071675]
 texture = ExtResource("9_8uxfg")
 centered = false
 hframes = 2
 frame = 1
 
-[node name="money" type="Label" parent="Menu"]
+[node name="money" type="Label" parent="Menu" unique_id=991439346]
 modulate = Color(0.564706, 0.564706, 0.564706, 1)
 offset_left = 105.0
 offset_top = 123.0
@@ -488,7 +488,7 @@ offset_bottom = 142.0
 text = "$99999"
 horizontal_alignment = 1
 
-[node name="changerecipedisplay" type="Button" parent="Menu"]
+[node name="changerecipedisplay" type="Button" parent="Menu" unique_id=2110051497]
 self_modulate = Color(1, 1, 1, 0)
 offset_left = 165.0
 offset_top = 143.0
@@ -496,23 +496,23 @@ offset_right = 175.0
 offset_bottom = 151.0
 tooltip_text = "change displayed recipes"
 
-[node name="craftdisplay" type="Sprite2D" parent="Menu/changerecipedisplay"]
+[node name="craftdisplay" type="Sprite2D" parent="Menu/changerecipedisplay" unique_id=7228552]
 texture = ExtResource("13_mdjvp")
 centered = false
 hframes = 8
 
-[node name="CreativeMenu" parent="Menu" instance=ExtResource("23_a1nnx")]
+[node name="CreativeMenu" parent="Menu" unique_id=1181822728 instance=ExtResource("23_a1nnx")]
 visible = false
 position = Vector2(3, 155)
 
-[node name="creativetoggle" type="Node2D" parent="Menu"]
+[node name="creativetoggle" type="Node2D" parent="Menu" unique_id=953514996]
 visible = false
 position = Vector2(177, 128)
 
-[node name="ToggleCreative" type="Sprite2D" parent="Menu/creativetoggle"]
+[node name="ToggleCreative" type="Sprite2D" parent="Menu/creativetoggle" unique_id=1066661180]
 texture = ExtResource("15_yyi2s")
 
-[node name="toggleCreative" type="Button" parent="Menu/creativetoggle"]
+[node name="toggleCreative" type="Button" parent="Menu/creativetoggle" unique_id=1034660606]
 modulate = Color(1, 1, 1, 0)
 offset_left = -12.0
 offset_top = -8.0
@@ -520,10 +520,10 @@ offset_right = 9.0
 offset_bottom = 12.0
 tooltip_text = "toggle creative menu"
 
-[node name="HealthBar" type="Node2D" parent="."]
+[node name="HealthBar" type="Node2D" parent="." unique_id=406519648]
 position = Vector2(395, 7)
 
-[node name="barShadow" type="Sprite2D" parent="HealthBar"]
+[node name="barShadow" type="Sprite2D" parent="HealthBar" unique_id=1400318756]
 modulate = Color(0.972549, 0.631373, 0.266667, 1)
 position = Vector2(1, 1)
 scale = Vector2(100, 6)
@@ -531,14 +531,14 @@ texture = ExtResource("5_ryv7v")
 centered = false
 offset = Vector2(-1, 0)
 
-[node name="bar" type="Sprite2D" parent="HealthBar"]
+[node name="bar" type="Sprite2D" parent="HealthBar" unique_id=336904689]
 modulate = Color(1, 0.784314, 0.333333, 1)
 scale = Vector2(100, 6)
 texture = ExtResource("5_ryv7v")
 centered = false
 offset = Vector2(-1, 0)
 
-[node name="healthText" type="Label" parent="HealthBar"]
+[node name="healthText" type="Label" parent="HealthBar" unique_id=857807681]
 offset_left = -209.0
 offset_top = 1.0
 offset_right = 2.0
@@ -547,7 +547,7 @@ text = "100 / 100"
 label_settings = SubResource("LabelSettings_utrlr")
 horizontal_alignment = 2
 
-[node name="manabar" type="TextureProgressBar" parent="HealthBar"]
+[node name="manabar" type="TextureProgressBar" parent="HealthBar" unique_id=253713450]
 offset_left = -99.0
 offset_top = 13.0
 offset_right = 1.0
@@ -557,11 +557,11 @@ fill_mode = 1
 texture_under = ExtResource("14_gob8w")
 texture_progress = ExtResource("15_h0jug")
 
-[node name="Cheat" type="Node2D" parent="."]
+[node name="Cheat" type="Node2D" parent="." unique_id=1402436921]
 visible = false
 position = Vector2(0, 300)
 
-[node name="NinePatchRect" type="NinePatchRect" parent="Cheat"]
+[node name="NinePatchRect" type="NinePatchRect" parent="Cheat" unique_id=762896092]
 offset_left = 2.0
 offset_top = -34.0
 offset_right = 400.0
@@ -572,7 +572,7 @@ patch_margin_top = 8
 patch_margin_right = 8
 patch_margin_bottom = 8
 
-[node name="TextEdit" type="TextEdit" parent="Cheat"]
+[node name="TextEdit" type="TextEdit" parent="Cheat" unique_id=363114531]
 offset_left = 10.0
 offset_top = -28.0
 offset_right = 393.0
@@ -585,10 +585,10 @@ theme_override_styles/read_only = SubResource("StyleBoxFlat_ku4qx")
 placeholder_text = "enter message"
 caret_blink = true
 
-[node name="BossHealthbar" type="Node2D" parent="."]
+[node name="BossHealthbar" type="Node2D" parent="." unique_id=172815393]
 position = Vector2(72, 279)
 
-[node name="hb" type="TextureProgressBar" parent="BossHealthbar"]
+[node name="hb" type="TextureProgressBar" parent="BossHealthbar" unique_id=1006757501]
 visible = false
 anchors_preset = 8
 anchor_left = 0.5
@@ -604,7 +604,7 @@ texture_under = ExtResource("13_wl3ai")
 texture_progress = ExtResource("14_ooqiu")
 script = ExtResource("15_odhhx")
 
-[node name="Label" type="Label" parent="BossHealthbar/hb"]
+[node name="Label" type="Label" parent="BossHealthbar/hb" unique_id=942314753]
 layout_mode = 0
 offset_top = 1.0
 offset_right = 256.0
@@ -613,41 +613,41 @@ text = "1000 / 1000"
 label_settings = SubResource("LabelSettings_utrlr")
 horizontal_alignment = 1
 
-[node name="Chat" type="Node2D" parent="."]
+[node name="Chat" type="Node2D" parent="." unique_id=731071680]
 position = Vector2(400, 300)
 
-[node name="ItemPreview" type="Node2D" parent="."]
+[node name="ItemPreview" type="Node2D" parent="." unique_id=344102943]
 position = Vector2(3, 42)
 
-[node name="namebox" type="ColorRect" parent="ItemPreview"]
+[node name="namebox" type="ColorRect" parent="ItemPreview" unique_id=252367176]
 visible = false
 offset_top = 1.0
 offset_right = 201.0
 offset_bottom = 21.0
 color = Color(0, 0, 0, 0.407843)
 
-[node name="infoBox" type="ColorRect" parent="ItemPreview"]
+[node name="infoBox" type="ColorRect" parent="ItemPreview" unique_id=2094910327]
 visible = false
 offset_top = 24.0
 offset_right = 201.0
 offset_bottom = 43.0
 color = Color(0, 0, 0, 0.407843)
 
-[node name="subtext" type="Label" parent="ItemPreview"]
+[node name="subtext" type="Label" parent="ItemPreview" unique_id=1778138380]
 offset_left = 5.0
 offset_top = 19.0
 offset_right = 199.0
 offset_bottom = 34.0
 label_settings = SubResource("LabelSettings_8lb1b")
 
-[node name="itemSlotName" type="Label" parent="ItemPreview"]
+[node name="itemSlotName" type="Label" parent="ItemPreview" unique_id=1292163380]
 offset_left = 4.0
 offset_top = 2.0
 offset_right = 199.0
 offset_bottom = 25.0
 label_settings = SubResource("LabelSettings_bk67w")
 
-[node name="information" type="Label" parent="ItemPreview"]
+[node name="information" type="Label" parent="ItemPreview" unique_id=1634946825]
 offset_left = 3.0
 offset_top = 24.0
 offset_right = 197.0
@@ -655,11 +655,11 @@ offset_bottom = 95.0
 label_settings = SubResource("LabelSettings_wiqs2")
 autowrap_mode = 2
 
-[node name="ChestInventory" type="Node2D" parent="."]
+[node name="ChestInventory" type="Node2D" parent="." unique_id=1041025356]
 visible = false
 position = Vector2(7, 159)
 
-[node name="NinePatchRect" type="NinePatchRect" parent="ChestInventory"]
+[node name="NinePatchRect" type="NinePatchRect" parent="ChestInventory" unique_id=584025597]
 offset_left = -5.0
 offset_top = -5.0
 offset_right = 90.0
@@ -670,111 +670,111 @@ patch_margin_top = 2
 patch_margin_right = 2
 patch_margin_bottom = 2
 
-[node name="slots" type="Node2D" parent="ChestInventory"]
+[node name="slots" type="Node2D" parent="ChestInventory" unique_id=1832055924]
 
-[node name="slot53" parent="ChestInventory/slots" instance=ExtResource("2_il2kt")]
+[node name="slot53" parent="ChestInventory/slots" unique_id=1207552632 instance=ExtResource("2_il2kt")]
 slotToDisplay = 53
 
-[node name="slot54" parent="ChestInventory/slots" instance=ExtResource("2_il2kt")]
+[node name="slot54" parent="ChestInventory/slots" unique_id=868973810 instance=ExtResource("2_il2kt")]
 position = Vector2(18, 0)
 slotToDisplay = 54
 
-[node name="slot55" parent="ChestInventory/slots" instance=ExtResource("2_il2kt")]
+[node name="slot55" parent="ChestInventory/slots" unique_id=915133314 instance=ExtResource("2_il2kt")]
 position = Vector2(36, 0)
 slotToDisplay = 55
 
-[node name="slot56" parent="ChestInventory/slots" instance=ExtResource("2_il2kt")]
+[node name="slot56" parent="ChestInventory/slots" unique_id=970694666 instance=ExtResource("2_il2kt")]
 position = Vector2(54, 0)
 slotToDisplay = 56
 
-[node name="slot57" parent="ChestInventory/slots" instance=ExtResource("2_il2kt")]
+[node name="slot57" parent="ChestInventory/slots" unique_id=154130508 instance=ExtResource("2_il2kt")]
 position = Vector2(72, 0)
 slotToDisplay = 57
 
-[node name="slot58" parent="ChestInventory/slots" instance=ExtResource("2_il2kt")]
+[node name="slot58" parent="ChestInventory/slots" unique_id=35945022 instance=ExtResource("2_il2kt")]
 position = Vector2(0, 17)
 slotToDisplay = 58
 
-[node name="slot59" parent="ChestInventory/slots" instance=ExtResource("2_il2kt")]
+[node name="slot59" parent="ChestInventory/slots" unique_id=1714963092 instance=ExtResource("2_il2kt")]
 position = Vector2(18, 17)
 slotToDisplay = 59
 
-[node name="slot60" parent="ChestInventory/slots" instance=ExtResource("2_il2kt")]
+[node name="slot60" parent="ChestInventory/slots" unique_id=348145250 instance=ExtResource("2_il2kt")]
 position = Vector2(36, 17)
 slotToDisplay = 60
 
-[node name="slot61" parent="ChestInventory/slots" instance=ExtResource("2_il2kt")]
+[node name="slot61" parent="ChestInventory/slots" unique_id=1766792793 instance=ExtResource("2_il2kt")]
 position = Vector2(54, 17)
 slotToDisplay = 61
 
-[node name="slot62" parent="ChestInventory/slots" instance=ExtResource("2_il2kt")]
+[node name="slot62" parent="ChestInventory/slots" unique_id=1104134953 instance=ExtResource("2_il2kt")]
 position = Vector2(72, 17)
 slotToDisplay = 62
 
-[node name="slot63" parent="ChestInventory/slots" instance=ExtResource("2_il2kt")]
+[node name="slot63" parent="ChestInventory/slots" unique_id=427467039 instance=ExtResource("2_il2kt")]
 position = Vector2(0, 34)
 slotToDisplay = 63
 
-[node name="slot64" parent="ChestInventory/slots" instance=ExtResource("2_il2kt")]
+[node name="slot64" parent="ChestInventory/slots" unique_id=2037646936 instance=ExtResource("2_il2kt")]
 position = Vector2(18, 34)
 slotToDisplay = 64
 
-[node name="slot65" parent="ChestInventory/slots" instance=ExtResource("2_il2kt")]
+[node name="slot65" parent="ChestInventory/slots" unique_id=258744268 instance=ExtResource("2_il2kt")]
 position = Vector2(36, 34)
 slotToDisplay = 65
 
-[node name="slot66" parent="ChestInventory/slots" instance=ExtResource("2_il2kt")]
+[node name="slot66" parent="ChestInventory/slots" unique_id=1006924998 instance=ExtResource("2_il2kt")]
 position = Vector2(54, 34)
 slotToDisplay = 66
 
-[node name="slot67" parent="ChestInventory/slots" instance=ExtResource("2_il2kt")]
+[node name="slot67" parent="ChestInventory/slots" unique_id=883736728 instance=ExtResource("2_il2kt")]
 position = Vector2(72, 34)
 slotToDisplay = 67
 
-[node name="slot68" parent="ChestInventory/slots" instance=ExtResource("2_il2kt")]
+[node name="slot68" parent="ChestInventory/slots" unique_id=1138296789 instance=ExtResource("2_il2kt")]
 position = Vector2(0, 51)
 slotToDisplay = 68
 
-[node name="slot69" parent="ChestInventory/slots" instance=ExtResource("2_il2kt")]
+[node name="slot69" parent="ChestInventory/slots" unique_id=746706250 instance=ExtResource("2_il2kt")]
 position = Vector2(18, 51)
 slotToDisplay = 69
 
-[node name="slot70" parent="ChestInventory/slots" instance=ExtResource("2_il2kt")]
+[node name="slot70" parent="ChestInventory/slots" unique_id=373195837 instance=ExtResource("2_il2kt")]
 position = Vector2(36, 51)
 slotToDisplay = 70
 
-[node name="slot71" parent="ChestInventory/slots" instance=ExtResource("2_il2kt")]
+[node name="slot71" parent="ChestInventory/slots" unique_id=344083833 instance=ExtResource("2_il2kt")]
 position = Vector2(54, 51)
 slotToDisplay = 71
 
-[node name="slot72" parent="ChestInventory/slots" instance=ExtResource("2_il2kt")]
+[node name="slot72" parent="ChestInventory/slots" unique_id=1177290914 instance=ExtResource("2_il2kt")]
 position = Vector2(72, 51)
 slotToDisplay = 72
 
-[node name="slot73" parent="ChestInventory/slots" instance=ExtResource("2_il2kt")]
+[node name="slot73" parent="ChestInventory/slots" unique_id=1540389540 instance=ExtResource("2_il2kt")]
 position = Vector2(0, 68)
 slotToDisplay = 73
 
-[node name="slot74" parent="ChestInventory/slots" instance=ExtResource("2_il2kt")]
+[node name="slot74" parent="ChestInventory/slots" unique_id=935262961 instance=ExtResource("2_il2kt")]
 position = Vector2(18, 68)
 slotToDisplay = 74
 
-[node name="slot75" parent="ChestInventory/slots" instance=ExtResource("2_il2kt")]
+[node name="slot75" parent="ChestInventory/slots" unique_id=590202301 instance=ExtResource("2_il2kt")]
 position = Vector2(36, 68)
 slotToDisplay = 75
 
-[node name="slot76" parent="ChestInventory/slots" instance=ExtResource("2_il2kt")]
+[node name="slot76" parent="ChestInventory/slots" unique_id=529768252 instance=ExtResource("2_il2kt")]
 position = Vector2(54, 68)
 slotToDisplay = 76
 
-[node name="slot77" parent="ChestInventory/slots" instance=ExtResource("2_il2kt")]
+[node name="slot77" parent="ChestInventory/slots" unique_id=171719951 instance=ExtResource("2_il2kt")]
 position = Vector2(72, 68)
 slotToDisplay = 77
 
-[node name="Death Screen" type="Node2D" parent="."]
+[node name="Death Screen" type="Node2D" parent="." unique_id=1821049898]
 visible = false
 
-[node name="youDied" type="Label" parent="Death Screen"]
+[node name="youDied" type="Label" parent="Death Screen" unique_id=753990184]
 offset_top = 118.0
 offset_right = 400.0
 offset_bottom = 156.0
@@ -782,7 +782,7 @@ text = "you are dead !"
 label_settings = SubResource("LabelSettings_ta8xq")
 horizontal_alignment = 1
 
-[node name="respawn" type="Label" parent="Death Screen"]
+[node name="respawn" type="Label" parent="Death Screen" unique_id=173876290]
 offset_top = 152.0
 offset_right = 400.0
 offset_bottom = 187.0
@@ -790,21 +790,28 @@ text = "respawn in 3"
 label_settings = SubResource("LabelSettings_bk67w")
 horizontal_alignment = 1
 
-[node name="StatusDisplay" type="Node2D" parent="."]
+[node name="StatusDisplay" type="Node2D" parent="." unique_id=2066383681]
 position = Vector2(395, 47)
 
-[node name="fps" type="Label" parent="."]
+[node name="fps" type="Label" parent="." unique_id=466476028]
 visible = false
 offset_left = 266.0
-offset_top = 42.0
+offset_top = 56.0
 offset_right = 397.0
-offset_bottom = 58.0
+offset_bottom = 72.0
 text = "fps: 60"
 label_settings = SubResource("LabelSettings_bk67w")
 horizontal_alignment = 2
 
-[node name="shop" parent="." instance=ExtResource("21_cffew")]
-visible = false
+[node name="time" type="Label" parent="." unique_id=63132906]
+offset_left = 3.0
+offset_top = 281.0
+offset_right = 134.0
+offset_bottom = 297.0
+text = "time: 0.0"
+label_settings = SubResource("LabelSettings_bk67w")
+
+[node name="shop" parent="." unique_id=637443122 instance=ExtResource("21_cffew")]
 position = Vector2(2, 156)
 
 [connection signal="pressed" from="Menu/craftingViSToggle" to="." method="_on_crafting_vi_s_toggle_pressed"]

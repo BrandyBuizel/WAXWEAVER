@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemTrinket" format=3 uid="uid://c6rqn72swxmom"]
+
+[ext_resource type="Script" uid="uid://b2wymlsi5uu4e" path="res://item_resources/item_classes/ItemTrinket.gd" id="1_jc0t4"]
+[ext_resource type="Texture2D" uid="uid://dgd7ifh61wixb" path="res://items/trinket/special/flashlight.png" id="2_yyi6e"]
+
+[resource]
+script = ExtResource("1_jc0t4")
+specialProperties = Array[String](["emitLight"])
+itemName = "Flashlight"
+desc = "provides light when worn"
+texture = ExtResource("2_yyi6e")
+maxStackSize = 1

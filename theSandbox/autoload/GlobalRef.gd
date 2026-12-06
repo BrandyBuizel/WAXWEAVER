@@ -65,6 +65,8 @@ var commandLineAvailable :bool = false
 
 var steamInitialized:bool=false
 
+var isFireflyNight:bool=false
+
 func _ready():
 	pass
 	
@@ -94,30 +96,7 @@ func clearEverything():
 
 func _process(delta):
 	
-	##################### to improve using match because I cant figure this shit out rn
 	moonPhase = (GlobalRef.dayCount % 10) + 1
-	
-	
-	#if moon % 9 == 0: 
-		#moonPhase = 9
-	#elif moon % 8 == 0: 
-		#moonPhase = 8
-	#elif moon % 7 == 0: 
-		#moonPhase = 7
-	#elif moon % 6 == 0: 
-		#moonPhase = 6
-	#elif moon % 5 == 0: 
-		#moonPhase = 5
-	#elif moon % 4 == 0: 
-		#moonPhase = 4
-	#elif moon % 3 == 0: 
-		#moonPhase = 3
-	#elif moon % 2 == 0: 
-		#moonPhase = 2
-	#elif moon % 1 == 0: 
-		#moonPhase = 1
-	#else: 
-		#moonPhase = 10
 	
 	dayCount = GlobalRef.globalTick / GlobalRef.dayLength
 	
@@ -130,11 +109,18 @@ func _process(delta):
 	
 	## double-check night is over
 	if isNight() != isNight and !isNight():
+		if randi()%3 == 0:
+			isFireflyNight = true
+		else:
+			isFireflyNight = false
+			if moonPhase == 5:
+				isFireflyNight = true
 		emit_signal("newDay")
-		print("Day: ", dayCount, " Moon Phase: ", moonPhase)
+		print("Day: ", dayCount, "; Moon Phase: ", moonPhase, "; Firefly Night: ", isFireflyNight)
+		
 		#print(moon)	
 func isNight():
-	return currentTime > 0.55
+	return currentTime > 0.5
 
 func _physics_process(delta):
 	fastTick += 1

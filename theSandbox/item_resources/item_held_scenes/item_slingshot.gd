@@ -56,4 +56,3 @@ func fire(delta):
 	#print(Vector2(1,0).rotated(origin.global_rotation))
 	ins.position = GlobalRef.player.position
 	GlobalRef.player.get_parent().add_child(ins)
-

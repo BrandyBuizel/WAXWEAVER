@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemTrinket" format=3 uid="uid://bqbic70t0sqxi"]
+
+[ext_resource type="Script" uid="uid://b2wymlsi5uu4e" path="res://item_resources/item_classes/ItemTrinket.gd" id="1_tpppf"]
+[ext_resource type="Texture2D" uid="uid://clhdoo1o5kk47" path="res://items/trinket/combat/fireBug.png" id="2_vswh4"]
+
+[resource]
+script = ExtResource("1_tpppf")
+specialProperties = Array[String](["firecharm"])
+itemName = "Firebug"
+desc = "+25% chance of inflicting
+burning
+5s duration
+"
+texture = ExtResource("2_vswh4")
+maxStackSize = 1

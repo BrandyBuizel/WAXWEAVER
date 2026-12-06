@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemTrinket" format=3 uid="uid://dwngell3m4drf"]
+
+[ext_resource type="Script" uid="uid://b2wymlsi5uu4e" path="res://item_resources/item_classes/ItemTrinket.gd" id="1_b04yv"]
+[ext_resource type="Texture2D" uid="uid://df3d044i08ll2" path="res://items/trinket/curses/curseBlood.png" id="2_7cvfk"]
+
+[resource]
+script = ExtResource("1_b04yv")
+addDefense = -100
+addMeleeDamage = 2.0
+itemName = "Curse of Blood"
+desc = "+200% melee damage
+-100 defence"
+texture = ExtResource("2_7cvfk")
+maxStackSize = 1
+metadata/_custom_type_script = "uid://b2wymlsi5uu4e"

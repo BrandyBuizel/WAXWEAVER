@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemTrinket" format=3 uid="uid://b0hjug0e6wdd8"]
+
+[ext_resource type="Script" uid="uid://b2wymlsi5uu4e" path="res://item_resources/item_classes/ItemTrinket.gd" id="1_hd8gf"]
+[ext_resource type="Texture2D" uid="uid://dn2fk508m8r5m" path="res://items/trinket/combat/screwdriver.png" id="2_xbs5y"]
+
+[resource]
+script = ExtResource("1_hd8gf")
+addAttackSpeed = 0.15
+itemName = "Screwdriver"
+desc = "+15% attack speed"
+texture = ExtResource("2_xbs5y")
+maxStackSize = 1

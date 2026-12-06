@@ -1,32 +1,16 @@
-[gd_resource type="Resource" script_class="ItemTrinket" load_steps=3 format=3 uid="uid://1q7xxpxaa0jd"]
+[gd_resource type="Resource" script_class="ItemTrinket" format=3 uid="uid://1q7xxpxaa0jd"]
 
-[ext_resource type="Script" path="res://item_resources/item_classes/ItemTrinket.gd" id="1_0kqcw"]
+[ext_resource type="Script" uid="uid://b2wymlsi5uu4e" path="res://item_resources/item_classes/ItemTrinket.gd" id="1_0kqcw"]
 [ext_resource type="Texture2D" uid="uid://b8bncx6j3b8on" path="res://items/trinket/curses/curseFragile.png" id="2_i4d0h"]
 
 [resource]
 script = ExtResource("1_0kqcw")
-description = ""
-specialProperties = Array[String]([])
-sceneToLoad = ""
 addSpeed = 0.2
 addJump = 0.2
-addSwim = 0.0
-extraJumps = 0
 addDefense = -4
-addMeleeDamage = 0.0
-addRangedDamage = 0.0
-addHealingMultiplier = 0.0
-addKnockback = 0.0
-addAttackSpeed = 0.0
-addcriticalStrikeChance = 0
-miningMultiplier = 0.0
-statusImmunities = Array[String]([])
 itemName = "Curse of Fragility"
-subtext = ""
 desc = "-4 Defense
 +20% Movement speed
 +20% jump"
 texture = ExtResource("2_i4d0h")
 maxStackSize = 1
-clickToUse = false
-infiniteReach = false

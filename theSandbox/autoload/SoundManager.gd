@@ -24,28 +24,37 @@ func _process(delta):
 	#blockMineVol  = 1.0
 	#blockBreakVol = 1.2
 	
-	
-	
 	if is_instance_valid(GlobalRef.currentPlanet) and is_instance_valid(GlobalRef.player):
 		var pos = GlobalRef.currentPlanet.posToTile(GlobalRef.player.position)
 		if pos == null:
 			return
 		var depth = GlobalRef.currentPlanet.getSurfaceDistance(pos.x,pos.y)
-		var wet = (depth - 20.5) / 100.0
-		wet = clamp(wet,0.0,0.5)
-		var effect = AudioServer.get_bus_effect(1,1) # gets reverb
-		#effect.wet = wet
-		#effect.tap1_level_db = wet
-		#effect.tap2_level_db = wet
 		
+		# 0.5 - 1.0
+		(depth - 20.5) / 100.0
+		var fireflyLOUDNESS = clamp(0.5, 0.0, 1)
+		if GlobalRef.isNight() && GlobalRef.isFireflyNight && GlobalRef.globalTick % 45 == 0: 
+			playAmbient("ambient/fireflies"+str(randi()%8+1),0.03)
+		
+		
+		
+		var wet = (depth - 20.5) / 100.0
+		wet = clamp(wet,0.0,0.2)
+		
+		
+		var effect = AudioServer.get_bus_effect(1,1) # gets reverb
+		effect.wet = wet
+		var effect2 = AudioServer.get_bus_effect(1,2) 
+		
+		
+		var musicCount = 8
 		if musicNode == null:
 			randomMusicTick += delta
 			if randomMusicTick >= 180:
-				var penis = randi() % 7
+				var penis = randi() % musicCount
 				if lastplayedmusic == penis:
 					penis += 1
-					penis = penis % 7
-				
+					penis = penis % musicCount
 				if GlobalRef.globalTick < 900:
 					penis = 3
 				if GlobalRef.player.position.length() < 64:
@@ -66,7 +75,11 @@ func _process(delta):
 						playMusic("music/eyes",0.2) # https://www.newgrounds.com/audio/listen/1381914
 					6:
 						playMusic("music/ticks",0.1) # https://www.newgrounds.com/audio/listen/1382542
-					7: 
+					7:
+						playMusic("music/reweaver156worms",0.1)
+					8:
+						playMusic("music/reweaverNot3d",0.1)
+					9: ## special, not in the main pool
 						playMusic("music/reweaverCore",0.1)
 				
 				lastplayedmusic = penis

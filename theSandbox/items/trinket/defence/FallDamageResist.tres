@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemTrinket" format=3 uid="uid://cb7aol1l8cfj6"]
+
+[ext_resource type="Script" uid="uid://b2wymlsi5uu4e" path="res://item_resources/item_classes/ItemTrinket.gd" id="1_waab5"]
+[ext_resource type="Texture2D" uid="uid://bbxfw33q5ofrm" path="res://items/trinket/defence/fallDamageResist.png" id="2_kycd8"]
+
+[resource]
+script = ExtResource("1_waab5")
+specialProperties = Array[String](["fallImmune"])
+itemName = "Invisible Parachute"
+desc = "+immunity to fall damage"
+texture = ExtResource("2_kycd8")
+maxStackSize = 1

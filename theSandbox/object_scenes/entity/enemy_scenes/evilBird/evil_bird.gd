@@ -50,6 +50,7 @@ func chase(delta):
 		targetY = -2.0
 	if getSurface() < 0.0 and !GlobalRef.isNight():
 		targetY = -2.0
+		targetX = -targetX
 	if getWater() > 0.5:
 		targetY = -2.0 # bird will not be able to enter water
 		targetX *= -1.0

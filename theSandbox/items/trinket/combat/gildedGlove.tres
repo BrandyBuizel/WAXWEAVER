@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemTrinket" format=3 uid="uid://d3ibiac8h4ydw"]
+
+[ext_resource type="Script" uid="uid://b2wymlsi5uu4e" path="res://item_resources/item_classes/ItemTrinket.gd" id="1_dw53k"]
+[ext_resource type="Texture2D" uid="uid://ur8g87ugfgx3" path="res://items/trinket/combat/gildedGlove.png" id="2_7esd2"]
+
+[resource]
+script = ExtResource("1_dw53k")
+addDefense = 2
+addKnockback = 0.15
+itemName = "Gilded Glove"
+desc = "+15% knockback
++2 defense"
+texture = ExtResource("2_7esd2")
+maxStackSize = 1

@@ -203,12 +203,18 @@ var data = {
 	3030:load("res://items/fish/Catfish.tres"),
 	3031:load("res://items/food/FishCatGrilled.tres"),
 	3032:load("res://items/food/FishAndChips.tres"),
-	3033:load("res://items/trinket/SpringShoes.tres"),
-	3034:load("res://items/trinket/ComftySocks.tres"),
+	
+	3033:load("res://items/trinket/mobility/SpringShoes.tres"),
+	3034:load("res://items/trinket/mobility/ComftySocks.tres"),
+	
 	3035:load("res://items/weapons/arrows/GoldenArrow.tres"),
-	3036:load("res://items/trinket/GoldenRing.tres"),
+	
+	3036:load("res://items/trinket/defence/GoldenRing.tres"),
+	
 	3037:load("res://items/food/Apple.tres"),
-	3038:load("res://items/trinket/Flashlight.tres"),
+	
+	3038:load("res://items/trinket/special/Flashlight.tres"),
+	
 	3039:load("res://items/weapons/arrows/PoisonArrow.tres"),
 	3040:load("res://items/tools/explosives/bomb.tres"),
 	
@@ -240,10 +246,10 @@ var data = {
 	3064:load("res://items/dye/DyeBrown.tres"),
 	3065:load("res://items/dye/DyePink.tres"),
 	
-	3066:load("res://items/trinket/Dice.tres"),
-	3067:load("res://items/trinket/BoxingGlove.tres"),
-	3068:load("res://items/trinket/BandAid.tres"),
-	3069:load("res://items/trinket/Flipper.tres"),
+	3066:load("res://items/trinket/combat/Dice.tres"),
+	3067:load("res://items/trinket/combat/BoxingGlove.tres"),
+	3068:load("res://items/trinket/defence/BandAid.tres"),
+	3069:load("res://items/trinket/mobility/Flipper.tres"),
 	3070:load("res://items/trinket/curses/CurseStone.tres"),
 	3071:load("res://items/trinket/curses/CurseFragile.tres"),
 	3072:load("res://items/trinket/curses/CurseMoonwalk.tres"),
@@ -320,19 +326,19 @@ var data = {
 	3135:load("res://items/material/bonemeal/bonemeal.tres"),
 	3136:load("res://items/food/MagicDinner.tres"),
 	
-	3137:load("res://items/trinket/DoubleJump.tres"),
-	3138:load("res://items/trinket/BubbleWand.tres"),
-	3139:load("res://items/trinket/FireCharm.tres"),
-	3140:load("res://items/trinket/PoisonCharm.tres"),
-	3141:load("res://items/trinket/screwdriver.tres"),
-	3142:load("res://items/trinket/Dash.tres"),
-	3143:load("res://items/trinket/DiceSnakeEyes.tres"),
-	3144:load("res://items/trinket/DiceSet.tres"),
-	3145:load("res://items/trinket/GoldenFeather.tres"),
-	3146:load("res://items/trinket/SickKicks.tres"),
-	3147:load("res://items/trinket/FallDamageResist.tres"),
-	3148:load("res://items/trinket/SuperKicks.tres"),
-	3149:load("res://items/trinket/DefensiveShield.tres"),
+	3137:load("res://items/trinket/mobility/feather/jumpFeather.tres"),
+	3138:load("res://items/trinket/mobility/BubbleWand.tres"),
+	3139:load("res://items/trinket/combat/fireBug.tres"),
+	3140:load("res://items/trinket/combat/snakeTooth.tres"),
+	3141:load("res://items/trinket/combat/screwdriver.tres"),
+	3142:load("res://items/trinket/mobility/Dash.tres"),
+	3143:load("res://items/trinket/combat/DiceSnakeEyes.tres"),
+	3144:load("res://items/trinket/combat/punchCard.tres"),
+	3145:load("res://items/trinket/mobility/feather/doubleFeather.tres"),
+	3146:load("res://items/trinket/mobility/SickKicks.tres"),
+	3147:load("res://items/trinket/defence/FallDamageResist.tres"),
+	3148:load("res://items/trinket/mobility/SuperKicks.tres"),
+	3149:load("res://items/trinket/combat/gildedGlove.tres"),
 	
 	3150:load("res://items/material/StickyWax.tres"),
 	3151:load("res://items/tools/fiber/FiberSword.tres"),
@@ -344,16 +350,17 @@ var data = {
 	3157:load("res://items/armors/fiber/FiberPants.tres"),
 	3158:load("res://items/weapons/bows/FiberBow.tres"),
 	
-	3159:load("res://items/trinket/Hardhat.tres"),
-	3160:load("res://items/trinket/Jackhammer.tres"),
-	3161:load("res://items/trinket/ConfusionBrain.tres"),
-	3162:load("res://items/trinket/ShockAbsorber.tres"),
-	3163:load("res://items/trinket/InstructionManual.tres"),
-	3164:load("res://items/trinket/PocketSpigot.tres"),
-	3165:load("res://items/trinket/Antidote.tres"),
-	3166:load("res://items/trinket/Handwarmer.tres"),
-	3167:load("res://items/trinket/RepairKit.tres"),
-	3168:load("res://items/trinket/GoodLuckCharm.tres"),
+	3159:load("res://items/trinket/special/Hardhat.tres"),
+	3160:load("res://items/trinket/special/Jackhammer.tres"),
+	3161:load("res://items/trinket/defence/ConfusionBrain.tres"),
+	3162:load("res://items/trinket/defence/ShockAbsorber.tres"),
+	3163:load("res://items/trinket/defence/InstructionManual.tres"),
+	3164:load("res://items/trinket/defence/PocketSpigot.tres"),
+	3165:load("res://items/trinket/defence/Antidote.tres"),
+	3166:load("res://items/trinket/defence/Handwarmer.tres"),
+	3167:load("res://items/trinket/defence/RepairKit.tres"),
+	3168:load("res://items/trinket/defence/GoodLuckCharm.tres"),
+	
 	3169:load("res://items/weapons/throwingknives/ThrowingKnife.tres"),
 	
 	3170:load("res://items/upgrades/PraffinWin.tres"),
@@ -384,16 +391,16 @@ var data = {
 	3190:load("res://items/food/PotatoBread.tres"),
 	3191:load("res://items/food/FishSandwich.tres"),
 	
-	3192:load("res://items/trinket/Medkit.tres"),
-	3193:load("res://items/trinket/Drill.tres"),
+	3192:load("res://items/trinket/special/Medkit.tres"),
+	3193:load("res://items/trinket/combat/Drill.tres"),
 	
 	3194:load("res://items/tools/bossSummoner/WeaverSpawner.tres"),
 	3195:load("res://items/upgrades/CandyEyeball.tres"),
 	3196:load("res://items/food/SunflowerCracker.tres"),
-	3197:load("res://items/trinket/LittleMan.tres"),
+	3197:load("res://items/trinket/combat/LittleMan.tres"),
 	3198:load("res://items/tools/PomniPickaxe.tres"),
 	3199:load("res://items/weapons/staffs/explosive/explosiveStaff.tres"),
-	3200:load("res://items/trinket/IVBAG.tres"),
+	3200:load("res://items/trinket/defence/IVBAG.tres"),
 	
 	3201:load("res://items/vanity/finalGroup/BackwardsHat.tres"),
 	3202:load("res://items/vanity/finalGroup/Beater.tres"),
@@ -429,7 +436,8 @@ var data = {
 	3227:load("res://items/vanity/bile/bOutHat.tres"),
 	3228:load("res://items/vanity/bile/bOutShoes.tres"),
 	
-	
+	3229:load("res://items/trinket/mobility/feather/shinyFeather.tres"),
+	3230:load("res://items/trinket/curses/curseBlood.tres"),
 	
 	# chairs 6000 - 6049
 	6000:load("res://items/blocks/furniture/chairs/WoodenChair.tres"),

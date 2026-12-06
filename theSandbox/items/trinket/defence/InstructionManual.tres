@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemTrinket" format=3 uid="uid://be4b1y7j3ai77"]
+
+[ext_resource type="Script" uid="uid://b2wymlsi5uu4e" path="res://item_resources/item_classes/ItemTrinket.gd" id="1_res28"]
+[ext_resource type="Texture2D" uid="uid://dh514blw7yo8s" path="res://items/trinket/defence/instructionManual.png" id="2_ug3n8"]
+
+[resource]
+script = ExtResource("1_res28")
+statusImmunities = Array[String](["confused"])
+itemName = "How-To Guide"
+desc = "+immunity to confusion
+"
+texture = ExtResource("2_ug3n8")
+maxStackSize = 1

@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="ItemTrinket" format=3 uid="uid://bow40mosmghen"]
+
+[ext_resource type="Script" uid="uid://b2wymlsi5uu4e" path="res://item_resources/item_classes/ItemTrinket.gd" id="1_k13t8"]
+[ext_resource type="Texture2D" uid="uid://bwuxr407calp4" path="res://items/trinket/mobility/feather/gildedFeather1.png" id="2_c8b5w"]
+[ext_resource type="Texture2D" uid="uid://dlru7pyqgy5gd" path="res://items/trinket/mobility/feather/gildedFeather2.png" id="3_he2id"]
+[ext_resource type="Texture2D" uid="uid://b6aghtfllhheu" path="res://items/trinket/mobility/feather/gildedFeather3.png" id="4_h6d02"]
+[ext_resource type="Texture2D" uid="uid://buf64x1nl06fd" path="res://items/trinket/mobility/feather/gildedFeather4.png" id="5_8mlv7"]
+[ext_resource type="Texture2D" uid="uid://c8v2cl1ipy6he" path="res://items/trinket/mobility/feather/gildedFeather5.png" id="6_124h8"]
+[ext_resource type="Texture2D" uid="uid://swjv8a62jlyq" path="res://items/trinket/mobility/feather/gildedFeather6.png" id="7_8g3kn"]
+
+[sub_resource type="AnimatedTexture" id="AnimatedTexture_c8b5w"]
+frames = 6
+speed_scale = 4.0
+frame_0/texture = ExtResource("2_c8b5w")
+frame_1/texture = ExtResource("3_he2id")
+frame_1/duration = 1.0
+frame_2/texture = ExtResource("4_h6d02")
+frame_2/duration = 1.0
+frame_3/texture = ExtResource("5_8mlv7")
+frame_3/duration = 1.0
+frame_4/texture = ExtResource("6_124h8")
+frame_4/duration = 1.0
+frame_5/texture = ExtResource("7_8g3kn")
+frame_5/duration = 1.0
+
+[resource]
+script = ExtResource("1_k13t8")
+extraJumps = 3
+itemName = "Shiny Feather"
+desc = "+3 additional jumps"
+texture = SubResource("AnimatedTexture_c8b5w")
+maxStackSize = 1

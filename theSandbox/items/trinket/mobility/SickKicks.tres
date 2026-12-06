@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemTrinket" format=3 uid="uid://c88vyt6p1q1br"]
+
+[ext_resource type="Script" uid="uid://b2wymlsi5uu4e" path="res://item_resources/item_classes/ItemTrinket.gd" id="1_ol2hn"]
+[ext_resource type="Texture2D" uid="uid://bjw6wo8fj3eo6" path="res://items/trinket/mobility/sickKicks.png" id="2_05nd6"]
+
+[resource]
+script = ExtResource("1_ol2hn")
+addSpeed = 0.15
+addJump = 0.13
+itemName = "Sick Kicks"
+desc = "+13% jump height
++15% movement speed"
+texture = ExtResource("2_05nd6")
+maxStackSize = 1

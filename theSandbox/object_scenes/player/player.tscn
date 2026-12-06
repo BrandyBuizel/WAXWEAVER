@@ -16,7 +16,7 @@
 [ext_resource type="Texture2D" uid="uid://cplhcq6yo7xsx" path="res://ui_scenes/mouseCursor/mouseIconL.png" id="14_6eu4y"]
 [ext_resource type="PackedScene" uid="uid://dbdj5a5aqufqf" path="res://object_scenes/entity/components/floor_detector.tscn" id="14_7njdi"]
 [ext_resource type="Texture2D" uid="uid://doaoq3qudc4t8" path="res://ui_scenes/mouseCursor/mouseIconR.png" id="15_4usup"]
-[ext_resource type="Texture2D" uid="uid://fcvg6oig8nvy" path="res://items/trinket/bubble.png" id="15_76chl"]
+[ext_resource type="Texture2D" uid="uid://fcvg6oig8nvy" path="res://items/trinket/graphics/bubble.png" id="15_76chl"]
 [ext_resource type="Texture2D" uid="uid://mey6hpxbsj60" path="res://ui_scenes/mouseCursor/mouseIconLR.png" id="15_ygr1y"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8s1yf"]
@@ -252,15 +252,6 @@ size = Vector2(6, 6)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8bj8a"]
 size = Vector2(6, 6)
 
-[sub_resource type="Curve" id="Curve_13sxk"]
-_limits = [0.0, 2.0, 0.0, 1.0]
-_data = [Vector2(0, 0), 0.0, 20.4801, 0, 0, Vector2(0.154412, 1.16189), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
-point_count = 3
-
-[sub_resource type="Gradient" id="Gradient_ffu50"]
-offsets = PackedFloat32Array(0.135246, 1)
-colors = PackedColorArray(1, 1, 1, 1, 0, 0.8, 1, 1)
-
 [sub_resource type="SpriteFrames" id="SpriteFrames_4kxuq"]
 animations = [{
 "frames": [{
@@ -295,6 +286,23 @@ animations = [{
 "name": &"rclick",
 "speed": 5.0
 }]
+
+[sub_resource type="Curve" id="Curve_4usup"]
+_data = [Vector2(0, 0.4), 0.0, 0.0, 0, 0, Vector2(0.50000006, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.4), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_xxgtc"]
+width = 32
+curve = SubResource("Curve_4usup")
+
+[sub_resource type="Curve" id="Curve_13sxk"]
+_limits = [0.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 0), 0.0, 20.4801, 0, 0, Vector2(0.07883817, 0.53913033), 0.0, 0.0, 0, 0, Vector2(0.30705392, 1.2695651), -1.9673469, -1.9673469, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="Gradient" id="Gradient_ffu50"]
+offsets = PackedFloat32Array(0, 0.36778846, 0.8870192)
+colors = PackedColorArray(1, 1, 1, 1, 0.045673072, 0.8091346, 1, 1, 0, 0.37508434, 0.67398864, 1)
 
 [sub_resource type="Curve" id="Curve_7pmm8"]
 _data = [Vector2(0, 0.558157), 0.0, 4.87009, 0, 0, Vector2(0.238971, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -3.50529, 0.0, 0, 0]
@@ -456,31 +464,6 @@ hit_from_inside = true
 [node name="swimmingDetector" parent="." unique_id=1629091460 instance=ExtResource("9_2illf")]
 isEnemy = false
 
-[node name="manaFilled" type="CPUParticles2D" parent="." unique_id=1687054498]
-position = Vector2(0, -6)
-emitting = false
-amount = 4
-texture = ExtResource("13_1otht")
-lifetime = 0.7
-one_shot = true
-explosiveness = 1.0
-lifetime_randomness = 0.21
-local_coords = true
-emission_shape = 1
-emission_sphere_radius = 4.0
-spread = 180.0
-gravity = Vector2(0, 0)
-initial_velocity_min = 10.95
-initial_velocity_max = 10.95
-angular_velocity_min = -424.11
-angular_velocity_max = 424.11
-orbit_velocity_min = -1.55
-orbit_velocity_max = 0.9
-angle_min = -720.0
-angle_max = 720.0
-scale_amount_curve = SubResource("Curve_13sxk")
-color_ramp = SubResource("Gradient_ffu50")
-
 [node name="rightClicker" type="Node2D" parent="." unique_id=619873829]
 process_mode = 3
 z_index = 4096
@@ -496,6 +479,23 @@ texture = ExtResource("10_bh305")
 position = Vector2(4, 4)
 sprite_frames = SubResource("SpriteFrames_4kxuq")
 animation = &"rclick"
+
+[node name="manaFilled" type="CPUParticles2D" parent="rightClicker" unique_id=1687054498]
+emitting = false
+amount = 5
+texture = SubResource("CurveTexture_xxgtc")
+lifetime = 0.7
+one_shot = true
+explosiveness = 0.8
+lifetime_randomness = 0.21
+local_coords = true
+direction = Vector2(0, 0)
+spread = 0.0
+gravity = Vector2(0, 0)
+angle_min = -360.0
+angle_max = 360.0
+scale_amount_curve = SubResource("Curve_13sxk")
+color_ramp = SubResource("Gradient_ffu50")
 
 [node name="FloorDetector" parent="." unique_id=1079508223 instance=ExtResource("14_7njdi")]
 

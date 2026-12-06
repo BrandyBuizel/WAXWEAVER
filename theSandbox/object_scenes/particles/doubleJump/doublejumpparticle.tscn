@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://bq0kvpqe4e67a"]
 
-[ext_resource type="Texture2D" uid="uid://df6oxgvpaamu5" path="res://items/trinket/feather.png" id="1_md58f"]
+[ext_resource type="Texture2D" uid="uid://df6oxgvpaamu5" path="res://items/trinket/graphics/feather.png" id="1_md58f"]
 [ext_resource type="Script" uid="uid://bd5cof8b6m6j5" path="res://object_scenes/particles/doubleJump/doublejumpparticle.gd" id="2_rl1y8"]
-[ext_resource type="Texture2D" uid="uid://ctdf8au8v43d0" path="res://items/trinket/jump.png" id="3_md58f"]
+[ext_resource type="Texture2D" uid="uid://ctdf8au8v43d0" path="res://items/trinket/graphics/jump.png" id="3_md58f"]
 
 [sub_resource type="Curve" id="Curve_dy4ix"]
 _limits = [0.0, 2.0, 0.0, 1.0]
@@ -99,5 +99,7 @@ script = ExtResource("2_rl1y8")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1120106218]
 sprite_frames = SubResource("SpriteFrames_4kxuq")
 autoplay = "default"
+frame = 7
+frame_progress = 0.72911304
 
 [connection signal="finished" from="." to="." method="_on_finished"]

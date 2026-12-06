@@ -105,7 +105,7 @@ var invPacketTick : float = 0.0
 var lastLadderDir :int = 0
 
 ######################################################################
-########################### BASIC FUNTIONS ###########################
+########################### BASIC FUNCTIONS ###########################
 ######################################################################
 
 func _ready():
@@ -140,9 +140,9 @@ func _process(delta):
 	
 	var jumpStretch: float = 0.2
 	
-	if Input.is_action_pressed("move_left") && $rightClicker.position.x < $PlayerLayers.position.x: 
+	if Input.is_action_pressed("move_left") && $rightClicker.position.x < $PlayerLayers.position.x && !noClip: 
 		$PlayerLayers.rotation += -movementAngle
-	if Input.is_action_pressed("move_right") && $rightClicker.position.x > $PlayerLayers.position.x: 
+	if Input.is_action_pressed("move_right") && $rightClicker.position.x > $PlayerLayers.position.x && !noClip: 
 		$PlayerLayers.rotation += movementAngle
 	#var holdTick: int = 0
 	#if Input.is_action_just_pressed("jump"):
@@ -500,12 +500,15 @@ func WATERJUMPCAMERALETSGO(body,vel,rot,onFloor,delta):
 		airTime = 0.0 # cancel fall damage
 		return vel
 	
+	
+	
 	if wasInWater and Input.is_action_pressed("jump"):
 		vel.y += -150.0
 		wasInWater = false
 		sendMovementPacket(lastDir,abs(vel.y),0) # jump exit from water
 		# code for leaving water
-			
+	if movementState == 2:
+		jumpsRemaining = Stats.extraJumps
 	if onFloor: # this is where the regular jump is done
 		jumpsRemaining = Stats.extraJumps
 		canDash = true
@@ -1451,9 +1454,10 @@ func playFootstepSound():
 		SoundManager.playSoundStream(stream,global_position,0.5,0.1)
 
 func manaFilled():
-	if is_instance_valid(manaFilledPart):
-		manaFilledPart.position = Vector2(0,-6).rotated( rotated * (PI/2) )
-		manaFilledPart.emitting = true
+	$rightClicker/manaFilled.emitting = true
+	#if is_instance_valid(manaFilledPart):
+		#manaFilledPart.position = Vector2(0,-6).rotated( rotated * (PI/2) )
+		#manaFilledPart.emitting = true
 
 func spawnGiftParticle():
 	var ins = gift.instantiate()

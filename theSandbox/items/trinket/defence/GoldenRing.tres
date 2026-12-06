@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemTrinket" format=3 uid="uid://bq7c3xp3gq1iw"]
+
+[ext_resource type="Script" uid="uid://b2wymlsi5uu4e" path="res://item_resources/item_classes/ItemTrinket.gd" id="1_m4ekn"]
+[ext_resource type="Texture2D" uid="uid://dttreuohrfsfl" path="res://items/trinket/defence/goldenRing.png" id="2_ofwah"]
+
+[resource]
+script = ExtResource("1_m4ekn")
+addDefense = 2
+itemName = "Golden Ring"
+desc = "+2 defense"
+texture = ExtResource("2_ofwah")
+maxStackSize = 1

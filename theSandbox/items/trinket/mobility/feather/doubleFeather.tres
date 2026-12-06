@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemTrinket" format=3 uid="uid://dm748k013vj0n"]
+
+[ext_resource type="Script" uid="uid://b2wymlsi5uu4e" path="res://item_resources/item_classes/ItemTrinket.gd" id="1_icfyq"]
+[ext_resource type="Texture2D" uid="uid://cgs311kxymnxe" path="res://items/trinket/mobility/feather/doubleFeather.png" id="2_g7yd6"]
+
+[resource]
+script = ExtResource("1_icfyq")
+extraJumps = 2
+itemName = "Double Feather"
+desc = "+2 additional jumps"
+texture = ExtResource("2_g7yd6")
+maxStackSize = 1

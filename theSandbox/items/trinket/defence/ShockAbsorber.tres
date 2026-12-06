@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemTrinket" format=3 uid="uid://dwu57yvgksmj6"]
+
+[ext_resource type="Script" uid="uid://b2wymlsi5uu4e" path="res://item_resources/item_classes/ItemTrinket.gd" id="1_efrk4"]
+[ext_resource type="Texture2D" uid="uid://ce4xdsmjst5w" path="res://items/trinket/defence/shockAbsorber.png" id="2_ypdqg"]
+
+[resource]
+script = ExtResource("1_efrk4")
+specialProperties = Array[String](["knockbackImmune"])
+itemName = "Shock Absorber"
+desc = "+100% knockback resistance"
+texture = ExtResource("2_ypdqg")
+maxStackSize = 1
