@@ -812,6 +812,7 @@ text = "time: 0.0"
 label_settings = SubResource("LabelSettings_bk67w")
 
 [node name="shop" parent="." unique_id=637443122 instance=ExtResource("21_cffew")]
+visible = false
 position = Vector2(2, 156)
 
 [connection signal="pressed" from="Menu/craftingViSToggle" to="." method="_on_crafting_vi_s_toggle_pressed"]

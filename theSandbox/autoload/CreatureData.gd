@@ -73,7 +73,9 @@ func determineContext(tile,planet):
 			if planet.getSurfaceDistance(tile.x,tile.y) > 20.0:
 				return 2 # is cave
 			if GlobalRef.isNight():
-				return 1 # surface night
+				if GlobalRef.isFireflyNight:
+					return 11 # surface firefly night
+				else: return 1 # surface night
 			return 0 #surface day
 		1: # desert
 			if planet.getSurfaceDistance(tile.x,tile.y) > 20.0:

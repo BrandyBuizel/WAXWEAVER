@@ -1,13 +1,14 @@
-[gd_scene load_steps=2 format=3 uid="uid://c5ikt4hqyhdoy"]
+[gd_scene format=3 uid="uid://c5ikt4hqyhdoy"]
 
-[ext_resource type="Script" path="res://world_scenes/planet/planet.gd" id="1_8tc4r"]
+[ext_resource type="Script" uid="uid://d3qdxy581bkog" path="res://world_scenes/planet/planet.gd" id="1_8tc4r"]
 
-[node name="Planet" type="Node2D"]
+[node name="Planet" type="Node2D" unique_id=187221259]
 script = ExtResource("1_8tc4r")
+SIZEINCHUNKS = 17
 
-[node name="PLANETDATA" type="PLANETDATA" parent="."]
+[node name="PLANETDATA" type="PLANETDATA" parent="." unique_id=472077157]
 
-[node name="ChunkContainer" type="Node2D" parent="."]
+[node name="ChunkContainer" type="Node2D" parent="." unique_id=818747620]
 
-[node name="EntityContainer" type="Node2D" parent="." groups=["planet"]]
+[node name="EntityContainer" type="Node2D" parent="." unique_id=1102099633 groups=["planet"]]
 visibility_layer = 8

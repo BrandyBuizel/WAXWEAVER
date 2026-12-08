@@ -14,6 +14,8 @@ BLOCKGLASS::BLOCKGLASS() {
     rotateTextureToGravity = true;
     connectedTexture = true;
     soundMaterial = 6;
+    isTransparent = true;
+
 
 }
 

@@ -1,24 +1,24 @@
-[gd_scene load_steps=3 format=3 uid="uid://cq6k7eeybndp6"]
+[gd_scene format=3 uid="uid://cq6k7eeybndp6"]
 
-[ext_resource type="Script" path="res://object_scenes/lightmapCover/lightmap.gd" id="1_jgjjb"]
+[ext_resource type="Script" uid="uid://utildgdkuv2v" path="res://object_scenes/lightmapCover/lightmap.gd" id="1_jgjjb"]
 [ext_resource type="Material" uid="uid://cdwh8i1rhf0k3" path="res://object_scenes/lightmapCover/lightmap.tres" id="2_k1ric"]
 
-[node name="Lightmap" type="Node2D"]
+[node name="Lightmap" type="Node2D" unique_id=1868545968]
 z_index = 2
 script = ExtResource("1_jgjjb")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1637072682]
 texture_filter = 2
 material = ExtResource("2_k1ric")
 scale = Vector2(8, 8)
 centered = false
 
-[node name="dropShadow" type="Sprite2D" parent="."]
+[node name="dropShadow" type="Sprite2D" parent="." unique_id=1797379913]
 modulate = Color(0, 0, 0, 0.290196)
 visibility_layer = 128
 z_index = -7
 texture_filter = 1
 
-[node name="LIGHTMAP" type="LIGHTMAP" parent="."]
+[node name="LIGHTMAP" type="LIGHTMAP" parent="." unique_id=901558688]
 
 [connection signal="image_updated" from="LIGHTMAP" to="." method="_on_lightmap_image_updated"]

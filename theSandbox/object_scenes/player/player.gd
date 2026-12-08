@@ -140,9 +140,9 @@ func _process(delta):
 	
 	var jumpStretch: float = 0.2
 	
-	if Input.is_action_pressed("move_left") && $rightClicker.position.x < $PlayerLayers.position.x && !noClip: 
+	if Input.is_action_pressed("move_left") && $rightClicker.position < $PlayerLayers.position && !noClip: 
 		$PlayerLayers.rotation += -movementAngle
-	if Input.is_action_pressed("move_right") && $rightClicker.position.x > $PlayerLayers.position.x && !noClip: 
+	if Input.is_action_pressed("move_right") && $rightClicker.position > $PlayerLayers.position && !noClip: 
 		$PlayerLayers.rotation += movementAngle
 	#var holdTick: int = 0
 	#if Input.is_action_just_pressed("jump"):
