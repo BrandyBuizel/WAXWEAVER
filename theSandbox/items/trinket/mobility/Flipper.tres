@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemTrinket" format=3 uid="uid://c8t6w5iwsmvkc"]
+
+[ext_resource type="Script" uid="uid://b2wymlsi5uu4e" path="res://item_resources/item_classes/ItemTrinket.gd" id="1_kwdw2"]
+[ext_resource type="Texture2D" uid="uid://dnx7g8evxdx8x" path="res://items/trinket/mobility/flipper.png" id="2_1cr0d"]
+
+[resource]
+script = ExtResource("1_kwdw2")
+addSwim = 1.0
+itemName = "Flipper"
+desc = "+100% swim speed"
+texture = ExtResource("2_1cr0d")
+maxStackSize = 1

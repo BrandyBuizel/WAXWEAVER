@@ -5,6 +5,7 @@ var radius :int = 3
 
 func _ready():
 	$CPUParticles2D.emitting = true
+	$CPUParticles2D2.emitting = true
 	SoundManager.playSound("items/boom",global_position,1.0,0.1)
 	$Hurtbox2/CollisionShape2D.shape.radius = (radius * 8) + 4
 	await get_tree().create_timer(0.2).timeout

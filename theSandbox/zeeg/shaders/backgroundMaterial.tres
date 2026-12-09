@@ -1,6 +1,6 @@
-[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://1ljopdtj4368"]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://1ljopdtj4368"]
 
-[ext_resource type="Shader" path="res://world_scenes/chunk/chunk.gdshader" id="1_8rorj"]
+[ext_resource type="Shader" uid="uid://xgjrtoovrbdj" path="res://world_scenes/chunk/chunk.gdshader" id="1_8rorj"]
 
 [resource]
 shader = ExtResource("1_8rorj")

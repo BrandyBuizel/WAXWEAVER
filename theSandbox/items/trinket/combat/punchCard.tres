@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="ItemTrinket" format=3 uid="uid://bxjbfot6gg8mb"]
+
+[ext_resource type="Script" uid="uid://b2wymlsi5uu4e" path="res://item_resources/item_classes/ItemTrinket.gd" id="1_mht0t"]
+[ext_resource type="Texture2D" uid="uid://kj6dghjwx0si" path="res://items/trinket/combat/punchCard1.png" id="2_8yk0u"]
+[ext_resource type="Texture2D" uid="uid://bvwvl5q738jxg" path="res://items/trinket/combat/punchCard2.png" id="3_r45qu"]
+[ext_resource type="Texture2D" uid="uid://cifavew3dw5xs" path="res://items/trinket/combat/punchCard3.png" id="4_vpfre"]
+[ext_resource type="Texture2D" uid="uid://c86yutc3mgcc1" path="res://items/trinket/combat/punchCard4.png" id="5_7up0q"]
+[ext_resource type="Texture2D" uid="uid://bv8n2o636mttv" path="res://items/trinket/combat/punchCard5.png" id="6_fbuh5"]
+[ext_resource type="Texture2D" uid="uid://di0itbp2yc6pk" path="res://items/trinket/combat/punchCard6.png" id="7_l2i6c"]
+[ext_resource type="Texture2D" uid="uid://bykhrpahousdv" path="res://items/trinket/combat/punchCard7.png" id="8_vq6p6"]
+[ext_resource type="Texture2D" uid="uid://dyeke22k87jeh" path="res://items/trinket/combat/punchCard8.png" id="9_33i7b"]
+
+[sub_resource type="AnimatedTexture" id="AnimatedTexture_yqm27"]
+frames = 8
+speed_scale = 2.0
+frame_0/texture = ExtResource("2_8yk0u")
+frame_1/texture = ExtResource("3_r45qu")
+frame_1/duration = 1.0
+frame_2/texture = ExtResource("4_vpfre")
+frame_2/duration = 1.0
+frame_3/texture = ExtResource("5_7up0q")
+frame_3/duration = 1.0
+frame_4/texture = ExtResource("6_fbuh5")
+frame_4/duration = 1.0
+frame_5/texture = ExtResource("7_l2i6c")
+frame_5/duration = 1.0
+frame_6/texture = ExtResource("8_vq6p6")
+frame_6/duration = 1.0
+frame_7/texture = ExtResource("9_33i7b")
+frame_7/duration = 1.0
+
+[resource]
+script = ExtResource("1_mht0t")
+addcriticalStrikeChance = 16
+itemName = "Punch Card"
+desc = "+16% critical strike chance"
+texture = SubResource("AnimatedTexture_yqm27")
+maxStackSize = 1

@@ -57,9 +57,9 @@ func _process(delta):
 	$bg/backgroundLayer.scroll(Vector2(0.1 * delta * 60.0,0))
 	if mouseIcon != null and mouseIcon.visible:
 		mouseIcon.position = get_local_mouse_position()
+	waitUntilMusic += 1
 	if waitUntilMusic == 1200:
 		$Music.play()
-	waitUntilMusic += 1
 	if Input.is_action_pressed("pause"):
 		holdToClearSave += 1
 		if holdToClearSave > 600:
@@ -192,7 +192,7 @@ func _on_yes_pressed():
 
 
 func _on_discord_pressed():
-	Saving.open_site("https://discord.com/invite/2EE8WAh9Hv")
+	Saving.open_site("https://discord.gg/2EE8WAh9Hv")
 
 
 func _on_open_directory_pressed():

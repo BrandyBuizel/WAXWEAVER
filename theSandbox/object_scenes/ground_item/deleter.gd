@@ -10,7 +10,6 @@ func _ready():
 	checkRand = randi() % 4
 
 func _process(delta):
-
 	if checkTick % 4 == checkRand:
 		var tile = planet.posToTile(parent.position)
 		if tile == null: # delete if enemy goes outside planet boundaries

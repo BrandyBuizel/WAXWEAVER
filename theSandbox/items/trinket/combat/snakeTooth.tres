@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemTrinket" format=3 uid="uid://ddw7kirumerdl"]
+
+[ext_resource type="Script" uid="uid://b2wymlsi5uu4e" path="res://item_resources/item_classes/ItemTrinket.gd" id="1_6psww"]
+[ext_resource type="Texture2D" uid="uid://cqwqbd737nx02" path="res://items/trinket/combat/snakeTooth.png" id="2_3kbtr"]
+
+[resource]
+script = ExtResource("1_6psww")
+specialProperties = Array[String](["poisoncharm"])
+itemName = "Poisonous Spellbook"
+desc = "+25% chance of inflicting
+poison 
+5s duration
+"
+texture = ExtResource("2_3kbtr")
+maxStackSize = 1

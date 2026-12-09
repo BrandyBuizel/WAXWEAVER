@@ -1,16 +1,21 @@
-[gd_scene load_steps=4 format=3 uid="uid://di3umfpdhpfwu"]
+[gd_scene format=3 uid="uid://di3umfpdhpfwu"]
 
 [ext_resource type="Texture2D" uid="uid://bxvvi7x7b6i2a" path="res://object_scenes/specialResource/statusEffects/effectParticles/burn.png" id="1_xqge5"]
-[ext_resource type="Script" path="res://object_scenes/specialResource/statusEffects/effectParticles/statusParticle.gd" id="2_v42g8"]
+[ext_resource type="Script" uid="uid://dmcgudgwkqspy" path="res://object_scenes/specialResource/statusEffects/effectParticles/statusParticle.gd" id="2_v42g8"]
+[ext_resource type="Texture2D" uid="uid://c72b0h4kkpt0m" path="res://object_scenes/specialResource/statusEffects/effectParticles/smoke.png" id="3_v5nhq"]
 
 [sub_resource type="Curve" id="Curve_5ubax"]
 _data = [Vector2(0, 0), 0.0, 6.85577, 0, 0, Vector2(0.133641, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -3.73244, 0.0, 0, 0]
 point_count = 3
 
-[node name="BurningPart" type="CPUParticles2D"]
+[sub_resource type="Curve" id="Curve_mm1bc"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.23790322, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[node name="BurningPart" type="CPUParticles2D" unique_id=991544947]
 amount = 5
-lifetime = 0.5
 texture = ExtResource("1_xqge5")
+lifetime = 0.5
 emission_shape = 1
 emission_sphere_radius = 5.0
 gravity = Vector2(0, -50)
@@ -18,3 +23,19 @@ angle_min = -6.0
 angle_max = 16.0
 scale_amount_curve = SubResource("Curve_5ubax")
 script = ExtResource("2_v42g8")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1221290772]
+texture = ExtResource("3_v5nhq")
+lifetime = 1.35
+speed_scale = 0.7
+explosiveness = 0.2
+randomness = 0.4
+emission_shape = 1
+emission_sphere_radius = 4.65
+spread = 88.35
+gravity = Vector2(0, -100)
+orbit_velocity_min = -0.6
+orbit_velocity_max = 0.6
+angle_min = -6.0
+angle_max = 6.0
+scale_amount_curve = SubResource("Curve_mm1bc")

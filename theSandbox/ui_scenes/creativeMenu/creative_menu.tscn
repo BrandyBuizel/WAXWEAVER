@@ -1,6 +1,6 @@
-[gd_scene load_steps=9 format=3 uid="uid://ksl0y6max404"]
+[gd_scene format=3 uid="uid://ksl0y6max404"]
 
-[ext_resource type="Script" path="res://ui_scenes/creativeMenu/creative_menu.gd" id="1_htgvq"]
+[ext_resource type="Script" uid="uid://d374iybgqp15d" path="res://ui_scenes/creativeMenu/creative_menu.gd" id="1_htgvq"]
 [ext_resource type="Texture2D" uid="uid://b51lnrojcq5n6" path="res://ui_scenes/shop/shopIcon.png" id="1_my2cx"]
 [ext_resource type="Texture2D" uid="uid://bcx22gfxix61f" path="res://ui_scenes/creativeMenu/trash.png" id="3_67wd6"]
 
@@ -57,10 +57,10 @@ VScrollBar/styles/scroll = SubResource("StyleBoxFlat_sesr6")
 VScrollBar/styles/scroll_focus = null
 VSlider/constants/center_grabber = 0
 
-[node name="CreativeMenu" type="Node2D"]
+[node name="CreativeMenu" type="Node2D" unique_id=1535445582]
 script = ExtResource("1_htgvq")
 
-[node name="NinePatchRect" type="NinePatchRect" parent="."]
+[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=674177381]
 offset_right = 398.0
 offset_bottom = 146.0
 texture = ExtResource("1_my2cx")
@@ -71,7 +71,7 @@ patch_margin_bottom = 8
 axis_stretch_horizontal = 1
 axis_stretch_vertical = 1
 
-[node name="ScrollContainer" type="ScrollContainer" parent="NinePatchRect"]
+[node name="ScrollContainer" type="ScrollContainer" parent="NinePatchRect" unique_id=2819226]
 layout_mode = 0
 offset_left = 8.0
 offset_top = 8.0
@@ -79,15 +79,15 @@ offset_right = 390.0
 offset_bottom = 138.0
 theme = SubResource("Theme_7bd7p")
 
-[node name="GridContainer" type="GridContainer" parent="NinePatchRect/ScrollContainer"]
+[node name="GridContainer" type="GridContainer" parent="NinePatchRect/ScrollContainer" unique_id=44244853]
 layout_mode = 2
 columns = 13
 
-[node name="Trash" type="Sprite2D" parent="."]
+[node name="Trash" type="Sprite2D" parent="." unique_id=2069493635]
 position = Vector2(383, -11)
 texture = ExtResource("3_67wd6")
 
-[node name="trash" type="Button" parent="Trash"]
+[node name="trash" type="Button" parent="Trash" unique_id=1394637219]
 modulate = Color(1, 1, 1, 0)
 offset_left = -9.0
 offset_top = -9.0

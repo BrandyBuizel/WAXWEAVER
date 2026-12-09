@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemTrinket" format=3 uid="uid://dlax18pblgn7l"]
+
+[ext_resource type="Script" uid="uid://b2wymlsi5uu4e" path="res://item_resources/item_classes/ItemTrinket.gd" id="1_38f4l"]
+[ext_resource type="Texture2D" uid="uid://ci3h3oa61nlh5" path="res://items/trinket/defence/handwarmer.png" id="2_ujbhc"]
+
+[resource]
+script = ExtResource("1_38f4l")
+statusImmunities = Array[String](["frozen"])
+itemName = "Handwarmer"
+desc = "+immunity to freezing
+"
+texture = ExtResource("2_ujbhc")
+maxStackSize = 1

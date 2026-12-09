@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemTrinket" format=3 uid="uid://ds78nyhav6uiy"]
+
+[ext_resource type="Script" uid="uid://b2wymlsi5uu4e" path="res://item_resources/item_classes/ItemTrinket.gd" id="1_40754"]
+[ext_resource type="Texture2D" uid="uid://b8anjxe42kp37" path="res://items/trinket/mobility/springShoes.png" id="2_u4ftn"]
+
+[resource]
+script = ExtResource("1_40754")
+addJump = 0.13
+itemName = "Bouncy Spring"
+desc = "+13% jump height"
+texture = ExtResource("2_u4ftn")
+maxStackSize = 1

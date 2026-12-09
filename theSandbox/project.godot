@@ -69,6 +69,10 @@ window/size/window_height_override=600
 window/stretch/mode="viewport"
 mouse_cursor/custom_image="res://ui_scenes/mouseCursor/mouseIcon.png"
 
+[editor]
+
+movie_writer/movie_file="E:/vi/wax.avi"
+
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/godotsteam/plugin.cfg", "res://addons/newgrounds/plugin.cfg")

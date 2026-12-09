@@ -1,7 +1,7 @@
-[gd_scene load_steps=5 format=3 uid="uid://cwh8x6dm27ck8"]
+[gd_scene format=3 uid="uid://cwh8x6dm27ck8"]
 
 [ext_resource type="Texture2D" uid="uid://dun6qmcq8skh3" path="res://items/blocks/foliage/rockFoliage/sparkle.png" id="1_c6xg1"]
-[ext_resource type="Script" path="res://items/blocks/foliage/rockFoliage/sparkle_part.gd" id="2_42lbu"]
+[ext_resource type="Script" uid="uid://otecexcrp687" path="res://items/blocks/foliage/rockFoliage/sparkle_part.gd" id="2_42lbu"]
 
 [sub_resource type="Curve" id="Curve_fr4fc"]
 _data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.5, 0.8429), 0.0, 0.0, 0, 0, Vector2(1, 0), -3.05136, 0.0, 0, 0]
@@ -11,13 +11,12 @@ point_count = 3
 offsets = PackedFloat32Array(0, 0.336066, 0.487705, 0.663934, 0.790984, 1)
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.864973, 1, 1, 1, 0.694118, 1, 1, 1, 1, 1, 1, 1, 0.811765, 1, 1, 1, 0)
 
-[node name="sparklePart" type="CPUParticles2D"]
-emitting = false
+[node name="sparklePart" type="CPUParticles2D" unique_id=1118918838]
+texture_filter = 6
 amount = 1
-one_shot = true
+texture = ExtResource("1_c6xg1")
 explosiveness = 1.0
 lifetime_randomness = 0.59
-texture = ExtResource("1_c6xg1")
 spread = 180.0
 gravity = Vector2(0, 0)
 initial_velocity_min = 1.4

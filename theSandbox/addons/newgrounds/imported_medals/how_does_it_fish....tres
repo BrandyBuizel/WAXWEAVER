@@ -11,7 +11,7 @@ data = {
 "width": 100
 }
 
-[sub_resource type="ImageTexture" id="ImageTexture_qvxsh"]
+[sub_resource type="ImageTexture" id="ImageTexture_2nbfj"]
 image = SubResource("Image_3k1vj")
 
 [resource]

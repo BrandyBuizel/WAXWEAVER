@@ -1,26 +1,42 @@
-[gd_scene load_steps=6 format=3 uid="uid://cbrow612f5lou"]
+[gd_scene format=3 uid="uid://cbrow612f5lou"]
 
-[ext_resource type="Script" path="res://object_scenes/particles/explosion/explosion_particle.gd" id="1_debuy"]
+[ext_resource type="Script" uid="uid://cip5uyt0acupn" path="res://object_scenes/particles/explosion/explosion_particle.gd" id="1_debuy"]
 [ext_resource type="Texture2D" uid="uid://tbn60qdspsno" path="res://object_scenes/particles/explosion/dust.png" id="1_f5byf"]
 [ext_resource type="PackedScene" uid="uid://8jw6pruiu3cf" path="res://object_scenes/entity/components/hurtbox.tscn" id="3_47oir"]
 
 [sub_resource type="Curve" id="Curve_wrtyv"]
-max_value = 2.0
-_data = [Vector2(0, 1), 0.0, 3.57692, 0, 0, Vector2(0.175115, 1.18681), 0.0, 0.0, 0, 0, Vector2(0.99999, 0), -3.06625, 0.0, 0, 0]
+_limits = [0.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 3.57692, 0, 0, Vector2(0.3292181, 1.5213673), 0.0, 0.0, 0, 0, Vector2(0.99999, 0), -3.06625, 0.0, 0, 0]
 point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_j3pel"]
+offsets = PackedFloat32Array(0, 0.43571427)
+colors = PackedColorArray(0.43094036, 0.47006845, 0.49620962, 1, 0.33786848, 0.39489156, 0.34919894, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_hdnuv"]
+load_path = "res://.godot/imported/plo.png-90849d47dfac8a722a810f149e3bfc67.ctex"
+
+[sub_resource type="Curve" id="Curve_4kxuq"]
+_data = [Vector2(0, 0.8974358), 0.0, 0.0, 0, 0, Vector2(0.04115226, 1), 0.0, 0.0, 0, 0, Vector2(0.25514403, 0.7264956), -2.4092307, -2.4092307, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="Gradient" id="Gradient_mti6b"]
+offsets = PackedFloat32Array(0, 0.15476191, 0.33095238, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 0, 1, 0.8691372, 0.55849695, 5.7756904e-07, 1, 0.785323, 0.13249308, 1.92523e-07, 1)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_4ohmr"]
 radius = 20.0
 
-[node name="explosionParticle" type="Node2D"]
+[node name="explosionParticle" type="Node2D" unique_id=1528754123]
 script = ExtResource("1_debuy")
 
-[node name="CPUParticles2D" type="CPUParticles2D" parent="."]
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=73414877]
 emitting = false
 amount = 16
+texture = ExtResource("1_f5byf")
 one_shot = true
 explosiveness = 1.0
-texture = ExtResource("1_f5byf")
+randomness = 0.7
 emission_shape = 1
 emission_sphere_radius = 32.0
 spread = 180.0
@@ -31,23 +47,44 @@ angular_velocity_min = -50.0
 angular_velocity_max = 50.0
 angle_min = -720.0
 angle_max = 720.0
+scale_amount_min = 0.5
 scale_amount_curve = SubResource("Curve_wrtyv")
+color_ramp = SubResource("Gradient_j3pel")
 
-[node name="Hurtbox" parent="." instance=ExtResource("3_47oir")]
+[node name="CPUParticles2D2" type="CPUParticles2D" parent="." unique_id=1054836544]
+emitting = false
+texture = SubResource("CompressedTexture2D_hdnuv")
+lifetime = 0.17
+one_shot = true
+explosiveness = 0.95
+randomness = 1.0
+gravity = Vector2(0, 0)
+orbit_velocity_min = -575.42
+orbit_velocity_max = 209.19
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 0.6
+scale_amount_max = 2.0
+scale_amount_curve = SubResource("Curve_4kxuq")
+color_ramp = SubResource("Gradient_mti6b")
+
+[node name="Hurtbox" parent="." unique_id=807037486 instance=ExtResource("3_47oir")]
 damage = 30
 knockback = 2.0
 enemyName = "explosion"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1210711371]
+visible = false
 shape = SubResource("CircleShape2D_4ohmr")
 
-[node name="Hurtbox2" parent="." instance=ExtResource("3_47oir")]
+[node name="Hurtbox2" parent="." unique_id=1618737759 instance=ExtResource("3_47oir")]
 enemyBox = false
 damage = 30
 knockback = 2.0
 enemyName = "explosion"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox2"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox2" unique_id=2079069282]
+visible = false
 shape = SubResource("CircleShape2D_4ohmr")
 
 [connection signal="finished" from="CPUParticles2D" to="." method="_on_cpu_particles_2d_finished"]

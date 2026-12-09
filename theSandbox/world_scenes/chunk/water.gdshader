@@ -16,6 +16,5 @@ void fragment() {
 		sckween.a = 0.0;
 	}
 	
-	
 	COLOR = texture(screen_texture,SCREEN_UV);
 }

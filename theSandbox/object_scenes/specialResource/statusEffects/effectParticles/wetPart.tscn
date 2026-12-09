@@ -1,10 +1,15 @@
-[gd_scene load_steps=2 format=3 uid="uid://c3u73ljmpakkl"]
+[gd_scene format=3 uid="uid://c3u73ljmpakkl"]
 
-[ext_resource type="Script" path="res://object_scenes/specialResource/statusEffects/effectParticles/statusParticle.gd" id="2_t0ygd"]
+[ext_resource type="Script" uid="uid://dmcgudgwkqspy" path="res://object_scenes/specialResource/statusEffects/effectParticles/statusParticle.gd" id="2_t0ygd"]
 
-[node name="wetPart" type="CPUParticles2D"]
+[sub_resource type="Curve" id="Curve_2laib"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.46370965, 1), 0.0, 0.0, 0, 0, Vector2(0.99999, 0.5210084), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[node name="wetPart" type="CPUParticles2D" unique_id=2013576301]
 amount = 2
-lifetime = 0.3
+lifetime = 0.78
+speed_scale = 2.0
 emission_shape = 4
 emission_points = PackedVector2Array(-4, -4, 0, -4, 4, -4, 0, -2, 2, -2, -2, -2)
 emission_colors = PackedColorArray()
@@ -13,5 +18,7 @@ spread = 0.0
 gravity = Vector2(0, 0)
 initial_velocity_min = 15.0
 initial_velocity_max = 15.0
+scale_amount_max = 2.0
+scale_amount_curve = SubResource("Curve_2laib")
 color = Color(0.372549, 0.67451, 0.913725, 0.466667)
 script = ExtResource("2_t0ygd")

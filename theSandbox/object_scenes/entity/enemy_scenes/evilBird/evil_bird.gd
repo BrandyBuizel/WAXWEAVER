@@ -1,14 +1,19 @@
 extends Enemy
+var randomTexture = randi_range(1, 3)
 
 var delayTickX = 0
-var poop = 0
+#var poop = 0
 
 var searchTicks :int= 0
 var playerSpotted :bool= false
+var playerHidden :int= -1
+
+
 
 func _ready():
-	#$axis/AnimatedSprite2D.play("default")
-	pass
+	$axis/AnimatedSprite2D.play("chillin"+str(randomTexture))
+	
+	#pass
 
 func _physics_process(delta):
 	if playerSpotted:
@@ -45,9 +50,20 @@ func chase(delta):
 		targetY = -2.0
 	if getSurface() < 0.0 and !GlobalRef.isNight():
 		targetY = -2.0
+		targetX = -targetX
 	if getWater() > 0.5:
 		targetY = -2.0 # bird will not be able to enter water
 		targetX *= -1.0
+		
+	if ($pointAtPlayer/hideCheck.is_colliding())&&(randi() % 10 == 0):
+		playerHidden+=1
+
+	if (playerHidden==5):
+		$axis/AnimatedSprite2D.play("chillin"+str(randomTexture))
+		$axis.rotation = global_rotation
+		playerSpotted=false
+		playerHidden=0
+		
 	
 	var vel = getVelocity()
 	
@@ -85,15 +101,17 @@ func waitForPlayer(delta):
 		searchTicks += 1
 		if searchTicks > 10:
 			playerSpotted = true
-			SoundManager.playSound("enemy/birdcrow",global_position,0.6)
-			$axis/AnimatedSprite2D.play("default")
+			if playerHidden == -1:
+				SoundManager.playSound("enemy/birdcrow",global_position,0.6, 0.1)
+			$axis/AnimatedSprite2D.play("fly"+str(randomTexture))
 	
 	if getSurface() < 0.0 and !GlobalRef.isNight():
 		playerSpotted = true
-		$axis/AnimatedSprite2D.play("default")
+		$axis/AnimatedSprite2D.play("fly"+str(randomTexture))
 
 func _on_health_component_smacked():
 	if !playerSpotted:
-		SoundManager.playSound("enemy/birdcrow",global_position,0.6)
+		if playerHidden == -1:
+			SoundManager.playSound("enemy/birdcrow",global_position,0.6, 0.1)
 		playerSpotted = true
-		$axis/AnimatedSprite2D.play("default")
+		$axis/AnimatedSprite2D.play("fly"+str(randomTexture))

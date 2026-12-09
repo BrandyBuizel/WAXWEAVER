@@ -1,6 +1,6 @@
-[gd_scene load_steps=4 format=3 uid="uid://gfayyc1bwb0h"]
+[gd_scene format=3 uid="uid://gfayyc1bwb0h"]
 
-[ext_resource type="Script" path="res://ui_scenes/chat/chat_message.gd" id="1_romb3"]
+[ext_resource type="Script" uid="uid://cfydl3w6k2f0c" path="res://ui_scenes/chat/chat_message.gd" id="1_romb3"]
 [ext_resource type="FontFile" uid="uid://n3r2v6m6uh2n" path="res://zeeg/font/GrapeSoda.ttf" id="1_sv712"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_oe1ui"]
@@ -10,10 +10,10 @@ outline_color = Color(0, 0, 0, 1)
 shadow_size = 3
 shadow_color = Color(0, 0, 0, 1)
 
-[node name="chatMessage" type="Node2D"]
+[node name="chatMessage" type="Node2D" unique_id=100894704]
 script = ExtResource("1_romb3")
 
-[node name="Label" type="Label" parent="."]
+[node name="Label" type="Label" parent="." unique_id=1446655018]
 offset_left = -396.0
 offset_top = -113.0
 offset_right = -5.0

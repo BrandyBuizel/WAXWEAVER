@@ -1,8 +1,8 @@
-[gd_scene load_steps=2 format=3 uid="uid://mh4q570jpivc"]
+[gd_scene format=3 uid="uid://mh4q570jpivc"]
 
-[ext_resource type="Script" path="res://ui_scenes/backgrounds/background_layer.gd" id="1_nsg84"]
+[ext_resource type="Script" uid="uid://b3boddjwrju7h" path="res://ui_scenes/backgrounds/background_layer.gd" id="1_nsg84"]
 
-[node name="backgroundLayer" type="Node2D"]
+[node name="backgroundLayer" type="Node2D" unique_id=1872593590]
 script = ExtResource("1_nsg84")
 
-[node name="origin" type="Node2D" parent="."]
+[node name="origin" type="Node2D" parent="." unique_id=419254560]

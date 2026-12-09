@@ -11,7 +11,7 @@ BLOCKBARCOPPER::BLOCKBARCOPPER() {
     setTexture("res://items/material/bars/copperBlock.png");
 
     itemToDrop = 29;
-    rotateTextureToGravity = true;
+    rotateTextureToGravity = false;
     multitile = true;
 
 }

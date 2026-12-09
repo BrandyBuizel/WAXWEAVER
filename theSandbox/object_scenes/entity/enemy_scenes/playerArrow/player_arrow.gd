@@ -1,5 +1,7 @@
 extends Enemy
 
+var flame: bool = false
+
 var damage :int= 3
 var speed :float= 10.0
 
@@ -17,6 +19,8 @@ var state :int = 0 # 0 is flying, 1 is stuck
 var itemID :int= 3004
 
 func _ready():
+	
+	
 	SoundManager.playSound("items/bowFire",global_position,5.0,0.1)
 	#setVelocity(dir.normalized() * speed)
 	velocity = to_local(get_global_mouse_position()).normalized() * speed
@@ -32,6 +36,11 @@ func _ready():
 	#deletable = true
 
 func _process(delta):
+	
+	if flame==true:
+		$BurningPart.show()
+	else : $BurningPart.hide()
+	
 	if state == 0:
 		fly(delta)
 	else:

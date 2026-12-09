@@ -121,6 +121,7 @@ func _process(delta):
 	
 	# fps counter
 	$fps.text = "fps: " + str(1.0/delta ).left(4)
+	$time.text = "time: " + str(GlobalRef.currentTime).left(4)
 	
 	if Input.is_action_pressed("screenshot"):
 		screenshotTick += 1
@@ -335,8 +336,15 @@ func interpretCommand(text):
 			GlobalRef.sendChat("Enabling cheats will lock this save")
 			GlobalRef.sendChat("from earning achievements permanently.")
 			return
-	
+	var commands = ["setday","setnight","fullbright","give","ship"]
 	match command:
+		"setday":
+			GlobalRef.currentTime = 0
+			GlobalRef.sendChat("Set time to: 0")
+		"setnight":
+			GlobalRef.currentTime = 0.5
+			GlobalRef.sendChat("Set time to: 0.5")
+		
 		"fullbright":
 			GlobalRef.lightmap.visible = !GlobalRef.lightmap.visible
 			if GlobalRef.lightmap.visible:
@@ -460,6 +468,8 @@ func interpretCommand(text):
 			GlobalRef.sendChat("Added 1000 money")
 		_:
 			GlobalRef.sendError("Error: command doesn't exist")
+			for c in commands:
+				GlobalRef.sendChat(c)
 			return
 
 func printIntoChat(text:String,color:Color = Color.WHITE):

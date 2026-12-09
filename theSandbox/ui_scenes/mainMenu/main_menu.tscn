@@ -1,16 +1,18 @@
-[gd_scene load_steps=45 format=3 uid="uid://bx0771l28p0cu"]
+[gd_scene format=3 uid="uid://bx0771l28p0cu"]
 
-[ext_resource type="Script" path="res://ui_scenes/mainMenu/main_menu.gd" id="1_y2dfr"]
+[ext_resource type="Script" uid="uid://c65hjm14nu4o" path="res://ui_scenes/mainMenu/main_menu.gd" id="1_y2dfr"]
 [ext_resource type="Texture2D" uid="uid://16yss77fimhy" path="res://ui_scenes/mainMenu/bg.png" id="2_2i3we"]
 [ext_resource type="Texture2D" uid="uid://qt0baw3j5iqw" path="res://ui_scenes/mainMenu/cool.png" id="2_q71dy"]
 [ext_resource type="Texture2D" uid="uid://d0gkklwukqupd" path="res://ui_scenes/backgrounds/forest/clouds.png" id="3_5156g"]
 [ext_resource type="PackedScene" uid="uid://mh4q570jpivc" path="res://ui_scenes/backgrounds/background_layer.tscn" id="5_r3d4t"]
 [ext_resource type="PackedScene" uid="uid://d0j06gpiq8jxo" path="res://ui_scenes/mainMenu/textbutton/text_button.tscn" id="6_amthu"]
 [ext_resource type="Texture2D" uid="uid://boaaats2ld7a1" path="res://ui_scenes/mainMenu/logo.png" id="6_nmr1r"]
+[ext_resource type="Script" uid="uid://bjk73il7av8f7" path="res://ui_scenes/mainMenu/logo.gd" id="7_bgup1"]
 [ext_resource type="PackedScene" uid="uid://d3n68qsk4ytm8" path="res://ui_scenes/mainMenu/saveSlot/saveslot.tscn" id="7_c7fnh"]
+[ext_resource type="Texture2D" uid="uid://bvsmd08binfgc" path="res://ui_scenes/mainMenu/star.png" id="7_vn5g5"]
 [ext_resource type="Texture2D" uid="uid://copf1xjkj03ui" path="res://ui_scenes/mainMenu/folder.png" id="8_5uoko"]
 [ext_resource type="Texture2D" uid="uid://celgr5v0qm8m3" path="res://ui_scenes/mouseCursor/mouseIcon.png" id="8_d6c0u"]
-[ext_resource type="AudioStream" uid="uid://blyqbud5ad6xd" path="res://sound/music/mainTheme.ogg" id="9_ailx1"]
+[ext_resource type="Script" uid="uid://mpky5r4sat4t" path="res://ui_scenes/mainMenu/buttons.gd" id="9_gs0jr"]
 [ext_resource type="FontFile" uid="uid://bn0yrqolh4ms8" path="res://zeeg/font/Arcadepix Plus.ttf" id="9_j42vm"]
 [ext_resource type="Texture2D" uid="uid://cx2m6wjr7efm6" path="res://ui_scenes/mainMenu/reload.png" id="10_xaeay"]
 [ext_resource type="AudioStream" uid="uid://ce5rfwabi53cj" path="res://sound/ambient/softwind.ogg" id="11_ny3be"]
@@ -20,7 +22,8 @@
 [ext_resource type="Texture2D" uid="uid://dlexgb4yfmn38" path="res://items/food/birdMeat.png" id="15_lq83u"]
 [ext_resource type="Texture2D" uid="uid://6mmultwm20pw" path="res://ui_scenes/mainMenu/creditIcons.png" id="16_avgr1"]
 [ext_resource type="Texture2D" uid="uid://csibj827o7h0h" path="res://ui_scenes/mainMenu/saveSlot/rect.png" id="16_kilqg"]
-[ext_resource type="Script" path="res://ui_scenes/mainMenu/joinLobbyScreen.gd" id="18_72svt"]
+[ext_resource type="Script" uid="uid://xk50fps1r7rb" path="res://ui_scenes/mainMenu/joinLobbyScreen.gd" id="18_72svt"]
+[ext_resource type="AudioStream" uid="uid://bfyxmvere0cue" path="res://sound/music/reweaverMenu.ogg" id="24_gs0jr"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_e2jik"]
 atlas = ExtResource("2_q71dy")
@@ -46,10 +49,14 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_ijgue")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 3.0
 }]
+
+[sub_resource type="Curve" id="Curve_wks6p"]
+_data = [Vector2(0, 0.42241377), 0.0, 0.0, 0, 0, Vector2(0.2520661, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6riis"]
 bg_color = Color(0.709804, 0.709804, 0.709804, 1)
@@ -199,36 +206,54 @@ bg_color = Color(0.6, 0.6, 0.6, 0)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q3tcx"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
 
-[node name="mainMenu" type="Node2D"]
+[node name="mainMenu" type="Node2D" unique_id=1387158876]
 script = ExtResource("1_y2dfr")
 
-[node name="bg" type="Node2D" parent="."]
+[node name="bg" type="Node2D" parent="." unique_id=1166342236]
 
-[node name="Bg" type="Sprite2D" parent="bg"]
+[node name="Bg" type="Sprite2D" parent="bg" unique_id=798314663]
 texture = ExtResource("2_2i3we")
 centered = false
 
-[node name="backgroundLayer" parent="bg" instance=ExtResource("5_r3d4t")]
+[node name="backgroundLayer" parent="bg" unique_id=1833174286 instance=ExtResource("5_r3d4t")]
 modulate = Color(0.521569, 0.756863, 1, 0.0941176)
 position = Vector2(-2, -3)
 texture = ExtResource("3_5156g")
 
-[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="bg"]
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="bg" unique_id=261221378]
 modulate = Color(0, 0, 0, 0.254902)
 position = Vector2(1, 88)
 sprite_frames = SubResource("SpriteFrames_i6m31")
 autoplay = "default"
 centered = false
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="bg"]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="bg" unique_id=901977598]
 position = Vector2(0, 87)
 sprite_frames = SubResource("SpriteFrames_i6m31")
 autoplay = "default"
+frame_progress = 0.32451063
 centered = false
 
-[node name="mainButtons" type="Node2D" parent="."]
+[node name="mainButtons" type="Node2D" parent="." unique_id=1303578218]
 
-[node name="versionLabel" type="Label" parent="mainButtons"]
+[node name="Logo" type="Sprite2D" parent="mainButtons" unique_id=293277551]
+position = Vector2(243, 45)
+texture = ExtResource("6_nmr1r")
+script = ExtResource("7_bgup1")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="mainButtons/Logo" unique_id=1737373278]
+position = Vector2(-101, 20)
+texture = ExtResource("7_vn5g5")
+emission_shape = 3
+emission_rect_extents = Vector2(50, 10)
+gravity = Vector2(0, 0)
+angular_velocity_min = -100.0
+angular_velocity_max = 100.0
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_curve = SubResource("Curve_wks6p")
+
+[node name="versionLabel" type="Label" parent="mainButtons" unique_id=16597772]
 modulate = Color(1, 1, 1, 0.121569)
 offset_left = 4.0
 offset_top = 283.0
@@ -236,80 +261,77 @@ offset_right = 98.0
 offset_bottom = 299.0
 text = "v0.0.0"
 
-[node name="Logo" type="Sprite2D" parent="mainButtons"]
-position = Vector2(243, 45)
-texture = ExtResource("6_nmr1r")
-
-[node name="buttons" type="Node2D" parent="mainButtons"]
+[node name="buttons" type="Node2D" parent="mainButtons" unique_id=140908630]
 position = Vector2(-3, 101)
+script = ExtResource("9_gs0jr")
 
-[node name="play" parent="mainButtons/buttons" instance=ExtResource("6_amthu")]
+[node name="play" parent="mainButtons/buttons" unique_id=1302048321 instance=ExtResource("6_amthu")]
 offset_left = 359.0
 offset_top = -9.0
 offset_right = 386.0
 offset_bottom = 8.0
 buttonText = "play"
 
-[node name="lobbies" parent="mainButtons/buttons" instance=ExtResource("6_amthu")]
+[node name="lobbies" parent="mainButtons/buttons" unique_id=1872930503 instance=ExtResource("6_amthu")]
 offset_left = 341.0
 offset_top = 18.0
 offset_right = 386.0
 offset_bottom = 35.0
 buttonText = "lobbies"
 
-[node name="medals" parent="mainButtons/buttons" instance=ExtResource("6_amthu")]
+[node name="medals" parent="mainButtons/buttons" unique_id=1081733004 instance=ExtResource("6_amthu")]
 offset_left = 342.0
 offset_top = 43.0
 offset_right = 386.0
 offset_bottom = 60.0
 buttonText = "medals"
 
-[node name="tutorial" parent="mainButtons/buttons" instance=ExtResource("6_amthu")]
+[node name="tutorial" parent="mainButtons/buttons" unique_id=93453005 instance=ExtResource("6_amthu")]
 offset_left = 336.0
 offset_top = 68.0
 offset_right = 386.0
 offset_bottom = 85.0
 buttonText = "tutorial"
 
-[node name="options" parent="mainButtons/buttons" instance=ExtResource("6_amthu")]
+[node name="options" parent="mainButtons/buttons" unique_id=1366020558 instance=ExtResource("6_amthu")]
 offset_left = 339.0
 offset_top = 93.0
 offset_right = 386.0
 offset_bottom = 110.0
 buttonText = "options"
 
-[node name="discord" parent="mainButtons/buttons" instance=ExtResource("6_amthu")]
+[node name="discord" parent="mainButtons/buttons" unique_id=1596591929 instance=ExtResource("6_amthu")]
 offset_left = 339.0
 offset_top = 119.0
 offset_right = 386.0
 offset_bottom = 136.0
 buttonText = "discord"
 
-[node name="credits" parent="mainButtons/buttons" instance=ExtResource("6_amthu")]
+[node name="credits" parent="mainButtons/buttons" unique_id=2136974652 instance=ExtResource("6_amthu")]
 offset_left = 341.0
 offset_top = 144.0
 offset_right = 386.0
 offset_bottom = 161.0
 buttonText = "credits"
 
-[node name="quit" parent="mainButtons/buttons" instance=ExtResource("6_amthu")]
+[node name="quit" parent="mainButtons/buttons" unique_id=86932882 instance=ExtResource("6_amthu")]
 offset_left = 361.0
 offset_top = 168.0
 offset_right = 386.0
 offset_bottom = 185.0
 buttonText = "quit"
 
-[node name="savefiles" type="Node2D" parent="."]
+[node name="savefiles" type="Node2D" parent="." unique_id=991812392]
 visible = false
 
-[node name="backSave" parent="savefiles" instance=ExtResource("6_amthu")]
+[node name="backSave" parent="savefiles" unique_id=1596540635 instance=ExtResource("6_amthu")]
 offset_left = 357.0
 offset_top = 15.0
 offset_right = 386.0
 offset_bottom = 32.0
 buttonText = "back"
 
-[node name="ScrollContainer" type="ScrollContainer" parent="savefiles"]
+[node name="ScrollContainer" type="ScrollContainer" parent="savefiles" unique_id=186257296]
 offset_left = 6.0
 offset_top = 43.0
 offset_right = 396.0
@@ -318,49 +340,49 @@ theme = SubResource("Theme_ykq8e")
 horizontal_scroll_mode = 0
 vertical_scroll_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="savefiles/ScrollContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="savefiles/ScrollContainer" unique_id=1870297384]
 layout_mode = 2
 
-[node name="saveslot" parent="savefiles/ScrollContainer/VBoxContainer" instance=ExtResource("7_c7fnh")]
+[node name="saveslot" parent="savefiles/ScrollContainer/VBoxContainer" unique_id=433521295 instance=ExtResource("7_c7fnh")]
 layout_mode = 2
 
-[node name="saveslot2" parent="savefiles/ScrollContainer/VBoxContainer" instance=ExtResource("7_c7fnh")]
+[node name="saveslot2" parent="savefiles/ScrollContainer/VBoxContainer" unique_id=1923010522 instance=ExtResource("7_c7fnh")]
 layout_mode = 2
 saveFile = "save2"
 
-[node name="saveslot3" parent="savefiles/ScrollContainer/VBoxContainer" instance=ExtResource("7_c7fnh")]
+[node name="saveslot3" parent="savefiles/ScrollContainer/VBoxContainer" unique_id=1871276130 instance=ExtResource("7_c7fnh")]
 layout_mode = 2
 saveFile = "save3"
 
-[node name="saveslot4" parent="savefiles/ScrollContainer/VBoxContainer" instance=ExtResource("7_c7fnh")]
+[node name="saveslot4" parent="savefiles/ScrollContainer/VBoxContainer" unique_id=260460606 instance=ExtResource("7_c7fnh")]
 layout_mode = 2
 saveFile = "save4"
 
-[node name="saveslot5" parent="savefiles/ScrollContainer/VBoxContainer" instance=ExtResource("7_c7fnh")]
+[node name="saveslot5" parent="savefiles/ScrollContainer/VBoxContainer" unique_id=1136851718 instance=ExtResource("7_c7fnh")]
 layout_mode = 2
 saveFile = "save5"
 
-[node name="saveslot6" parent="savefiles/ScrollContainer/VBoxContainer" instance=ExtResource("7_c7fnh")]
+[node name="saveslot6" parent="savefiles/ScrollContainer/VBoxContainer" unique_id=2003970904 instance=ExtResource("7_c7fnh")]
 layout_mode = 2
 saveFile = "save6"
 
-[node name="saveslot7" parent="savefiles/ScrollContainer/VBoxContainer" instance=ExtResource("7_c7fnh")]
+[node name="saveslot7" parent="savefiles/ScrollContainer/VBoxContainer" unique_id=655342884 instance=ExtResource("7_c7fnh")]
 layout_mode = 2
 saveFile = "save7"
 
-[node name="saveslot8" parent="savefiles/ScrollContainer/VBoxContainer" instance=ExtResource("7_c7fnh")]
+[node name="saveslot8" parent="savefiles/ScrollContainer/VBoxContainer" unique_id=975731404 instance=ExtResource("7_c7fnh")]
 layout_mode = 2
 saveFile = "save8"
 
-[node name="saveslot9" parent="savefiles/ScrollContainer/VBoxContainer" instance=ExtResource("7_c7fnh")]
+[node name="saveslot9" parent="savefiles/ScrollContainer/VBoxContainer" unique_id=2094924795 instance=ExtResource("7_c7fnh")]
 layout_mode = 2
 saveFile = "save9"
 
-[node name="saveslot10" parent="savefiles/ScrollContainer/VBoxContainer" instance=ExtResource("7_c7fnh")]
+[node name="saveslot10" parent="savefiles/ScrollContainer/VBoxContainer" unique_id=49274749 instance=ExtResource("7_c7fnh")]
 layout_mode = 2
 saveFile = "save10"
 
-[node name="openDirectory" type="Button" parent="savefiles"]
+[node name="openDirectory" type="Button" parent="savefiles" unique_id=808254988]
 self_modulate = Color(1, 1, 1, 0)
 offset_left = 17.0
 offset_top = 10.0
@@ -368,11 +390,11 @@ offset_right = 40.0
 offset_bottom = 33.0
 tooltip_text = "open save location"
 
-[node name="Folder" type="Sprite2D" parent="savefiles/openDirectory"]
+[node name="Folder" type="Sprite2D" parent="savefiles/openDirectory" unique_id=856319624]
 position = Vector2(12, 12)
 texture = ExtResource("8_5uoko")
 
-[node name="reloadSaves" type="Button" parent="savefiles"]
+[node name="reloadSaves" type="Button" parent="savefiles" unique_id=1604781955]
 self_modulate = Color(1, 1, 1, 0)
 offset_left = 50.0
 offset_top = 10.0
@@ -380,14 +402,14 @@ offset_right = 73.0
 offset_bottom = 33.0
 tooltip_text = "refresh saves"
 
-[node name="Folder" type="Sprite2D" parent="savefiles/reloadSaves"]
+[node name="Folder" type="Sprite2D" parent="savefiles/reloadSaves" unique_id=2034732314]
 position = Vector2(12, 12)
 texture = ExtResource("10_xaeay")
 
-[node name="createNewWorld" type="Node2D" parent="."]
+[node name="createNewWorld" type="Node2D" parent="." unique_id=2086000034]
 visible = false
 
-[node name="NinePatchRect" type="NinePatchRect" parent="createNewWorld"]
+[node name="NinePatchRect" type="NinePatchRect" parent="createNewWorld" unique_id=1374025481]
 offset_left = 100.0
 offset_top = 123.0
 offset_right = 300.0
@@ -399,7 +421,7 @@ patch_margin_top = 8
 patch_margin_right = 8
 patch_margin_bottom = 8
 
-[node name="TextEdit" type="TextEdit" parent="createNewWorld"]
+[node name="TextEdit" type="TextEdit" parent="createNewWorld" unique_id=1592656944]
 offset_left = 110.0
 offset_top = 126.0
 offset_right = 290.0
@@ -411,7 +433,7 @@ theme_override_styles/focus = SubResource("StyleBoxFlat_86yi6")
 theme_override_styles/read_only = SubResource("StyleBoxFlat_86yi6")
 placeholder_text = "enter name"
 
-[node name="Label" type="Label" parent="createNewWorld"]
+[node name="Label" type="Label" parent="createNewWorld" unique_id=2120540515]
 offset_top = 104.0
 offset_right = 400.0
 offset_bottom = 131.0
@@ -419,31 +441,31 @@ text = "create new game"
 label_settings = SubResource("LabelSettings_pkadl")
 horizontal_alignment = 1
 
-[node name="confirm" parent="createNewWorld" instance=ExtResource("6_amthu")]
+[node name="confirm" parent="createNewWorld" unique_id=66135316 instance=ExtResource("6_amthu")]
 offset_left = 237.0
 offset_top = 198.0
 offset_right = 285.0
 offset_bottom = 215.0
 buttonText = "confirm"
 
-[node name="cancel" parent="createNewWorld" instance=ExtResource("6_amthu")]
+[node name="cancel" parent="createNewWorld" unique_id=867769864 instance=ExtResource("6_amthu")]
 offset_left = 118.0
 offset_top = 198.0
 offset_right = 157.0
 offset_bottom = 215.0
 buttonText = "cancel"
 
-[node name="worldType" parent="createNewWorld" instance=ExtResource("6_amthu")]
+[node name="worldType" parent="createNewWorld" unique_id=751943930 instance=ExtResource("6_amthu")]
 offset_left = 106.0
 offset_top = 153.0
 offset_right = 222.0
 offset_bottom = 170.0
 buttonText = "gamemode: normal"
 
-[node name="renameWorld" type="Node2D" parent="."]
+[node name="renameWorld" type="Node2D" parent="." unique_id=1894623771]
 visible = false
 
-[node name="NinePatchRect" type="NinePatchRect" parent="renameWorld"]
+[node name="NinePatchRect" type="NinePatchRect" parent="renameWorld" unique_id=32666333]
 offset_left = 100.0
 offset_top = 123.0
 offset_right = 300.0
@@ -455,7 +477,7 @@ patch_margin_top = 8
 patch_margin_right = 8
 patch_margin_bottom = 8
 
-[node name="renameTextEdit" type="TextEdit" parent="renameWorld"]
+[node name="renameTextEdit" type="TextEdit" parent="renameWorld" unique_id=1244988780]
 offset_left = 110.0
 offset_top = 126.0
 offset_right = 290.0
@@ -467,7 +489,7 @@ theme_override_styles/focus = SubResource("StyleBoxFlat_86yi6")
 theme_override_styles/read_only = SubResource("StyleBoxFlat_86yi6")
 placeholder_text = "enter name"
 
-[node name="Label" type="Label" parent="renameWorld"]
+[node name="Label" type="Label" parent="renameWorld" unique_id=214351488]
 offset_top = 104.0
 offset_right = 400.0
 offset_bottom = 131.0
@@ -475,24 +497,24 @@ text = "rename world"
 label_settings = SubResource("LabelSettings_pkadl")
 horizontal_alignment = 1
 
-[node name="renameconfirm" parent="renameWorld" instance=ExtResource("6_amthu")]
+[node name="renameconfirm" parent="renameWorld" unique_id=1748289937 instance=ExtResource("6_amthu")]
 offset_left = 237.0
 offset_top = 198.0
 offset_right = 285.0
 offset_bottom = 215.0
 buttonText = "confirm"
 
-[node name="renamecancel" parent="renameWorld" instance=ExtResource("6_amthu")]
+[node name="renamecancel" parent="renameWorld" unique_id=586309644 instance=ExtResource("6_amthu")]
 offset_left = 118.0
 offset_top = 198.0
 offset_right = 157.0
 offset_bottom = 215.0
 buttonText = "cancel"
 
-[node name="areyousure" type="Node2D" parent="."]
+[node name="areyousure" type="Node2D" parent="." unique_id=95843357]
 visible = false
 
-[node name="Label" type="Label" parent="areyousure"]
+[node name="Label" type="Label" parent="areyousure" unique_id=189492850]
 offset_top = 83.0
 offset_right = 400.0
 offset_bottom = 131.0
@@ -501,31 +523,31 @@ you won't be able to recover it!"
 label_settings = SubResource("LabelSettings_pkadl")
 horizontal_alignment = 1
 
-[node name="yes" parent="areyousure" instance=ExtResource("6_amthu")]
+[node name="yes" parent="areyousure" unique_id=1205822687 instance=ExtResource("6_amthu")]
 offset_left = 116.0
 offset_top = 129.0
 offset_right = 137.0
 offset_bottom = 146.0
 buttonText = "yes"
 
-[node name="no" parent="areyousure" instance=ExtResource("6_amthu")]
+[node name="no" parent="areyousure" unique_id=638568249 instance=ExtResource("6_amthu")]
 offset_left = 264.0
 offset_top = 129.0
 offset_right = 279.0
 offset_bottom = 146.0
 buttonText = "no"
 
-[node name="optionsMenu" parent="." instance=ExtResource("12_oduev")]
+[node name="optionsMenu" parent="." unique_id=1208551418 instance=ExtResource("12_oduev")]
 visible = false
 position = Vector2(98, 2)
 
-[node name="achievementsMenu" parent="." instance=ExtResource("14_pgst0")]
+[node name="achievementsMenu" parent="." unique_id=1542595016 instance=ExtResource("14_pgst0")]
 visible = false
 
-[node name="disclaimer" type="Node2D" parent="."]
+[node name="disclaimer" type="Node2D" parent="." unique_id=1101668826]
 visible = false
 
-[node name="NinePatchRect" type="NinePatchRect" parent="disclaimer"]
+[node name="NinePatchRect" type="NinePatchRect" parent="disclaimer" unique_id=227116967]
 offset_left = 41.0
 offset_top = 21.0
 offset_right = 358.0
@@ -536,7 +558,7 @@ patch_margin_top = 8
 patch_margin_right = 8
 patch_margin_bottom = 8
 
-[node name="Label" type="Label" parent="disclaimer/NinePatchRect"]
+[node name="Label" type="Label" parent="disclaimer/NinePatchRect" unique_id=1604603076]
 layout_mode = 0
 offset_left = 5.0
 offset_top = 16.0
@@ -546,7 +568,7 @@ text = "disclaimer"
 label_settings = SubResource("LabelSettings_gvndp")
 horizontal_alignment = 1
 
-[node name="Label2" type="Label" parent="disclaimer/NinePatchRect"]
+[node name="Label2" type="Label" parent="disclaimer/NinePatchRect" unique_id=28767919]
 layout_mode = 0
 offset_left = 19.0
 offset_top = 59.0
@@ -555,7 +577,7 @@ offset_bottom = 237.0
 text = "this game is very performance heavy, and you may experience lag or stutters while playing on the web version of the game. If you do, please go to itch.io and check out the downloadble version of the game, which is much more stable and will offer better performance. Be sure to read the tutorial and have fun!"
 autowrap_mode = 2
 
-[node name="okayDisclaimer" parent="disclaimer/NinePatchRect" instance=ExtResource("6_amthu")]
+[node name="okayDisclaimer" parent="disclaimer/NinePatchRect" unique_id=962050815 instance=ExtResource("6_amthu")]
 layout_mode = 0
 offset_left = 149.0
 offset_top = 225.0
@@ -563,10 +585,10 @@ offset_right = 165.0
 offset_bottom = 242.0
 buttonText = "OK"
 
-[node name="tutorial" type="Node2D" parent="."]
+[node name="tutorial" type="Node2D" parent="." unique_id=637495074]
 visible = false
 
-[node name="g" type="NinePatchRect" parent="tutorial"]
+[node name="g" type="NinePatchRect" parent="tutorial" unique_id=2115689282]
 offset_left = 71.0
 offset_top = 9.0
 offset_right = 336.0
@@ -577,7 +599,7 @@ patch_margin_top = 8
 patch_margin_right = 8
 patch_margin_bottom = 8
 
-[node name="gobacktutorial" parent="tutorial/g" instance=ExtResource("6_amthu")]
+[node name="gobacktutorial" parent="tutorial/g" unique_id=1984860682 instance=ExtResource("6_amthu")]
 layout_mode = 0
 offset_left = 230.0
 offset_top = 260.0
@@ -585,7 +607,7 @@ offset_right = 246.0
 offset_bottom = 277.0
 buttonText = "OK"
 
-[node name="g" type="ScrollContainer" parent="tutorial/g"]
+[node name="g" type="ScrollContainer" parent="tutorial/g" unique_id=2105714891]
 layout_mode = 0
 offset_left = 13.0
 offset_top = 14.0
@@ -595,20 +617,20 @@ theme = SubResource("Theme_y2kaf")
 horizontal_scroll_mode = 0
 vertical_scroll_mode = 2
 
-[node name="g" type="ColorRect" parent="tutorial/g/g"]
+[node name="g" type="ColorRect" parent="tutorial/g/g" unique_id=479929166]
 custom_minimum_size = Vector2(8, 780)
 layout_mode = 2
 color = Color(1, 1, 1, 0)
 
-[node name="TutorialControls" type="Sprite2D" parent="tutorial/g/g/g"]
+[node name="TutorialControls" type="Sprite2D" parent="tutorial/g/g/g" unique_id=1232250517]
 position = Vector2(119, 316)
 texture = ExtResource("14_bv80d")
 
-[node name="BirdMeat" type="Sprite2D" parent="tutorial/g/g/g"]
+[node name="BirdMeat" type="Sprite2D" parent="tutorial/g/g/g" unique_id=927160044]
 position = Vector2(216, 767)
 texture = ExtResource("15_lq83u")
 
-[node name="Label" type="Label" parent="tutorial/g/g/g"]
+[node name="Label" type="Label" parent="tutorial/g/g/g" unique_id=1458655442]
 layout_mode = 0
 offset_left = 15.0
 offset_top = 638.0
@@ -617,10 +639,10 @@ offset_bottom = 711.0
 text = "the goal of the game is to find resources to become stronger, build a cool house, and to eventually beat the 3 bosses. There are lots of ways to go about it though, so experiment and have fun!"
 autowrap_mode = 2
 
-[node name="credits" type="Node2D" parent="."]
+[node name="credits" type="Node2D" parent="." unique_id=1866180730]
 visible = false
 
-[node name="g" type="NinePatchRect" parent="credits"]
+[node name="g" type="NinePatchRect" parent="credits" unique_id=2043916854]
 offset_left = 75.0
 offset_top = 44.0
 offset_right = 325.0
@@ -631,7 +653,7 @@ patch_margin_top = 8
 patch_margin_right = 8
 patch_margin_bottom = 8
 
-[node name="gobackcredits" parent="credits/g" instance=ExtResource("6_amthu")]
+[node name="gobackcredits" parent="credits/g" unique_id=1985141558 instance=ExtResource("6_amthu")]
 layout_mode = 0
 offset_left = 270.0
 offset_top = 231.0
@@ -639,7 +661,7 @@ offset_right = 304.0
 offset_bottom = 248.0
 buttonText = "BACK"
 
-[node name="g" type="ScrollContainer" parent="credits/g"]
+[node name="g" type="ScrollContainer" parent="credits/g" unique_id=2068262663]
 layout_mode = 0
 offset_left = 7.0
 offset_top = 9.0
@@ -649,20 +671,20 @@ theme = SubResource("Theme_y2kaf")
 horizontal_scroll_mode = 0
 vertical_scroll_mode = 2
 
-[node name="g" type="ColorRect" parent="credits/g/g"]
-custom_minimum_size = Vector2(8, 780)
+[node name="g" type="ColorRect" parent="credits/g/g" unique_id=1422773627]
+custom_minimum_size = Vector2(8, 852)
 layout_mode = 2
 color = Color(1, 1, 1, 0)
 
-[node name="profile" type="Node2D" parent="credits/g/g/g"]
+[node name="profile" type="Node2D" parent="credits/g/g/g" unique_id=612549821]
 
-[node name="icon" type="Sprite2D" parent="credits/g/g/g/profile"]
+[node name="icon" type="Sprite2D" parent="credits/g/g/g/profile" unique_id=1275530343]
 position = Vector2(37, 43)
 texture = ExtResource("16_avgr1")
 hframes = 5
 vframes = 4
 
-[node name="name" type="Label" parent="credits/g/g/g/profile"]
+[node name="name" type="Label" parent="credits/g/g/g/profile" unique_id=1836611880]
 modulate = Color(1, 0.784314, 0.333333, 1)
 offset_left = 75.0
 offset_top = 14.0
@@ -670,7 +692,7 @@ offset_right = 142.0
 offset_bottom = 30.0
 text = "kaiakairos"
 
-[node name="desc" type="Label" parent="credits/g/g/g/profile"]
+[node name="desc" type="Label" parent="credits/g/g/g/profile" unique_id=208340665]
 offset_left = 75.0
 offset_top = 32.0
 offset_right = 199.0
@@ -678,17 +700,17 @@ offset_bottom = 67.0
 text = "programming
 art"
 
-[node name="profile2" type="Node2D" parent="credits/g/g/g"]
+[node name="profile2" type="Node2D" parent="credits/g/g/g" unique_id=975416129]
 position = Vector2(0, 68)
 
-[node name="icon" type="Sprite2D" parent="credits/g/g/g/profile2"]
+[node name="icon" type="Sprite2D" parent="credits/g/g/g/profile2" unique_id=2105559820]
 position = Vector2(39, 41)
 texture = ExtResource("16_avgr1")
 hframes = 5
 vframes = 4
 frame = 1
 
-[node name="name" type="Label" parent="credits/g/g/g/profile2"]
+[node name="name" type="Label" parent="credits/g/g/g/profile2" unique_id=200474574]
 modulate = Color(1, 0.784314, 0.333333, 1)
 offset_left = 75.0
 offset_top = 14.0
@@ -696,7 +718,7 @@ offset_right = 142.0
 offset_bottom = 30.0
 text = "staggernight"
 
-[node name="desc" type="Label" parent="credits/g/g/g/profile2"]
+[node name="desc" type="Label" parent="credits/g/g/g/profile2" unique_id=1780705870]
 offset_left = 75.0
 offset_top = 32.0
 offset_right = 199.0
@@ -704,17 +726,17 @@ offset_bottom = 67.0
 text = "vanity & armor art
 additional music"
 
-[node name="profile3" type="Node2D" parent="credits/g/g/g"]
+[node name="profile3" type="Node2D" parent="credits/g/g/g" unique_id=445265578]
 position = Vector2(0, 137)
 
-[node name="icon" type="Sprite2D" parent="credits/g/g/g/profile3"]
+[node name="icon" type="Sprite2D" parent="credits/g/g/g/profile3" unique_id=1015624366]
 position = Vector2(40, 36)
 texture = ExtResource("16_avgr1")
 hframes = 5
 vframes = 4
 frame = 2
 
-[node name="name" type="Label" parent="credits/g/g/g/profile3"]
+[node name="name" type="Label" parent="credits/g/g/g/profile3" unique_id=10143437]
 modulate = Color(1, 0.784314, 0.333333, 1)
 offset_left = 75.0
 offset_top = 14.0
@@ -722,7 +744,7 @@ offset_right = 142.0
 offset_bottom = 30.0
 text = "reeez"
 
-[node name="desc" type="Label" parent="credits/g/g/g/profile3"]
+[node name="desc" type="Label" parent="credits/g/g/g/profile3" unique_id=783341155]
 offset_left = 75.0
 offset_top = 32.0
 offset_right = 199.0
@@ -730,17 +752,17 @@ offset_bottom = 67.0
 text = "permission to use
 music"
 
-[node name="profile4" type="Node2D" parent="credits/g/g/g"]
+[node name="profile4" type="Node2D" parent="credits/g/g/g" unique_id=991333223]
 position = Vector2(0, 204)
 
-[node name="icon" type="Sprite2D" parent="credits/g/g/g/profile4"]
+[node name="icon" type="Sprite2D" parent="credits/g/g/g/profile4" unique_id=294044900]
 position = Vector2(37, 43)
 texture = ExtResource("16_avgr1")
 hframes = 5
 vframes = 4
 frame = 3
 
-[node name="name" type="Label" parent="credits/g/g/g/profile4"]
+[node name="name" type="Label" parent="credits/g/g/g/profile4" unique_id=726091301]
 modulate = Color(1, 0.784314, 0.333333, 1)
 offset_left = 75.0
 offset_top = 14.0
@@ -748,7 +770,7 @@ offset_right = 142.0
 offset_bottom = 30.0
 text = "horobol"
 
-[node name="desc" type="Label" parent="credits/g/g/g/profile4"]
+[node name="desc" type="Label" parent="credits/g/g/g/profile4" unique_id=1577989845]
 offset_left = 75.0
 offset_top = 32.0
 offset_right = 199.0
@@ -756,17 +778,17 @@ offset_bottom = 67.0
 text = "programming help with
 gdextension c++ stuff"
 
-[node name="profile5" type="Node2D" parent="credits/g/g/g"]
+[node name="profile5" type="Node2D" parent="credits/g/g/g" unique_id=659665154]
 position = Vector2(0, 274)
 
-[node name="icon" type="Sprite2D" parent="credits/g/g/g/profile5"]
+[node name="icon" type="Sprite2D" parent="credits/g/g/g/profile5" unique_id=354912149]
 position = Vector2(37, 43)
 texture = ExtResource("16_avgr1")
 hframes = 5
 vframes = 4
 frame = 7
 
-[node name="name" type="Label" parent="credits/g/g/g/profile5"]
+[node name="name" type="Label" parent="credits/g/g/g/profile5" unique_id=1777060071]
 modulate = Color(1, 0.784314, 0.333333, 1)
 offset_left = 75.0
 offset_top = 14.0
@@ -774,24 +796,24 @@ offset_right = 142.0
 offset_bottom = 30.0
 text = "gahburger"
 
-[node name="desc" type="Label" parent="credits/g/g/g/profile5"]
+[node name="desc" type="Label" parent="credits/g/g/g/profile5" unique_id=924382065]
 offset_left = 75.0
 offset_top = 32.0
 offset_right = 199.0
 offset_bottom = 67.0
 text = "painting art"
 
-[node name="profile6" type="Node2D" parent="credits/g/g/g"]
+[node name="profile6" type="Node2D" parent="credits/g/g/g" unique_id=1423456765]
 position = Vector2(0, 338)
 
-[node name="icon" type="Sprite2D" parent="credits/g/g/g/profile6"]
+[node name="icon" type="Sprite2D" parent="credits/g/g/g/profile6" unique_id=1852444317]
 position = Vector2(37, 43)
 texture = ExtResource("16_avgr1")
 hframes = 5
 vframes = 4
 frame = 4
 
-[node name="name" type="Label" parent="credits/g/g/g/profile6"]
+[node name="name" type="Label" parent="credits/g/g/g/profile6" unique_id=389760798]
 modulate = Color(1, 0.784314, 0.333333, 1)
 offset_left = 75.0
 offset_top = 14.0
@@ -799,24 +821,24 @@ offset_right = 142.0
 offset_bottom = 30.0
 text = "tiltro"
 
-[node name="desc" type="Label" parent="credits/g/g/g/profile6"]
+[node name="desc" type="Label" parent="credits/g/g/g/profile6" unique_id=2082378070]
 offset_left = 75.0
 offset_top = 32.0
 offset_right = 199.0
 offset_bottom = 67.0
 text = "painting art"
 
-[node name="profile7" type="Node2D" parent="credits/g/g/g"]
+[node name="profile7" type="Node2D" parent="credits/g/g/g" unique_id=633579108]
 position = Vector2(0, 406)
 
-[node name="icon" type="Sprite2D" parent="credits/g/g/g/profile7"]
+[node name="icon" type="Sprite2D" parent="credits/g/g/g/profile7" unique_id=1151095129]
 position = Vector2(37, 43)
 texture = ExtResource("16_avgr1")
 hframes = 5
 vframes = 4
 frame = 5
 
-[node name="name" type="Label" parent="credits/g/g/g/profile7"]
+[node name="name" type="Label" parent="credits/g/g/g/profile7" unique_id=170722972]
 modulate = Color(1, 0.784314, 0.333333, 1)
 offset_left = 75.0
 offset_top = 14.0
@@ -824,7 +846,7 @@ offset_right = 142.0
 offset_bottom = 30.0
 text = "calvin"
 
-[node name="desc" type="Label" parent="credits/g/g/g/profile7"]
+[node name="desc" type="Label" parent="credits/g/g/g/profile7" unique_id=253843130]
 offset_left = 75.0
 offset_top = 32.0
 offset_right = 199.0
@@ -832,17 +854,17 @@ offset_bottom = 67.0
 text = "painting art
 vanity art"
 
-[node name="profile8" type="Node2D" parent="credits/g/g/g"]
+[node name="profile8" type="Node2D" parent="credits/g/g/g" unique_id=163032889]
 position = Vector2(0, 472)
 
-[node name="icon" type="Sprite2D" parent="credits/g/g/g/profile8"]
+[node name="icon" type="Sprite2D" parent="credits/g/g/g/profile8" unique_id=463029751]
 position = Vector2(37, 43)
 texture = ExtResource("16_avgr1")
 hframes = 5
 vframes = 4
 frame = 6
 
-[node name="name" type="Label" parent="credits/g/g/g/profile8"]
+[node name="name" type="Label" parent="credits/g/g/g/profile8" unique_id=1082467302]
 modulate = Color(1, 0.784314, 0.333333, 1)
 offset_left = 75.0
 offset_top = 14.0
@@ -850,24 +872,24 @@ offset_right = 142.0
 offset_bottom = 30.0
 text = "octo"
 
-[node name="desc" type="Label" parent="credits/g/g/g/profile8"]
+[node name="desc" type="Label" parent="credits/g/g/g/profile8" unique_id=1053081344]
 offset_left = 75.0
 offset_top = 32.0
 offset_right = 199.0
 offset_bottom = 67.0
 text = "painting art"
 
-[node name="profile9" type="Node2D" parent="credits/g/g/g"]
+[node name="profile9" type="Node2D" parent="credits/g/g/g" unique_id=1877150730]
 position = Vector2(0, 543)
 
-[node name="icon" type="Sprite2D" parent="credits/g/g/g/profile9"]
+[node name="icon" type="Sprite2D" parent="credits/g/g/g/profile9" unique_id=1963702067]
 position = Vector2(37, 43)
 texture = ExtResource("16_avgr1")
 hframes = 5
 vframes = 4
 frame = 9
 
-[node name="name" type="Label" parent="credits/g/g/g/profile9"]
+[node name="name" type="Label" parent="credits/g/g/g/profile9" unique_id=538404259]
 modulate = Color(1, 0.784314, 0.333333, 1)
 offset_left = 75.0
 offset_top = 14.0
@@ -875,24 +897,24 @@ offset_right = 142.0
 offset_bottom = 30.0
 text = "lyn"
 
-[node name="desc" type="Label" parent="credits/g/g/g/profile9"]
+[node name="desc" type="Label" parent="credits/g/g/g/profile9" unique_id=372076727]
 offset_left = 75.0
 offset_top = 32.0
 offset_right = 199.0
 offset_bottom = 67.0
 text = "painting art"
 
-[node name="profile10" type="Node2D" parent="credits/g/g/g"]
+[node name="profile10" type="Node2D" parent="credits/g/g/g" unique_id=625106665]
 position = Vector2(0, 620)
 
-[node name="icon" type="Sprite2D" parent="credits/g/g/g/profile10"]
+[node name="icon" type="Sprite2D" parent="credits/g/g/g/profile10" unique_id=326065099]
 position = Vector2(39, 39)
 texture = ExtResource("16_avgr1")
 hframes = 5
 vframes = 4
 frame = 8
 
-[node name="name" type="Label" parent="credits/g/g/g/profile10"]
+[node name="name" type="Label" parent="credits/g/g/g/profile10" unique_id=1421926426]
 modulate = Color(1, 0.784314, 0.333333, 1)
 offset_left = 75.0
 offset_top = 14.0
@@ -900,24 +922,24 @@ offset_right = 142.0
 offset_bottom = 30.0
 text = "eelsocks"
 
-[node name="desc" type="Label" parent="credits/g/g/g/profile10"]
+[node name="desc" type="Label" parent="credits/g/g/g/profile10" unique_id=170441337]
 offset_left = 75.0
 offset_top = 32.0
 offset_right = 199.0
 offset_bottom = 67.0
 text = "painting art"
 
-[node name="profile11" type="Node2D" parent="credits/g/g/g"]
+[node name="profile11" type="Node2D" parent="credits/g/g/g" unique_id=477335301]
 position = Vector2(0, 692)
 
-[node name="icon" type="Sprite2D" parent="credits/g/g/g/profile11"]
+[node name="icon" type="Sprite2D" parent="credits/g/g/g/profile11" unique_id=1475002641]
 position = Vector2(39, 39)
 texture = ExtResource("16_avgr1")
 hframes = 5
 vframes = 4
 frame = 13
 
-[node name="name" type="Label" parent="credits/g/g/g/profile11"]
+[node name="name" type="Label" parent="credits/g/g/g/profile11" unique_id=2048770168]
 modulate = Color(1, 0.784314, 0.333333, 1)
 offset_left = 75.0
 offset_top = 14.0
@@ -925,14 +947,40 @@ offset_right = 142.0
 offset_bottom = 30.0
 text = "orkork"
 
-[node name="desc" type="Label" parent="credits/g/g/g/profile11"]
+[node name="desc" type="Label" parent="credits/g/g/g/profile11" unique_id=1402983710]
 offset_left = 75.0
 offset_top = 32.0
 offset_right = 199.0
 offset_bottom = 67.0
 text = "painting art"
 
-[node name="title" type="Label" parent="credits"]
+[node name="profile12" type="Node2D" parent="credits/g/g/g" unique_id=1868133361]
+position = Vector2(0, 764)
+
+[node name="icon" type="Sprite2D" parent="credits/g/g/g/profile12" unique_id=687579514]
+position = Vector2(39, 39)
+texture = ExtResource("16_avgr1")
+hframes = 5
+vframes = 4
+frame = 14
+
+[node name="name" type="Label" parent="credits/g/g/g/profile12" unique_id=1286130617]
+modulate = Color(1, 0.784314, 0.333333, 1)
+offset_left = 75.0
+offset_top = 14.0
+offset_right = 142.0
+offset_bottom = 30.0
+text = "bilebirda"
+
+[node name="desc" type="Label" parent="credits/g/g/g/profile12" unique_id=1092455307]
+offset_left = 75.0
+offset_top = 32.0
+offset_right = 199.0
+offset_bottom = 67.0
+text = "reweaved art
+reweaved programming"
+
+[node name="title" type="Label" parent="credits" unique_id=1118099886]
 offset_left = 76.0
 offset_top = 8.0
 offset_right = 328.0
@@ -941,11 +989,11 @@ text = "CREDITS"
 label_settings = SubResource("LabelSettings_ukjca")
 horizontal_alignment = 1
 
-[node name="joinLobbyScreen" type="Node2D" parent="."]
+[node name="joinLobbyScreen" type="Node2D" parent="." unique_id=33552190]
 visible = false
 script = ExtResource("18_72svt")
 
-[node name="NinePatchRect" type="NinePatchRect" parent="joinLobbyScreen"]
+[node name="NinePatchRect" type="NinePatchRect" parent="joinLobbyScreen" unique_id=2017993277]
 offset_left = 6.0
 offset_top = 41.0
 offset_right = 394.0
@@ -956,7 +1004,7 @@ patch_margin_top = 8
 patch_margin_right = 8
 patch_margin_bottom = 8
 
-[node name="ScrollContainer" type="ScrollContainer" parent="joinLobbyScreen/NinePatchRect"]
+[node name="ScrollContainer" type="ScrollContainer" parent="joinLobbyScreen/NinePatchRect" unique_id=499791525]
 layout_mode = 0
 offset_left = 8.0
 offset_top = 29.0
@@ -964,11 +1012,11 @@ offset_right = 380.0
 offset_bottom = 208.0
 theme = SubResource("Theme_y2kaf")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="joinLobbyScreen/NinePatchRect/ScrollContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="joinLobbyScreen/NinePatchRect/ScrollContainer" unique_id=1716161037]
 layout_mode = 2
 theme_override_constants/separation = 5
 
-[node name="previewText" type="Label" parent="joinLobbyScreen"]
+[node name="previewText" type="Label" parent="joinLobbyScreen" unique_id=1951426223]
 offset_left = 7.0
 offset_top = 123.0
 offset_right = 393.0
@@ -977,7 +1025,7 @@ label_settings = SubResource("LabelSettings_mjk8v")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="NinePatchRect2" type="NinePatchRect" parent="joinLobbyScreen"]
+[node name="NinePatchRect2" type="NinePatchRect" parent="joinLobbyScreen" unique_id=934390054]
 offset_left = 6.0
 offset_top = 261.0
 offset_right = 299.0
@@ -988,7 +1036,7 @@ patch_margin_top = 8
 patch_margin_right = 8
 patch_margin_bottom = 8
 
-[node name="Label" type="Label" parent="joinLobbyScreen"]
+[node name="Label" type="Label" parent="joinLobbyScreen" unique_id=1433278297]
 offset_left = 6.0
 offset_top = 5.0
 offset_right = 394.0
@@ -997,7 +1045,7 @@ text = "Lobby List"
 label_settings = SubResource("LabelSettings_4l11p")
 horizontal_alignment = 1
 
-[node name="textEdit" type="TextEdit" parent="joinLobbyScreen"]
+[node name="textEdit" type="TextEdit" parent="joinLobbyScreen" unique_id=808988820]
 offset_left = 16.0
 offset_top = 267.0
 offset_right = 294.0
@@ -1010,47 +1058,47 @@ theme_override_styles/read_only = SubResource("StyleBoxFlat_q3tcx")
 placeholder_text = "Lobby ID"
 caret_blink = true
 
-[node name="joinFromID" parent="joinLobbyScreen" instance=ExtResource("6_amthu")]
+[node name="joinFromID" parent="joinLobbyScreen" unique_id=385637473 instance=ExtResource("6_amthu")]
 offset_left = 316.0
 offset_top = 269.0
 offset_right = 384.0
 offset_bottom = 286.0
 buttonText = "Join Lobby"
 
-[node name="reloadButton" parent="joinLobbyScreen" instance=ExtResource("6_amthu")]
+[node name="reloadButton" parent="joinLobbyScreen" unique_id=1351118374 instance=ExtResource("6_amthu")]
 offset_left = 342.0
 offset_top = 49.0
 offset_right = 383.0
 offset_bottom = 66.0
 buttonText = "reload"
 
-[node name="back" parent="joinLobbyScreen" instance=ExtResource("6_amthu")]
+[node name="back" parent="joinLobbyScreen" unique_id=2034715874 instance=ExtResource("6_amthu")]
 offset_left = 17.0
 offset_top = 49.0
 offset_right = 46.0
 offset_bottom = 66.0
 buttonText = "back"
 
-[node name="MouseIcon" type="Sprite2D" parent="."]
+[node name="MouseIcon" type="Sprite2D" parent="." unique_id=664768690]
 position = Vector2(430, 268)
 texture = ExtResource("8_d6c0u")
 centered = false
 
-[node name="Wind" type="AudioStreamPlayer" parent="."]
+[node name="Wind" type="AudioStreamPlayer" parent="." unique_id=1196843533]
 stream = ExtResource("11_ny3be")
-volume_db = -16.0
+volume_db = -20.0
 autoplay = true
 bus = &"AMBIENT"
 
-[node name="Music" type="AudioStreamPlayer" parent="."]
-stream = ExtResource("9_ailx1")
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=1952884914]
+stream = ExtResource("24_gs0jr")
 volume_db = -12.0
 bus = &"MUSIC"
 
-[node name="joiningLobby" type="Node2D" parent="."]
+[node name="joiningLobby" type="Node2D" parent="." unique_id=2047754633]
 visible = false
 
-[node name="Label" type="Label" parent="joiningLobby"]
+[node name="Label" type="Label" parent="joiningLobby" unique_id=1695940450]
 offset_top = 122.0
 offset_right = 400.0
 offset_bottom = 179.0
@@ -1058,11 +1106,11 @@ text = "Joining world..."
 label_settings = SubResource("LabelSettings_pkadl")
 horizontal_alignment = 1
 
-[node name="gulp" parent="joiningLobby" instance=ExtResource("6_amthu")]
+[node name="gulp" parent="joiningLobby" unique_id=1258987169 instance=ExtResource("6_amthu")]
 visible = false
 offset_left = 190.0
 offset_top = 150.0
-offset_right = 217.0
+offset_right = 206.0
 offset_bottom = 167.0
 buttonText = "OK"
 

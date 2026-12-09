@@ -1,5 +1,4 @@
 extends Node2D
-
 @onready var sfxSlider = $ScrollContainer/g/buttons/sfxslider/sfxslide
 @onready var musicSlider = $ScrollContainer/g/buttons/musicslider/musslide
 @onready var ambientSlider = $ScrollContainer/g/buttons/ambientslider/ambslide

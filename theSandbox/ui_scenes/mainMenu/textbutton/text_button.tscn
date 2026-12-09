@@ -1,6 +1,6 @@
-[gd_scene load_steps=7 format=3 uid="uid://d0j06gpiq8jxo"]
+[gd_scene format=3 uid="uid://d0j06gpiq8jxo"]
 
-[ext_resource type="Script" path="res://ui_scenes/mainMenu/textbutton/text_button.gd" id="1_mi3f6"]
+[ext_resource type="Script" uid="uid://jlm5xnl7nkrp" path="res://ui_scenes/mainMenu/textbutton/text_button.gd" id="1_mi3f6"]
 [ext_resource type="AudioStream" uid="uid://cqa50gn4ua5pu" path="res://sound/ui/menuUp.ogg" id="2_5wrln"]
 [ext_resource type="AudioStream" uid="uid://djc8uidvq5l2w" path="res://sound/ui/menuDown.ogg" id="3_8nn65"]
 [ext_resource type="AudioStream" uid="uid://jicgxgt0ypoa" path="res://sound/ui/menuSelect.ogg" id="4_qrasv"]
@@ -18,40 +18,43 @@ shadow_size = 8
 shadow_color = Color(0, 0, 0, 1)
 shadow_offset = Vector2(-1, 1)
 
-[node name="textButton" type="Button"]
+[node name="textButton" type="Button" unique_id=1357830430]
 self_modulate = Color(1, 1, 1, 0)
 offset_right = 27.0
 offset_bottom = 17.0
 script = ExtResource("1_mi3f6")
 
-[node name="shadow" type="Label" parent="."]
+[node name="shadow" type="Label" parent="." unique_id=1012142828]
 layout_mode = 0
 offset_right = 6.0
 offset_bottom = 17.0
 text = "text"
 label_settings = SubResource("LabelSettings_f2sph")
 
-[node name="Node2D" type="Node2D" parent="."]
+[node name="icon" type="Sprite2D" parent="." unique_id=1086058563]
+position = Vector2(-10, 8)
 
-[node name="text" type="Label" parent="Node2D"]
+[node name="Node2D" type="Node2D" parent="." unique_id=1872949642]
+
+[node name="text" type="Label" parent="Node2D" unique_id=1476847876]
 offset_right = 27.0
 offset_bottom = 17.0
 text = "text"
 label_settings = SubResource("LabelSettings_nqjjx")
 
-[node name="buttonUp" type="AudioStreamPlayer" parent="."]
+[node name="buttonUp" type="AudioStreamPlayer" parent="." unique_id=1900817149]
 stream = ExtResource("2_5wrln")
 volume_db = -6.0
 max_polyphony = 3
 bus = &"SFX"
 
-[node name="buttonDown" type="AudioStreamPlayer" parent="."]
+[node name="buttonDown" type="AudioStreamPlayer" parent="." unique_id=1179533197]
 stream = ExtResource("3_8nn65")
 volume_db = -16.0
 max_polyphony = 3
 bus = &"SFX"
 
-[node name="buttonSelect" type="AudioStreamPlayer" parent="."]
+[node name="buttonSelect" type="AudioStreamPlayer" parent="." unique_id=1175403102]
 process_mode = 3
 stream = ExtResource("4_qrasv")
 volume_db = -6.0

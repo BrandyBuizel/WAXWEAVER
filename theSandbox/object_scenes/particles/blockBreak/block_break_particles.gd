@@ -56,4 +56,3 @@ func playsound():
 	sound.volume_db = SoundManager.blockBreakVol
 	sound.pitch_scale = randf_range(0.9,1.1)
 	sound.play()
-

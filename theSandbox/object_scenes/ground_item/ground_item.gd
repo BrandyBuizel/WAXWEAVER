@@ -93,13 +93,22 @@ func _process(delta):
 	
 	move_and_slide()
 	
-	if parent is Ship:
-		$textureRoot.rotation = 0
-	else:
-		$textureRoot.rotation = rotSide*(PI/2)
+	var sinRot: float = 0
 	
-	texture.offset.y = (sin(ticks*0.12) * 2.0) - 2
-	back.offset.y = texture.offset.y
+	#if !$floorScanner.is_colliding():
+		#sinRot = 0.2*ticks 
+	#else: 
+	sinRot = (sin(ticks*0.02))*0.2
+	
+	if parent is Ship:
+		$textureRoot.rotation = 0+ sinRot
+	else:
+		$textureRoot.rotation = rotSide*(PI/2)+ sinRot
+	
+	if $floorScanner.is_colliding():
+		texture.offset.y = (sin(ticks*0.08) * 2.0) - 2
+		back.offset.y = texture.offset.y
+	else: return
 	
 	if parent is Ship:
 		var t = parent.posToTile(position)

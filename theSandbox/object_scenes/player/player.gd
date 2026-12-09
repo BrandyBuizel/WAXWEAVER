@@ -20,7 +20,7 @@ class_name Player
 var rotated = 0
 var rotationDelayTicks = 0
 
-var gravity = 1000
+var gravity = 500
 
 var previousChunk = Vector2.ZERO
 
@@ -107,7 +107,7 @@ var invPacketTick : float = 0.0
 var lastLadderDir :int = 0
 
 ######################################################################
-########################### BASIC FUNTIONS ###########################
+########################### BASIC FUNCTIONS ###########################
 ######################################################################
 
 func _ready():
@@ -141,6 +141,24 @@ func _process(delta):
 		_use_system_cursor_fallback(mouseIcon)
 	
 	tick+=1
+	
+	#### rough animations
+	
+	var movementAngle: float = 0.08
+	
+	var jumpStretch: float = 0.2
+	
+	if Input.is_action_pressed("move_left") && $rightClicker.position < $PlayerLayers.position && !noClip: 
+		$PlayerLayers.rotation += -movementAngle
+	if Input.is_action_pressed("move_right") && $rightClicker.position > $PlayerLayers.position && !noClip: 
+		$PlayerLayers.rotation += movementAngle
+	#var holdTick: int = 0
+	#if Input.is_action_just_pressed("jump"):
+		#$PlayerLayers.scale += Vector2(0,jumpStretch)
+		#holdTick += 1
+	#if Input.is_action_just_released("jump") && holdTick != 0:
+		#$PlayerLayers.scale -= Vector2(0,jumpStretch)
+		#holdTick -= 1
 	
 	$rightClicker.global_position = get_global_mouse_position()
 	
@@ -313,6 +331,8 @@ func normalMovement(delta):
 	var onFloor = isOnFloor(rotSource)
 	var speed = Stats.getSpeed()
 	
+	#$PlayerLayers.rotation = speed*0.5 
+	
 	if onFloor and !wasJustOnFloorEarlierActually:
 		playFootstepSound() # landing on floor sound effect
 	wasJustOnFloorEarlierActually = onFloor
@@ -361,10 +381,12 @@ func normalMovement(delta):
 	else:
 		newVel.x = lerp(newVel.x, (dir * speed) + speedAdd, 1.0-pow(2.0,(-delta/0.04)))
 	
+	########### DASH STUFF ############
 	if doubleTapped and canDash and dashDelaySecs <= 0 and Stats.hasProperty("dash"):
-		newVel.x = 1800.0 * dir * Stats.speedMult
+		SoundManager.playSound("items/dash",global_position,1)
+		newVel.x = 900.0 * dir * Stats.speedMult
 		canDash = false
-		dashDelaySecs = 0.5
+		dashDelaySecs = 1
 		dashParticleSecs = 0
 		beingKnockedback = false
 	if dashDelaySecs > 0:
@@ -411,7 +433,7 @@ func normalMovement(delta):
 	if onFloor and beingKnockedback and newVel.y > 0:
 		beingKnockedback = false
 	
-	
+	########### FALL STUFF ############
 	if !onFloor:
 		airTime += delta
 		if newVel.y < 0:
@@ -498,12 +520,15 @@ func WATERJUMPCAMERALETSGO(body,vel,rot,onFloor,delta):
 		airTime = 0.0 # cancel fall damage
 		return vel
 	
+	
+	
 	if wasInWater and Input.is_action_pressed("jump"):
 		vel.y += -150.0
 		wasInWater = false
 		sendMovementPacket(lastDir,abs(vel.y),0) # jump exit from water
 		# code for leaving water
-			
+	if movementState == 2:
+		jumpsRemaining = Stats.extraJumps
 	if onFloor: # this is where the regular jump is done
 		jumpsRemaining = Stats.extraJumps
 		canDash = true
@@ -525,6 +550,7 @@ func WATERJUMPCAMERALETSGO(body,vel,rot,onFloor,delta):
 			jumpsRemaining -= 1
 			airTime = 0.0 # cancel fall damage
 			var fart = load("res://object_scenes/particles/doubleJump/doublejumpparticle.tscn").instantiate()
+			SoundManager.playSound("items/feather",global_position,0.8,0.2)
 			fart.position = position
 			fart.rotation = sprite.rotation
 			get_parent().add_child(fart)
@@ -1448,9 +1474,10 @@ func playFootstepSound():
 		SoundManager.playSoundStream(stream,global_position,0.5,0.1)
 
 func manaFilled():
-	if is_instance_valid(manaFilledPart):
-		manaFilledPart.position = Vector2(0,-6).rotated( rotated * (PI/2) )
-		manaFilledPart.emitting = true
+	$rightClicker/manaFilled.emitting = true
+	#if is_instance_valid(manaFilledPart):
+		#manaFilledPart.position = Vector2(0,-6).rotated( rotated * (PI/2) )
+		#manaFilledPart.emitting = true
 
 func spawnGiftParticle():
 	var ins = gift.instantiate()

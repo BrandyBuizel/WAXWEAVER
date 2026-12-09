@@ -1,20 +1,88 @@
-[gd_scene load_steps=4 format=3 uid="uid://bq0kvpqe4e67a"]
+[gd_scene format=3 uid="uid://bq0kvpqe4e67a"]
 
-[ext_resource type="Texture2D" uid="uid://mf6pwpiprm5c" path="res://items/material/string.png" id="1_37pkn"]
-[ext_resource type="Script" path="res://object_scenes/particles/doubleJump/doublejumpparticle.gd" id="2_rl1y8"]
+[ext_resource type="Texture2D" uid="uid://df6oxgvpaamu5" path="res://items/trinket/graphics/feather.png" id="1_md58f"]
+[ext_resource type="Script" uid="uid://bd5cof8b6m6j5" path="res://object_scenes/particles/doubleJump/doublejumpparticle.gd" id="2_rl1y8"]
+[ext_resource type="Texture2D" uid="uid://ctdf8au8v43d0" path="res://items/trinket/graphics/jump.png" id="3_md58f"]
 
 [sub_resource type="Curve" id="Curve_dy4ix"]
-max_value = 2.0
-_data = [Vector2(0.00367647, 1), 0.0, 9.81778, 0, 0, Vector2(0.0772059, 1.41088), -0.98394, -0.98394, 0, 0, Vector2(1, 0), -2.32659, 0.0, 0, 0]
+_limits = [0.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 0), 0.0, 9.81778, 0, 0, Vector2(0.0772059, 1.41088), -0.98394, -0.98394, 0, 0, Vector2(1, 0), -2.32659, 0.0, 0, 0]
 point_count = 3
 
-[node name="doublejumpparticle" type="CPUParticles2D"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_md58f"]
+atlas = ExtResource("3_md58f")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ptp7x"]
+atlas = ExtResource("3_md58f")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_biqm4"]
+atlas = ExtResource("3_md58f")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_80n73"]
+atlas = ExtResource("3_md58f")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xfdev"]
+atlas = ExtResource("3_md58f")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kpoap"]
+atlas = ExtResource("3_md58f")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bbjnm"]
+atlas = ExtResource("3_md58f")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j0vtr"]
+atlas = ExtResource("3_md58f")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4kxuq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_md58f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ptp7x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_biqm4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_80n73")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xfdev")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kpoap")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bbjnm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j0vtr")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 11.0
+}]
+
+[node name="doublejumpparticle" type="CPUParticles2D" unique_id=1942796825]
 emitting = false
+amount = 10
+texture = ExtResource("1_md58f")
 lifetime = 0.8
 one_shot = true
-explosiveness = 1.0
+explosiveness = 0.65
+use_fixed_seed = true
+seed = 1493741309
 local_coords = true
-texture = ExtResource("1_37pkn")
 emission_shape = 3
 emission_rect_extents = Vector2(8, 2)
 direction = Vector2(0, 1)
@@ -27,5 +95,11 @@ angle_min = -720.0
 angle_max = 720.0
 scale_amount_curve = SubResource("Curve_dy4ix")
 script = ExtResource("2_rl1y8")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1120106218]
+sprite_frames = SubResource("SpriteFrames_4kxuq")
+autoplay = "default"
+frame = 7
+frame_progress = 0.72911304
 
 [connection signal="finished" from="." to="." method="_on_finished"]

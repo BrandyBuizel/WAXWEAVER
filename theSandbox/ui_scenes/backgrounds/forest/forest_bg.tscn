@@ -1,9 +1,28 @@
-[gd_scene load_steps=7 format=3 uid="uid://2khnx3vtgowi"]
+[gd_scene format=3 uid="uid://2khnx3vtgowi"]
 
 [ext_resource type="PackedScene" uid="uid://mh4q570jpivc" path="res://ui_scenes/backgrounds/background_layer.tscn" id="1_e6jns"]
-[ext_resource type="Script" path="res://ui_scenes/backgrounds/forest/forest_bg.gd" id="1_nlprf"]
+[ext_resource type="Script" uid="uid://uorcewi8wq2" path="res://ui_scenes/backgrounds/forest/forest_bg.gd" id="1_nlprf"]
 [ext_resource type="PackedScene" uid="uid://du3d46ncb8il5" path="res://ui_scenes/backgrounds/sky_gradient.tscn" id="1_y0a51"]
+[ext_resource type="Texture2D" uid="uid://4uo72dv1kjma" path="res://ui_scenes/backgrounds/forest/fireflyAmb.png" id="2_ho2ml"]
 [ext_resource type="Texture2D" uid="uid://d0gkklwukqupd" path="res://ui_scenes/backgrounds/forest/clouds.png" id="3_oigs6"]
+[ext_resource type="Texture2D" uid="uid://bg5qjvk08r65d" path="res://ui_scenes/celestials/sun.png" id="5_gvu0q"]
+[ext_resource type="Texture2D" uid="uid://dmqjptxnfnomf" path="res://ui_scenes/celestials/moon1.png" id="5_uvhme"]
+[ext_resource type="Texture2D" uid="uid://cyqh5ka4b2xdi" path="res://ui_scenes/celestials/moon10.png" id="6_ho2ml"]
+[ext_resource type="Texture2D" uid="uid://bt1o4a7ev6ntn" path="res://ui_scenes/backgrounds/forest/wind1.png" id="6_scoss"]
+[ext_resource type="Texture2D" uid="uid://chkf443s06hb8" path="res://ui_scenes/celestials/moon2.png" id="7_scoss"]
+[ext_resource type="Texture2D" uid="uid://cl5tuwclmjr3f" path="res://ui_scenes/celestials/moon3.png" id="8_kmajm"]
+[ext_resource type="Texture2D" uid="uid://ccummryq6d7yj" path="res://ui_scenes/celestials/moon4.png" id="9_657bt"]
+[ext_resource type="Texture2D" uid="uid://cbbwnga8fhcba" path="res://ui_scenes/celestials/moon5.png" id="10_epuxu"]
+[ext_resource type="Texture2D" uid="uid://dvn47o32wugco" path="res://ui_scenes/celestials/moon6.png" id="11_vedmr"]
+[ext_resource type="Texture2D" uid="uid://ukhfxja3plf3" path="res://ui_scenes/celestials/moon7.png" id="12_joo8e"]
+[ext_resource type="Texture2D" uid="uid://3aygv8rsfbw8" path="res://ui_scenes/celestials/moon8.png" id="13_neps8"]
+[ext_resource type="Texture2D" uid="uid://dcjsdlls5e0ku" path="res://ui_scenes/celestials/moon9.png" id="14_8p5vx"]
+
+[sub_resource type="Gradient" id="Gradient_uvhme"]
+offsets = PackedFloat32Array(0, 0.16666667, 0.5, 0.8333333, 1)
+colors = PackedColorArray(0.16078432, 0.2784314, 0.050980393, 0, 0.16078432, 0.2784314, 0.050980393, 1, 0.8862745, 0.94509804, 0.5019608, 1, 0.16078432, 0.2784314, 0.050980393, 1, 0.16078432, 0.2784314, 0.050980393, 0)
+metadata/_snap_enabled = true
+metadata/_snap_count = 6
 
 [sub_resource type="Gradient" id="Gradient_d46nj"]
 offsets = PackedFloat32Array(0, 0.444828, 0.558621, 0.673108, 0.832528, 0.964573, 1)
@@ -13,15 +32,148 @@ colors = PackedColorArray(0.168627, 0.32549, 0.619608, 1, 0.168627, 0.32549, 0.6
 offsets = PackedFloat32Array(0)
 colors = PackedColorArray(1, 0, 0, 1)
 
-[node name="forestBG" type="Node2D"]
+[sub_resource type="Gradient" id="Gradient_j3pel"]
+offsets = PackedFloat32Array(0.1, 0.5, 0.7, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+metadata/_snap_enabled = true
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mti6b"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_uvhme")
+}],
+"loop": 1,
+"name": &"1",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_ho2ml")
+}],
+"loop": 1,
+"name": &"10",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_scoss")
+}],
+"loop": 1,
+"name": &"2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_kmajm")
+}],
+"loop": 1,
+"name": &"3",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_657bt")
+}],
+"loop": 1,
+"name": &"4",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_epuxu")
+}],
+"loop": 1,
+"name": &"5",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_vedmr")
+}],
+"loop": 1,
+"name": &"6",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("12_joo8e")
+}],
+"loop": 1,
+"name": &"7",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("13_neps8")
+}],
+"loop": 1,
+"name": &"8",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("14_8p5vx")
+}],
+"loop": 1,
+"name": &"9",
+"speed": 5.0
+}]
+
+[node name="forestBG" type="Node2D" unique_id=797870321]
 script = ExtResource("1_nlprf")
 
-[node name="skyGradient" parent="." instance=ExtResource("1_y0a51")]
+[node name="fireflies" type="CPUParticles2D" parent="." unique_id=658519787]
+position = Vector2(200, 150)
+emitting = false
+amount = 10
+texture = ExtResource("2_ho2ml")
+lifetime = 6.0
+randomness = 0.5
+emission_shape = 3
+emission_rect_extents = Vector2(200, 150)
+gravity = Vector2(0, 0)
+orbit_velocity_min = -0.01
+radial_accel_max = 1.0
+scale_amount_min = 0.5
+color_ramp = SubResource("Gradient_uvhme")
+
+[node name="backgroundLayer" parent="." unique_id=1881763080 instance=ExtResource("1_e6jns")]
+modulate = Color(0.368627, 0.811765, 1, 0.0823529)
+texture_filter = 4
+texture = ExtResource("3_oigs6")
+scrollAmount = Vector2(0.2, 0.1)
+
+[node name="skyGradient" parent="." unique_id=793490805 instance=ExtResource("1_y0a51")]
 position = Vector2(0, -1)
 gradient = SubResource("Gradient_d46nj")
 evilGradient = SubResource("Gradient_athx8")
 
-[node name="backgroundLayer" parent="." instance=ExtResource("1_e6jns")]
-modulate = Color(0.368627, 0.811765, 1, 0.0823529)
-texture = ExtResource("3_oigs6")
-scrollAmount = Vector2(0.2, 0.1)
+[node name="wind" type="CPUParticles2D" parent="." unique_id=318356054]
+visible = false
+position = Vector2(-50, 150)
+amount = 14
+texture = ExtResource("6_scoss")
+lifetime = 3.0
+randomness = 0.5
+emission_shape = 3
+emission_rect_extents = Vector2(0, 150)
+gravity = Vector2(120, 0)
+scale_amount_min = 0.5
+scale_amount_max = 1.5
+color_ramp = SubResource("Gradient_j3pel")
+
+[node name="sunMoon" type="Node2D" parent="." unique_id=429826076]
+position = Vector2(197, 302)
+
+[node name="moon" type="AnimatedSprite2D" parent="sunMoon" unique_id=1278545047]
+texture_filter = 6
+sprite_frames = SubResource("SpriteFrames_mti6b")
+animation = &"1"
+offset = Vector2(0, 200)
+flip_v = true
+
+[node name="sun" type="Sprite2D" parent="sunMoon" unique_id=478404763]
+texture_filter = 6
+texture = ExtResource("5_gvu0q")
+offset = Vector2(0, -200)

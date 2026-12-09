@@ -24,35 +24,53 @@ func _process(delta):
 	#blockMineVol  = 1.0
 	#blockBreakVol = 1.2
 	
-	
-	
 	if is_instance_valid(GlobalRef.currentPlanet) and is_instance_valid(GlobalRef.player):
 		var pos = GlobalRef.currentPlanet.posToTile(GlobalRef.player.position)
 		if pos == null:
 			return
 		var depth = GlobalRef.currentPlanet.getSurfaceDistance(pos.x,pos.y)
+		
+		# 0.5 - 1.0
+		(depth - 20.5) / 100.0
+		var fireflyLOUDNESS = clamp(0.5, 0.0, 1)
+		if GlobalRef.isNight() && GlobalRef.isFireflyNight && GlobalRef.globalTick % 45 == 0: 
+			playAmbient("ambient/fireflies"+str(randi()%8+1),0.03)
+		
+		
+		
 		var wet = (depth - 20.5) / 100.0
-		wet = clamp(wet,0.0,0.5)
+		wet = clamp(wet,0.0,0.2)
+		
+		
 		var effect = AudioServer.get_bus_effect(1,1) # gets reverb
 		effect.wet = wet
+		var effect2 = AudioServer.get_bus_effect(1,2) 
 		
+		
+		var musicCount = 8
 		if musicNode == null:
 			randomMusicTick += delta
 			if randomMusicTick >= 180:
-				var penis = randi() % 7
-				if lastplayedmusic == penis:
-					penis += 1
-					penis = penis % 7
+				var penis = randi() % musicCount
 				
 				if GlobalRef.globalTick < 900:
 					penis = 3
-				
+				if GlobalRef.isNight():
+					if randi()%2==0:
+						penis = 7
+					else:
+						penis = 8
+				if lastplayedmusic == penis:
+					penis += 1
+					penis = penis % musicCount
+				if GlobalRef.player.position.length() < 64:
+					penis = 9
 				
 				match penis:
 					0:
-						playMusic("music/planet ambience",1.0)
+						playMusic("music/reweaverNot3d",0.2)
 					1:
-						playMusic("music/harnessforplanet",0.4)
+						playMusic("music/reweaver156worms",0.4)
 					2:
 						playMusic("music/baron",0.12) # https://www.newgrounds.com/audio/listen/1381586
 					3:
@@ -63,6 +81,12 @@ func _process(delta):
 						playMusic("music/eyes",0.2) # https://www.newgrounds.com/audio/listen/1381914
 					6:
 						playMusic("music/ticks",0.1) # https://www.newgrounds.com/audio/listen/1382542
+					7:
+						playMusic("music/reweaverNevertheless",0.4)#Night 
+					8:
+						playMusic("music/reweaverFlightIsSLow",0.4)#Night 
+					9: ## special, not in the main pool
+						playMusic("music/reweaverCore",0.2)
 				
 				lastplayedmusic = penis
 		

@@ -1,15 +1,10 @@
-[gd_resource type="Resource" script_class="ItemBlock" load_steps=3 format=3 uid="uid://dq0mjk2074pr"]
+[gd_resource type="Resource" script_class="ItemBlock" format=3 uid="uid://dq0mjk2074pr"]
 
-[ext_resource type="Script" path="res://item_resources/item_classes/ItemBlock.gd" id="1_xiyxv"]
+[ext_resource type="Script" uid="uid://dmkmw2v0hhw6i" path="res://item_resources/item_classes/ItemBlock.gd" id="1_xiyxv"]
 [ext_resource type="Texture2D" uid="uid://ddyptye2oqk1x" path="res://items/blocks/natural/ice.png" id="2_u4jh6"]
 
 [resource]
 script = ExtResource("1_xiyxv")
 blockID = 86
 itemName = "Ice"
-subtext = ""
-desc = ""
 texture = ExtResource("2_u4jh6")
-maxStackSize = 99
-clickToUse = false
-infiniteReach = false

@@ -26,6 +26,7 @@ class_name PlanetType
 
 @export var moss:Array[EnemyRoll]
 
+@export var fireflyNight:Array[EnemyRoll]
 
 func getEnemySpawn(context:int):
 	match context:
@@ -51,6 +52,8 @@ func getEnemySpawn(context:int):
 			return rollWeights(snowyUnderground)
 		10:
 			return rollWeights(moss)
+		11:
+			return rollWeights(fireflyNight)
 
 func rollWeights(objects:Array):
 	

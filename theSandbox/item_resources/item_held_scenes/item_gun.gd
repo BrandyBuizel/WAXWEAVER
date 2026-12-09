@@ -55,4 +55,3 @@ func fire(delta):
 	ins.dir = Vector2(1,0).rotated(origin.global_rotation - get_parent().get_parent().rotation)
 	ins.position = GlobalRef.player.position
 	GlobalRef.player.get_parent().add_child(ins)
-

@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cog6l70k5fmt1"]
+
+[ext_resource type="Texture2D" uid="uid://dx82ru7gr64h2" path="res://ui_scenes/playerHUD/inventory/nineRect.png" id="1_36sb3"]
+[ext_resource type="Script" uid="uid://byy42jdth4eqm" path="res://ui_scenes/playerHUD/banner/music_popup.gd" id="1_blraa"]
+
+[node name="MusicPopup" type="Node2D" unique_id=224796434]
+script = ExtResource("1_blraa")
+
+[node name="NinePatchRect2" type="NinePatchRect" parent="." unique_id=267364443]
+offset_right = 204.0
+offset_bottom = 18.0
+texture = ExtResource("1_36sb3")
+patch_margin_left = 2
+patch_margin_top = 2
+patch_margin_right = 2
+patch_margin_bottom = 2
+
+[node name="Label" type="Label" parent="." unique_id=1507994878]
+offset_left = 3.0
+offset_top = 1.0
+offset_right = 203.0
+offset_bottom = 17.0
+text = "Now Playing: penis music"

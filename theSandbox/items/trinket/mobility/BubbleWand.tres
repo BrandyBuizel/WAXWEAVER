@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemTrinket" format=3 uid="uid://dvoc8jsn24url"]
+
+[ext_resource type="Script" uid="uid://b2wymlsi5uu4e" path="res://item_resources/item_classes/ItemTrinket.gd" id="1_qta85"]
+[ext_resource type="Texture2D" uid="uid://bvfq4wvnltxnk" path="res://items/trinket/mobility/bubblewand.png" id="2_6xbyy"]
+
+[resource]
+script = ExtResource("1_qta85")
+specialProperties = Array[String](["bubblehover"])
+itemName = "Bubble Wand"
+desc = "the wearer can hover in the air
+hold jump while airborn to activate"
+texture = ExtResource("2_6xbyy")
+maxStackSize = 1

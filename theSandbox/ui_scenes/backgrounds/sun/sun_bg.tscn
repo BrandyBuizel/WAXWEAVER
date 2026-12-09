@@ -1,4 +1,4 @@
-[gd_scene load_steps=3 format=3 uid="uid://dcp22dy0ajnxu"]
+[gd_scene format=3 uid="uid://dcp22dy0ajnxu"]
 
 [sub_resource type="Gradient" id="Gradient_mg7bb"]
 offsets = PackedFloat32Array(0.388601, 1)
@@ -9,9 +9,9 @@ gradient = SubResource("Gradient_mg7bb")
 width = 128
 height = 16
 
-[node name="sunBG" type="Node2D"]
+[node name="sunBG" type="Node2D" unique_id=663224215]
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1284140417]
 position = Vector2(198.881, 150.5)
 rotation = -1.5708
 scale = Vector2(2.40625, 25.7402)

@@ -1,33 +1,32 @@
-[gd_scene load_steps=22 format=3 uid="uid://bp8oi2l7sxfwv"]
+[gd_scene format=3 uid="uid://bp8oi2l7sxfwv"]
 
-[ext_resource type="Script" path="res://object_scenes/entity/enemy_scenes/evilBird/evil_bird.gd" id="1_6ektk"]
+[ext_resource type="Script" uid="uid://duptqoa2ge2lt" path="res://object_scenes/entity/enemy_scenes/evilBird/evil_bird.gd" id="1_6ektk"]
 [ext_resource type="PackedScene" uid="uid://meikam2oyy13" path="res://object_scenes/entity/components/health_component.tscn" id="2_myc62"]
-[ext_resource type="Texture2D" uid="uid://btuok63qm5xgd" path="res://object_scenes/entity/enemy_scenes/evilBird/spr.png" id="2_sj408"]
-[ext_resource type="Script" path="res://object_scenes/specialResource/lootTables/LootTable.gd" id="3_int5s"]
+[ext_resource type="Texture2D" uid="uid://btuok63qm5xgd" path="res://object_scenes/entity/enemy_scenes/evilBird/fly1.png" id="2_sj408"]
+[ext_resource type="Script" uid="uid://bsqkusqbdik1c" path="res://object_scenes/specialResource/lootTables/LootTable.gd" id="3_int5s"]
 [ext_resource type="PackedScene" uid="uid://84sah16y8gwq" path="res://object_scenes/entity/components/delete_me_outside_of_chunk.tscn" id="3_nn12s"]
-[ext_resource type="Texture2D" uid="uid://bh3nbcrutgy0o" path="res://object_scenes/entity/enemy_scenes/evilBird/stand.png" id="4_85gly"]
-[ext_resource type="Script" path="res://object_scenes/specialResource/lootTables/RollableItem.gd" id="4_rlqay"]
+[ext_resource type="Texture2D" uid="uid://bh3nbcrutgy0o" path="res://object_scenes/entity/enemy_scenes/evilBird/stand1.png" id="4_85gly"]
+[ext_resource type="Script" uid="uid://le0x1mddfbgt" path="res://object_scenes/specialResource/lootTables/RollableItem.gd" id="4_rlqay"]
 [ext_resource type="PackedScene" uid="uid://c05kukkqfrg40" path="res://object_scenes/entity/components/hitbox.tscn" id="5_ly7sk"]
 [ext_resource type="PackedScene" uid="uid://8jw6pruiu3cf" path="res://object_scenes/entity/components/hurtbox.tscn" id="6_rqsjp"]
+[ext_resource type="Texture2D" uid="uid://nfif22xd7o7l" path="res://object_scenes/entity/enemy_scenes/evilBird/stand2.png" id="7_m5jqt"]
+[ext_resource type="Texture2D" uid="uid://be12jrd0spoo4" path="res://object_scenes/entity/enemy_scenes/evilBird/stand3.png" id="8_v8aac"]
+[ext_resource type="Texture2D" uid="uid://6iubwv5y45ls" path="res://object_scenes/entity/enemy_scenes/evilBird/fly2.png" id="9_yjsc6"]
+[ext_resource type="Texture2D" uid="uid://nya0jvihtm48" path="res://object_scenes/entity/enemy_scenes/evilBird/fly3.png" id="11_yqy0h"]
 
 [sub_resource type="Resource" id="Resource_ruqlv"]
 script = ExtResource("4_rlqay")
 id = 3095
-amountMin = 1
-amountMax = 1
 weight = 750
 
 [sub_resource type="Resource" id="Resource_jagty"]
 script = ExtResource("4_rlqay")
 id = 3036
-amountMin = 1
-amountMax = 1
 weight = 10
 
 [sub_resource type="Resource" id="Resource_pleow"]
 script = ExtResource("3_int5s")
 rollType = 2
-rollCount = 1
 table = Array[ExtResource("4_rlqay")]([SubResource("Resource_ruqlv"), SubResource("Resource_jagty")])
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_w7wf0"]
@@ -53,14 +52,62 @@ region = Rect2(32, 0, 16, 16)
 atlas = ExtResource("2_sj408")
 region = Rect2(48, 0, 16, 16)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_v8aac"]
+atlas = ExtResource("9_yjsc6")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yqy0h"]
+atlas = ExtResource("9_yjsc6")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_et6hc"]
+atlas = ExtResource("9_yjsc6")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_37f87"]
+atlas = ExtResource("9_yjsc6")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ot1mr"]
+atlas = ExtResource("11_yqy0h")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s7om5"]
+atlas = ExtResource("11_yqy0h")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_edwkl"]
+atlas = ExtResource("11_yqy0h")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5op04"]
+atlas = ExtResource("11_yqy0h")
+region = Rect2(48, 0, 16, 16)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_0ejhr"]
 animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_nph44")
 }],
-"loop": true,
-"name": &"chillin",
+"loop": 1,
+"name": &"chillin1",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_m5jqt")
+}],
+"loop": 1,
+"name": &"chillin2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_v8aac")
+}],
+"loop": 1,
+"name": &"chillin3",
 "speed": 5.0
 }, {
 "frames": [{
@@ -76,8 +123,42 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_b80hc")
 }],
-"loop": true,
-"name": &"default",
+"loop": 1,
+"name": &"fly1",
+"speed": 11.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v8aac")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yqy0h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_et6hc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_37f87")
+}],
+"loop": 1,
+"name": &"fly2",
+"speed": 11.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ot1mr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s7om5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_edwkl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5op04")
+}],
+"loop": 1,
+"name": &"fly3",
 "speed": 11.0
 }]
 
@@ -87,53 +168,56 @@ radius = 5.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_anxn3"]
 radius = 5.0
 
-[node name="EvilBird" type="CharacterBody2D" node_paths=PackedStringArray("healthComp")]
+[node name="EvilBird" type="CharacterBody2D" unique_id=1770002456 node_paths=PackedStringArray("healthComp")]
 collision_layer = 128
 collision_mask = 17
 script = ExtResource("1_6ektk")
 creatureSlots = 10
 healthComp = NodePath("HealthComponent")
 
-[node name="HealthComponent" parent="." instance=ExtResource("2_myc62")]
+[node name="HealthComponent" parent="." unique_id=373508114 instance=ExtResource("2_myc62")]
 maxHealth = 20
 knockbackResist = 0.8
 defense = 4
 loottable = SubResource("Resource_pleow")
 moneyToDrop = 10
 
-[node name="DeleteMeOutsideOfChunk" parent="." instance=ExtResource("3_nn12s")]
+[node name="DeleteMeOutsideOfChunk" parent="." unique_id=1968244034 instance=ExtResource("3_nn12s")]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=59063693]
 shape = SubResource("CircleShape2D_w7wf0")
 
-[node name="axis" type="Node2D" parent="."]
+[node name="axis" type="Node2D" parent="." unique_id=1004346523]
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="axis"]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="axis" unique_id=255615423]
 sprite_frames = SubResource("SpriteFrames_0ejhr")
-animation = &"chillin"
-autoplay = "chillin"
+animation = &"chillin1"
+autoplay = "chillin1"
 offset = Vector2(0, -2)
 
-[node name="floorScanner" type="RayCast2D" parent="axis"]
+[node name="floorScanner" type="RayCast2D" parent="axis" unique_id=2105405757]
 target_position = Vector2(0, 5)
 
-[node name="wallscanner" type="RayCast2D" parent="axis"]
+[node name="wallscanner" type="RayCast2D" parent="axis" unique_id=138910532]
 target_position = Vector2(5, 0)
 
-[node name="Hitbox" parent="." node_paths=PackedStringArray("healthComponent", "colliderShape") instance=ExtResource("5_ly7sk")]
+[node name="Hitbox" parent="." unique_id=1556756100 node_paths=PackedStringArray("healthComponent", "colliderShape") instance=ExtResource("5_ly7sk")]
 healthComponent = NodePath("../HealthComponent")
 colliderShape = NodePath("CollisionShape2D")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=769572359]
 shape = SubResource("CircleShape2D_sm5pu")
 
-[node name="Hurtbox" parent="." instance=ExtResource("6_rqsjp")]
+[node name="Hurtbox" parent="." unique_id=1729455067 instance=ExtResource("6_rqsjp")]
 damage = 18
 enemyName = "bird"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=148272091]
 shape = SubResource("CircleShape2D_anxn3")
 
-[node name="pointAtPlayer" type="RayCast2D" parent="."]
+[node name="pointAtPlayer" type="RayCast2D" parent="." unique_id=585378678]
+
+[node name="hideCheck" type="RayCast2D" parent="pointAtPlayer" unique_id=1095208380]
+target_position = Vector2(0, 5)
 
 [connection signal="smacked" from="HealthComponent" to="." method="_on_health_component_smacked"]

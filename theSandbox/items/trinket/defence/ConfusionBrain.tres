@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemTrinket" format=3 uid="uid://0oewjo7fbl1"]
+
+[ext_resource type="Script" uid="uid://b2wymlsi5uu4e" path="res://item_resources/item_classes/ItemTrinket.gd" id="1_jew7i"]
+[ext_resource type="Texture2D" uid="uid://cmwwiq7mxhj3a" path="res://items/trinket/defence/confusionBrain.png" id="2_gnh13"]
+
+[resource]
+script = ExtResource("1_jew7i")
+specialProperties = Array[String](["inflictConfusion"])
+itemName = "Confusion Brain"
+desc = "enemies that hit you have a chance of becoming confused
+"
+texture = ExtResource("2_gnh13")
+maxStackSize = 1

@@ -1,15 +1,10 @@
-[gd_resource type="Resource" script_class="ItemBlock" load_steps=3 format=3 uid="uid://eg7t728hpw1a"]
+[gd_resource type="Resource" script_class="ItemBlock" format=3 uid="uid://eg7t728hpw1a"]
 
-[ext_resource type="Script" path="res://item_resources/item_classes/ItemBlock.gd" id="1_kmhoc"]
+[ext_resource type="Script" uid="uid://dmkmw2v0hhw6i" path="res://item_resources/item_classes/ItemBlock.gd" id="1_kmhoc"]
 [ext_resource type="Texture2D" uid="uid://r56ivf2fi5f7" path="res://items/blocks/natural/marble.png" id="2_vg17o"]
 
 [resource]
 script = ExtResource("1_kmhoc")
 blockID = 114
 itemName = "Marble"
-subtext = ""
-desc = ""
 texture = ExtResource("2_vg17o")
-maxStackSize = 99
-clickToUse = false
-infiniteReach = false

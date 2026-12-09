@@ -33,9 +33,13 @@ var playerSpawnPlanet = null
 var savedHealth = 100
 
 # day cycle
-var dayLength :int= 9000
+var dayLength :int= 9000 #### better not touch that -B
 var currentTime :float= 0 # 0.0 - 1.0
 var daylightMult :float = 1.0
+
+var moonPhase :int = 0 # 0 - 10, 0 = full moon -B
+
+var dayCount :int = 0
 
 # game info
 var conveyorspeed :float= 30.0
@@ -60,6 +64,8 @@ signal changeEvilState
 var commandLineAvailable :bool = false
 
 var steamInitialized:bool=false
+
+var isFireflyNight:bool=false
 
 func _ready():
 	pass
@@ -90,6 +96,10 @@ func clearEverything():
 
 func _process(delta):
 	
+	moonPhase = (GlobalRef.dayCount % 10) + 1
+	
+	dayCount = GlobalRef.globalTick / GlobalRef.dayLength
+	
 	var isNight :bool= isNight()
 	
 	currentTime = (globalTick % dayLength) / float(dayLength)
@@ -99,11 +109,18 @@ func _process(delta):
 	
 	## double-check night is over
 	if isNight() != isNight and !isNight():
+		if randi()%3 == 0:
+			isFireflyNight = true
+		else:
+			isFireflyNight = false
+			if moonPhase == 5:
+				isFireflyNight = true
 		emit_signal("newDay")
-		print("new day")
-	
+		print("Day: ", dayCount, "; Moon Phase: ", moonPhase, "; Firefly Night: ", isFireflyNight)
+		
+		#print(moon)	
 func isNight():
-	return currentTime > 0.55
+	return currentTime > 0.5
 
 func _physics_process(delta):
 	fastTick += 1

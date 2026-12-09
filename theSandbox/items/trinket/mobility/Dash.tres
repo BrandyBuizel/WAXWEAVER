@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemTrinket" format=3 uid="uid://v3bbhkghvsro"]
+
+[ext_resource type="Script" uid="uid://b2wymlsi5uu4e" path="res://item_resources/item_classes/ItemTrinket.gd" id="1_r4qer"]
+[ext_resource type="Texture2D" uid="uid://dspbh1qus0wux" path="res://items/trinket/mobility/dash.png" id="2_5hgep"]
+
+[resource]
+script = ExtResource("1_r4qer")
+specialProperties = Array[String](["dash"])
+itemName = "Sweatpants"
+desc = "the wearer can dash
+double tap to activate"
+texture = ExtResource("2_5hgep")
+maxStackSize = 1

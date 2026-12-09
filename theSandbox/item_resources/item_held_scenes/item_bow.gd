@@ -24,14 +24,14 @@ func onUsing(delta):
 	else:
 		tick -= delta * Stats.getAttackSpeedMult()
 	
-	print(tick)
+	#print(tick)
 	
 func onNotUsing(delta):
 	visible = false
 	if tick > 0.0:
 		tick -= delta * Stats.getAttackSpeedMult()
 	
-	print(tick)
+	#print(tick)
 	
 func fire(delta):
 	
@@ -55,4 +55,3 @@ func fire(delta):
 	#print(Vector2(1,0).rotated(origin.global_rotation))
 	ins.position = GlobalRef.player.position
 	GlobalRef.player.get_parent().add_child(ins)
-

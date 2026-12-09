@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemTrinket" format=3 uid="uid://cis3gc0tl471j"]
+
+[ext_resource type="Script" uid="uid://b2wymlsi5uu4e" path="res://item_resources/item_classes/ItemTrinket.gd" id="1_h0v7e"]
+[ext_resource type="Texture2D" uid="uid://cvpab8ej717r5" path="res://items/trinket/defence/pocketSpigot.png" id="2_21nlm"]
+
+[resource]
+script = ExtResource("1_h0v7e")
+statusImmunities = Array[String](["burning"])
+itemName = "Pocket Spigot"
+desc = "+immunity to burning"
+texture = ExtResource("2_21nlm")
+maxStackSize = 1
