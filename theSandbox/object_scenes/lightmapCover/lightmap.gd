@@ -9,6 +9,9 @@ var newImg = null
 func _ready():
 	GlobalRef.lightmap = self
 	
+	var image_updated_callback = Callable(self, "_on_lightmap_image_updated")
+	if not cppLightmap.is_connected("image_updated", image_updated_callback):
+		cppLightmap.connect("image_updated", image_updated_callback)
 	sprite.material.set_shader_parameter("lightingMask",GlobalRef.lightRenderVP.get_texture())
 	$dropShadow.texture = GlobalRef.dropShadowRenderVP.get_texture()
 	
