@@ -2,12 +2,13 @@
 CLS
 ECHO Installing C++ Extension for Godot
 
-git submodule add -f -b 4.2 https://github.com/godotengine/godot-cpp ./godot-cpp
+git submodule add -f -b master https://github.com/godotengine/godot-cpp ./godot-cpp
 
 cd godot-cpp
 
 git submodule update --init
 pip install scons
+godot --dump-extension-api --dump-gdextension-interface
 
 ECHO 1.Windows
 ECHO 2.Linux
@@ -21,15 +22,15 @@ IF ERRORLEVEL 2 GOTO Linux
 IF ERRORLEVEL 1 GOTO Windows
 
 :Windows
-scons platform=windows custom_api_file=godot-cpp/gdextension/extension_api.json
+scons platform=windows custom_api_file=extension_api.json
 GOTO End
 
 :Linux
-scons platform=linux custom_api_file=godot-cpp/gdextension/extension_api.json
+scons platform=linux custom_api_file=extension_api.json
 GOTO End
 
 :MacOS
-scons platform=macos arch=arm64 generate_bundle=yes custom_api_file=godot-cpp/gdextension/extension_api.json
+scons platform=macos arch=arm64 generate_bundle=yes custom_api_file=extension_api.json
 
 GOTO End
 

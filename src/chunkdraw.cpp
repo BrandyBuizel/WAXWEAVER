@@ -33,7 +33,9 @@ CHUNKDRAW::CHUNKDRAW() {
 }
 
 CHUNKDRAW::~CHUNKDRAW() {
-	// Add your cleanup here.
+    // Add your cleanup here
+    memdelete(cock);
+    memdelete(bitm);
 }
 
 Dictionary CHUNKDRAW::getBlockDictionary(int id){

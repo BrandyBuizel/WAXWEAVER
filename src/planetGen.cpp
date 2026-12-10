@@ -17,7 +17,8 @@ PLANETGEN::PLANETGEN() {
 }
 
 PLANETGEN::~PLANETGEN() {
-	// Add your cleanup here.
+	// Add your cleanup here
+    memdelete(lookup);
 }
 
 

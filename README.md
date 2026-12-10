@@ -14,8 +14,7 @@
 open terminal in the `waxweaver` folder and type in the following commands in order:
 
 ```bash
-git submodule add -b 4.2 https://github.com/godotengine/godot-cpp
-cd godot-cpp
+git submodule add -f -b master https://github.com/godotengine/godot-cpp ./godot-cpp
 git submodule update --init
 ```
 
@@ -24,20 +23,25 @@ git submodule update --init
 * Windows: `scons platform=windows`
 * Linux: `scons platform=Linux`
 * macOS: `scons platform=macos`
+* web: `scons platform=web`
 
 ### GET EXTENSION API:
-`godot-cpp/gdextension/extension_api.json` is the magic file!
+[godot-cpp/gdextension/extension_api.json](godot-cpp/gdextension/extension_api.json) is the magic file!
 
 #### For Windows:
 
 ```bash
-scons platform=windows custom_api_file=godot-cpp/gdextension/extension_api.json
+scons platform=windows arch=x86_64 target=template_release custom_api_file=extension_api.json
 ```
 
 #### For macOS:
 
 ```bash
-scons platform=macos arch=arm64 generate_bundle=yes custom_api_file=godot-cpp/gdextension/extension_api.json
+scons platform=macos arch=arm64 target=template_release generate_bundle=yes custom_api_file=extension_api.json
 ```
 
-### Ways to Contribute: [Report Bugs / Crashes](CONTRIBUTING.md#report-bugs-crashes) • [Improve the Documentation](CONTRIBUTING.md#improve-the-documentation) • [Submit Pull Requests](CONTRIBUTING.md#submit-pull-requests)
+### Ways to Contribute
+
+- [Report Bugs / Crashes](CONTRIBUTING.md#report-bugs-crashes)
+• [Improve the Documentation](CONTRIBUTING.md#improve-the-documentation)
+• [Submit Pull Requests](CONTRIBUTING.md#submit-pull-requests)
