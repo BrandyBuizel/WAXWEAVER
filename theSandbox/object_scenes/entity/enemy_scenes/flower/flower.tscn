@@ -1,19 +1,17 @@
-[gd_scene load_steps=14 format=3 uid="uid://bukefng4x1pde"]
+[gd_scene format=3 uid="uid://bukefng4x1pde"]
 
-[ext_resource type="Script" path="res://object_scenes/entity/enemy_scenes/flower/flower.gd" id="1_l0n1p"]
+[ext_resource type="Script" uid="uid://dvpbb3dybqwc4" path="res://object_scenes/entity/enemy_scenes/flower/flower.gd" id="1_l0n1p"]
 [ext_resource type="PackedScene" uid="uid://84sah16y8gwq" path="res://object_scenes/entity/components/delete_me_outside_of_chunk.tscn" id="2_38m6v"]
 [ext_resource type="PackedScene" uid="uid://meikam2oyy13" path="res://object_scenes/entity/components/health_component.tscn" id="3_8c7oj"]
 [ext_resource type="PackedScene" uid="uid://ch461nupa3hsv" path="res://object_scenes/entity/components/swimming_detector.tscn" id="4_6s8f7"]
-[ext_resource type="Script" path="res://object_scenes/specialResource/lootTables/LootTable.gd" id="4_v56wg"]
+[ext_resource type="Script" uid="uid://bsqkusqbdik1c" path="res://object_scenes/specialResource/lootTables/LootTable.gd" id="4_v56wg"]
 [ext_resource type="PackedScene" uid="uid://c05kukkqfrg40" path="res://object_scenes/entity/components/hitbox.tscn" id="5_3dxor"]
-[ext_resource type="Script" path="res://object_scenes/specialResource/lootTables/RollableItem.gd" id="5_f0ct4"]
-[ext_resource type="Texture2D" uid="uid://b6whex0bowh6l" path="res://object_scenes/entity/enemy_scenes/flower/sprite.png" id="7_a12gp"]
+[ext_resource type="Script" uid="uid://le0x1mddfbgt" path="res://object_scenes/specialResource/lootTables/RollableItem.gd" id="5_f0ct4"]
+[ext_resource type="Texture2D" uid="uid://b6whex0bowh6l" path="res://object_scenes/entity/enemy_scenes/flower/sprite0.png" id="7_a12gp"]
 
 [sub_resource type="Resource" id="Resource_1k7et"]
 script = ExtResource("5_f0ct4")
 id = 3053
-amountMin = 1
-amountMax = 1
 weight = 500
 
 [sub_resource type="Resource" id="Resource_c8oph"]
@@ -26,7 +24,6 @@ weight = 250
 [sub_resource type="Resource" id="Resource_kh8ft"]
 script = ExtResource("4_v56wg")
 rollType = 2
-rollCount = 1
 table = Array[ExtResource("5_f0ct4")]([SubResource("Resource_1k7et"), SubResource("Resource_c8oph")])
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bsfip"]
@@ -35,7 +32,7 @@ size = Vector2(6, 6)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1hxg4"]
 size = Vector2(6, 6)
 
-[node name="Flower" type="CharacterBody2D" node_paths=PackedStringArray("HC", "rotationOrigin", "sprite", "wallWay", "floorRay", "healthComp")]
+[node name="Flower" type="CharacterBody2D" unique_id=1062697876 node_paths=PackedStringArray("HC", "rotationOrigin", "sprite", "wallWay", "floorRay", "healthComp")]
 collision_layer = 128
 collision_mask = 17
 script = ExtResource("1_l0n1p")
@@ -46,37 +43,37 @@ wallWay = NodePath("axis/wall")
 floorRay = NodePath("axis/floor")
 healthComp = NodePath("HealthComponent")
 
-[node name="DeleteMeOutsideOfChunk" parent="." instance=ExtResource("2_38m6v")]
+[node name="DeleteMeOutsideOfChunk" parent="." unique_id=165669779 instance=ExtResource("2_38m6v")]
 
-[node name="HealthComponent" parent="." instance=ExtResource("3_8c7oj")]
+[node name="HealthComponent" parent="." unique_id=311757832 instance=ExtResource("3_8c7oj")]
 maxHealth = 32
 knockbackResist = 0.8
 loottable = SubResource("Resource_kh8ft")
 moneyToDrop = 30
 
-[node name="swimmingDetector" parent="." instance=ExtResource("4_6s8f7")]
+[node name="swimmingDetector" parent="." unique_id=252867766 instance=ExtResource("4_6s8f7")]
 
-[node name="Collider" type="CollisionShape2D" parent="."]
+[node name="Collider" type="CollisionShape2D" parent="." unique_id=1213735986]
 shape = SubResource("RectangleShape2D_bsfip")
 
-[node name="Hitbox" parent="." node_paths=PackedStringArray("healthComponent", "colliderShape") instance=ExtResource("5_3dxor")]
+[node name="Hitbox" parent="." unique_id=1197001407 node_paths=PackedStringArray("healthComponent", "colliderShape") instance=ExtResource("5_3dxor")]
 healthComponent = NodePath("../HealthComponent")
 enemyBox = null
 invincTime = null
 colliderShape = NodePath("CollisionShape2D")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1638462803]
 shape = SubResource("RectangleShape2D_1hxg4")
 
-[node name="axis" type="Node2D" parent="."]
+[node name="axis" type="Node2D" parent="." unique_id=908135138]
 
-[node name="spr" type="Sprite2D" parent="axis"]
+[node name="spr" type="Sprite2D" parent="axis" unique_id=803157905]
 position = Vector2(0, -1)
 texture = ExtResource("7_a12gp")
 hframes = 4
 
-[node name="wall" type="RayCast2D" parent="axis"]
+[node name="wall" type="RayCast2D" parent="axis" unique_id=47356260]
 target_position = Vector2(8, 0)
 
-[node name="floor" type="RayCast2D" parent="axis"]
+[node name="floor" type="RayCast2D" parent="axis" unique_id=760934269]
 target_position = Vector2(0, 5)

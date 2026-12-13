@@ -84,7 +84,7 @@ func hunt(delta):
 
 func smack():
 	state = 2
-	var randItemDrop :int=-1
+	var randItemDrop :int= 2
 	match randVar:
 		0: 
 			randItemDrop = 2
@@ -95,7 +95,7 @@ func smack():
 		3:
 			randItemDrop = 27
 	if randi()%6==0:
-		BlockData.spawnItemRaw(getPos().x,getPos().y, randItemDrop,planet)
+		BlockData.spawnItemRaw(getPos().x,getPos().y, randItemDrop,planet, randi()%6+1)
 
 #func chill(delta):
 	

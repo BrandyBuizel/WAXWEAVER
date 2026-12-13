@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_6psww")
 specialProperties = Array[String](["poisoncharm"])
-itemName = "Snake Tooth"
+itemName = "Poisonous Spellbook"
 desc = "+25% chance of inflicting
 poison 
 5s duration

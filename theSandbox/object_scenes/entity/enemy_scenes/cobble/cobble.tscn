@@ -17,32 +17,32 @@
 [sub_resource type="Resource" id="Resource_vhvt4"]
 script = ExtResource("5_n8q1b")
 id = 3040
+amountMax = 2
 weight = 400
 
 [sub_resource type="Resource" id="Resource_gyc0f"]
 script = ExtResource("5_n8q1b")
 amountMin = 2
-amountMax = 4
+amountMax = 6
 weight = 1000
 
 [sub_resource type="Resource" id="Resource_w4dhh"]
 script = ExtResource("5_n8q1b")
-id = 27
-amountMax = 2
-weight = 30
+id = 3236
+amountMax = 10
+weight = 35
 
 [sub_resource type="Resource" id="Resource_mb7jw"]
 script = ExtResource("5_n8q1b")
-id = 24
-amountMax = 3
-weight = 50
+id = 3235
+amountMax = 10
+weight = 70
 
 [sub_resource type="Resource" id="Resource_4id5b"]
 script = ExtResource("5_n8q1b")
-id = 18
-amountMin = 2
-amountMax = 3
-weight = 100
+id = 3094
+amountMax = 10
+weight = 130
 
 [sub_resource type="Resource" id="Resource_6wfwh"]
 script = ExtResource("4_1586y")

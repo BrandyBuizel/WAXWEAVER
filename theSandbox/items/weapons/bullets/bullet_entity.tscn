@@ -13,6 +13,7 @@ collide_with_areas = true
 
 [node name="Hurtbox" parent="." unique_id=15265258 instance=ExtResource("2_ocj00")]
 enemyBox = false
+canIgnoreIFrames = true
 enemyName = "bullet"
 damageType = 1
 

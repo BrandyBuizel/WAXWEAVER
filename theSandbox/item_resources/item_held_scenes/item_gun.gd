@@ -14,13 +14,12 @@ func onEquip():
 func onFirstUse():
 	pass
 
-func setVisibility(state:bool):#the reasom im using this is because I wanted to add particles 
-	sprite.visible = state
-	handSprite.visible = state
+#func setVisibility(state:bool):#the reasom im using this is because I wanted to add particles 
+	#sprite.visible = state
+	#handSprite.visible = state#nvm the hand is bugged
 
 func onUsing(delta):
-	setVisibility(true)
-	
+	visible=true
 	scale.x = get_parent().get_parent().scale.x
 	
 	var dir = global_position.direction_to(get_global_mouse_position())
@@ -48,7 +47,7 @@ func onUsing(delta):
 		tick -= 60.0*delta * Stats.getAttackSpeedMult()
 
 func onNotUsing(delta):
-	setVisibility(false)
+	visible=false
 	if tick > 0.0:
 		tick -= 60.0*delta
 

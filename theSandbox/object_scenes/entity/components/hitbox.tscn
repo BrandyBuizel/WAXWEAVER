@@ -1,8 +1,8 @@
-[gd_scene load_steps=2 format=3 uid="uid://c05kukkqfrg40"]
+[gd_scene format=3 uid="uid://c05kukkqfrg40"]
 
-[ext_resource type="Script" path="res://object_scenes/entity/components/hitbox.gd" id="1_lx41l"]
+[ext_resource type="Script" uid="uid://cfhutsciuyohu" path="res://object_scenes/entity/components/hitbox.gd" id="1_lx41l"]
 
-[node name="Hitbox" type="Area2D"]
+[node name="Hitbox" type="Area2D" unique_id=1808345894]
 collision_layer = 768
 collision_mask = 4096
 monitorable = false

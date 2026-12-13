@@ -9,7 +9,6 @@ script = ExtResource("1_t46cr")
 damage = 1
 fireRate = 170.0
 fireSpread = 0.05
-chanceToSaveAmmo = 0.25
 shootSound = "minigun"
 reloadSound = "gunReload2"
 itemName = "Minigun"

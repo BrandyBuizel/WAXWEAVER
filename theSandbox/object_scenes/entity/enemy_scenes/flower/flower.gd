@@ -12,7 +12,9 @@ var wanderDir = 1
 var animTick = 0
 var floatamount = 25.0
 
+
 func _ready():
+	sprite.texture = load("res://object_scenes/entity/enemy_scenes/flower/sprite"+str(randi()%4)+".png")
 	HC.connect("smacked",smack)
 	wanderDir = ((randi() % 2) * 2) - 1
 

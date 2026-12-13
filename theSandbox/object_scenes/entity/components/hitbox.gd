@@ -46,7 +46,7 @@ func _on_area_entered(area):
 		if Stats.getCriticalStrikeChance() >= (randi() % 100) + 1: # rolls from 1 - 100
 			hitCrit = true
 			knock *= 1.4
-		
+	
 	healthComponent.damage(area.damage,area,hitCrit,area.enemyName,area.damageType)
 	healthComponent.dealKnockback(120.0,dir,knock)
 	
@@ -60,16 +60,17 @@ func _on_area_entered(area):
 	if collectedIDs.size() > 3:
 		collectedIDs.remove_at(0)
 	######## IMMUNITY FRAMES 
-	# shotgun bullets should ignore toes
+	# shotgun/minigun bullets should ignore toes
+	if area.canIgnoreIFrames == true:
+		return
+	colliderShape.call_deferred("set_disabled",true)
+	invincible = true
+	await get_tree().process_frame
 	
-	#colliderShape.call_deferred("set_disabled",true)
-	#invincible = true
-	#await get_tree().process_frame
-	#
-	#if invincTime > 0.0:
-		#await get_tree().create_timer(invincTime).timeout
-	#colliderShape.call_deferred("set_disabled",false)
-	#invincible = false
+	if invincTime > 0.0:
+		await get_tree().create_timer(invincTime).timeout
+	colliderShape.call_deferred("set_disabled",false)
+	invincible = false
 	
 	
 	

@@ -1,6 +1,6 @@
-[gd_scene load_steps=7 format=3 uid="uid://cr7y1t1hoywt1"]
+[gd_scene format=3 uid="uid://cr7y1t1hoywt1"]
 
-[ext_resource type="Script" path="res://ui_scenes/playerHUD/inventory/inventory_slot.gd" id="1_xnqf7"]
+[ext_resource type="Script" uid="uid://w6l5kmixo8ph" path="res://ui_scenes/playerHUD/inventory/inventory_slot.gd" id="1_xnqf7"]
 [ext_resource type="Texture2D" uid="uid://ckr1m6uhyqyyb" path="res://ui_scenes/playerHUD/inventory/slot.png" id="2_07g1i"]
 [ext_resource type="Material" uid="uid://bn2sbolo78687" path="res://ui_scenes/playerHUD/inventory/slotMaterial.tres" id="3_7wv0d"]
 [ext_resource type="Texture2D" uid="uid://mwjxc6goor4m" path="res://items/blocks/natural/dirt.png" id="3_i7kpg"]
@@ -14,34 +14,34 @@ font_color = Color(0.854902, 0.878431, 0.901961, 1)
 outline_size = 5
 outline_color = Color(0.0823529, 0.113725, 0.156863, 1)
 
-[node name="InventorySlot" type="Node2D"]
+[node name="InventorySlot" type="Node2D" unique_id=1145731009]
 script = ExtResource("1_xnqf7")
 selectedColor = Color(0.321569, 0.254902, 0.196078, 1)
 notSelectedColor = Color(0.129412, 0.129412, 0.129412, 1)
 
-[node name="button" type="ColorRect" parent="."]
+[node name="button" type="ColorRect" parent="." unique_id=555358304]
 offset_left = -2.0
 offset_top = -2.0
 offset_right = 14.0
 offset_bottom = 14.0
 color = Color(1, 1, 1, 0)
 
-[node name="Slot" type="Sprite2D" parent="."]
+[node name="Slot" type="Sprite2D" parent="." unique_id=1076667955]
 modulate = Color(0.0823529, 0.113725, 0.156863, 1)
 texture = ExtResource("2_07g1i")
 centered = false
 
-[node name="itemTexture" type="Sprite2D" parent="."]
+[node name="itemTexture" type="Sprite2D" parent="." unique_id=2013223525]
 material = ExtResource("3_7wv0d")
 position = Vector2(6, 6)
 texture = ExtResource("3_i7kpg")
 
-[node name="Label" type="Label" parent="."]
-offset_left = -9.0
+[node name="Label" type="Label" parent="." unique_id=1962510969]
+offset_left = -8.0
 offset_top = 6.0
-offset_right = 15.0
+offset_right = 16.0
 offset_bottom = 17.0
-text = "99"
+text = "999"
 label_settings = SubResource("LabelSettings_k4b4x")
 horizontal_alignment = 2
 

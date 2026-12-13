@@ -21,7 +21,7 @@ func _ready():
 	
 	if raycast.is_colliding():
 		point = raycast.get_collision_point()
-		
+		#if point == GlobalRef.get
 		if raycast.get_collider() is Area2D:
 			# means we've hit a hitbox
 			var hitbox = raycast.get_collider()
@@ -29,8 +29,6 @@ func _ready():
 	
 	line.add_point(Vector2.ZERO)
 	line.add_point(point - global_position)
-	#$CPUParticles2D.position = point
-	#$CPUParticles2D.emitting = true
 	
 	var tween = get_tree().create_tween()
 	tween.tween_property(line,"modulate:a",0.0,0.15)
