@@ -1,16 +1,12 @@
-[gd_resource type="Resource" script_class="ItemBlock" load_steps=3 format=3 uid="uid://dvdd5dserxb1n"]
+[gd_resource type="Resource" script_class="ItemBlock" format=3 uid="uid://dvdd5dserxb1n"]
 
-[ext_resource type="Script" path="res://item_resources/item_classes/ItemBlock.gd" id="1_wt5ho"]
+[ext_resource type="Script" uid="uid://dmkmw2v0hhw6i" path="res://item_resources/item_classes/ItemBlock.gd" id="1_wt5ho"]
 [ext_resource type="Texture2D" uid="uid://ci4qyqlmj5h41" path="res://items/blocks/furniture/flowerpots/potItem.png" id="2_pyio0"]
 
 [resource]
 script = ExtResource("1_wt5ho")
 blockID = 123
 itemName = "Flower Pot"
-subtext = ""
 desc = "Right click with a plant
 to place it in the pot"
 texture = ExtResource("2_pyio0")
-maxStackSize = 99
-clickToUse = false
-infiniteReach = false

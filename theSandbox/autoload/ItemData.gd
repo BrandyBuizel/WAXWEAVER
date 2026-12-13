@@ -443,6 +443,17 @@ var data = {
 	3232:load("res://items/vanity/miami/miamiJacket.tres"),
 	3233:load("res://items/vanity/miami/miamiJeans.tres"),
 	
+	3234:load("res://items/weapons/guns/shotgun.tres"),
+	3235:load("res://items/weapons/bullets/goldBullet.tres"),
+	3236:load("res://items/weapons/bullets/ironBullet.tres"),
+	3237:load("res://items/weapons/guns/minigun.tres"),
+	
+	
+	
+	
+	
+	
+	
 	# chairs 6000 - 6049
 	6000:load("res://items/blocks/furniture/chairs/WoodenChair.tres"),
 	6001:load("res://items/blocks/furniture/chairs/Toilet.tres"),

@@ -1,16 +1,11 @@
-[gd_resource type="Resource" script_class="ItemChair" load_steps=3 format=3 uid="uid://dqvuacyp873cf"]
+[gd_resource type="Resource" script_class="ItemChair" format=3 uid="uid://dqvuacyp873cf"]
 
-[ext_resource type="Script" path="res://item_resources/item_classes/ItemChair.gd" id="1_uhnrd"]
+[ext_resource type="Script" uid="uid://mhdqh6dxkl5d" path="res://item_resources/item_classes/ItemChair.gd" id="1_uhnrd"]
 [ext_resource type="Texture2D" uid="uid://cc0slys1jsk05" path="res://items/blocks/furniture/chairs/woodenChair.png" id="2_v04kh"]
 
 [resource]
 script = ExtResource("1_uhnrd")
 blockID = 19
 grounded = true
-needsWalls = false
-chairType = 0
 itemName = "Wooden Chair"
 texture = ExtResource("2_v04kh")
-maxStackSize = 99
-clickToUse = false
-materialIn = Array[int]([])

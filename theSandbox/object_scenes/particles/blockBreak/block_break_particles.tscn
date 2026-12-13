@@ -8,7 +8,6 @@ _data = [Vector2(0, 0.538461), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 2
 
 [node name="BlockBreakParticles" type="CPUParticles2D" unique_id=2037649896]
-emitting = false
 amount = 5
 texture = ExtResource("1_o88t4")
 lifetime = 0.9

@@ -1,14 +1,9 @@
-[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://20x1i3yc1egy"]
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://20x1i3yc1egy"]
 
-[ext_resource type="Script" path="res://item_resources/Item.gd" id="1_sypak"]
+[ext_resource type="Script" uid="uid://b4g81qy333ovv" path="res://item_resources/Item.gd" id="1_sypak"]
 [ext_resource type="Texture2D" uid="uid://c1l8tp3ogd2vo" path="res://items/blocks/ores/fossilItem.png" id="2_yeti7"]
 
 [resource]
 script = ExtResource("1_sypak")
 itemName = "Fossil"
-subtext = ""
-desc = ""
 texture = ExtResource("2_yeti7")
-maxStackSize = 99
-clickToUse = false
-infiniteReach = false

@@ -57,15 +57,19 @@ func _on_area_entered(area):
 	
 	area.hasHit()
 	
-	colliderShape.call_deferred("set_disabled",true)
-	invincible = true
-	await get_tree().process_frame
-	
-	if invincTime > 0.0:
-		await get_tree().create_timer(invincTime).timeout
-	colliderShape.call_deferred("set_disabled",false)
-	invincible = false
-	
 	if collectedIDs.size() > 3:
 		collectedIDs.remove_at(0)
+	######## IMMUNITY FRAMES 
+	# shotgun bullets should ignore toes
+	
+	#colliderShape.call_deferred("set_disabled",true)
+	#invincible = true
+	#await get_tree().process_frame
+	#
+	#if invincTime > 0.0:
+		#await get_tree().create_timer(invincTime).timeout
+	#colliderShape.call_deferred("set_disabled",false)
+	#invincible = false
+	
+	
 	

@@ -1,15 +1,10 @@
-[gd_resource type="Resource" script_class="ItemBlock" load_steps=3 format=3 uid="uid://dnenv8qdkxiyu"]
+[gd_resource type="Resource" script_class="ItemBlock" format=3 uid="uid://dnenv8qdkxiyu"]
 
-[ext_resource type="Script" path="res://item_resources/item_classes/ItemBlock.gd" id="1_0ovgy"]
+[ext_resource type="Script" uid="uid://dmkmw2v0hhw6i" path="res://item_resources/item_classes/ItemBlock.gd" id="1_0ovgy"]
 [ext_resource type="Texture2D" uid="uid://cfw5hakdpt7uw" path="res://items/blocks/building/woodPlank.png" id="2_e0n1w"]
 
 [resource]
 script = ExtResource("1_0ovgy")
 blockID = 13
 itemName = "Wood"
-subtext = ""
-desc = ""
 texture = ExtResource("2_e0n1w")
-maxStackSize = 99
-clickToUse = false
-infiniteReach = false

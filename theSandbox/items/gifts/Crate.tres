@@ -1,8 +1,8 @@
-[gd_resource type="Resource" script_class="ItemGift" load_steps=41 format=3 uid="uid://bi2twuht27huo"]
+[gd_resource type="Resource" script_class="ItemGift" format=3 uid="uid://bi2twuht27huo"]
 
-[ext_resource type="Script" path="res://object_scenes/specialResource/lootTables/LootTable.gd" id="1_1rtil"]
-[ext_resource type="Script" path="res://item_resources/item_classes/ItemGift.gd" id="1_xngf1"]
-[ext_resource type="Script" path="res://object_scenes/specialResource/lootTables/RollableItem.gd" id="2_vawkx"]
+[ext_resource type="Script" uid="uid://bsqkusqbdik1c" path="res://object_scenes/specialResource/lootTables/LootTable.gd" id="1_1rtil"]
+[ext_resource type="Script" uid="uid://dmtfgm75lpl3b" path="res://item_resources/item_classes/ItemGift.gd" id="1_xngf1"]
+[ext_resource type="Script" uid="uid://le0x1mddfbgt" path="res://object_scenes/specialResource/lootTables/RollableItem.gd" id="2_vawkx"]
 [ext_resource type="Texture2D" uid="uid://b7xlu3twdewuf" path="res://items/gifts/crate.png" id="4_8dk5y"]
 
 [sub_resource type="Resource" id="Resource_duaum"]
@@ -29,16 +29,10 @@ weight = 50
 [sub_resource type="Resource" id="Resource_djtx3"]
 script = ExtResource("2_vawkx")
 id = 3001
-amountMin = 1
-amountMax = 1
-weight = 1
 
 [sub_resource type="Resource" id="Resource_412es"]
 script = ExtResource("2_vawkx")
 id = 3000
-amountMin = 1
-amountMax = 1
-weight = 1
 
 [sub_resource type="Resource" id="Resource_hwil7"]
 script = ExtResource("2_vawkx")
@@ -50,29 +44,21 @@ weight = 100
 [sub_resource type="Resource" id="Resource_c6kf2"]
 script = ExtResource("2_vawkx")
 id = 3033
-amountMin = 1
-amountMax = 1
 weight = 10
 
 [sub_resource type="Resource" id="Resource_18leo"]
 script = ExtResource("2_vawkx")
 id = 3036
-amountMin = 1
-amountMax = 1
 weight = 10
 
 [sub_resource type="Resource" id="Resource_bqrhn"]
 script = ExtResource("2_vawkx")
 id = 3034
-amountMin = 1
-amountMax = 1
 weight = 10
 
 [sub_resource type="Resource" id="Resource_xaw8v"]
 script = ExtResource("2_vawkx")
 id = 3028
-amountMin = 1
-amountMax = 1
 weight = 10
 
 [sub_resource type="Resource" id="Resource_mpj0c"]
@@ -92,78 +78,56 @@ weight = 25
 [sub_resource type="Resource" id="Resource_bwgnr"]
 script = ExtResource("2_vawkx")
 id = 6001
-amountMin = 1
-amountMax = 1
 weight = 2
 
 [sub_resource type="Resource" id="Resource_x5lmx"]
 script = ExtResource("2_vawkx")
 id = 3124
-amountMin = 1
-amountMax = 1
 weight = 10
 
 [sub_resource type="Resource" id="Resource_o2pm3"]
 script = ExtResource("2_vawkx")
 id = 3137
-amountMin = 1
-amountMax = 1
 weight = 10
 
 [sub_resource type="Resource" id="Resource_rnvb0"]
 script = ExtResource("2_vawkx")
 id = 3138
-amountMin = 1
-amountMax = 1
 weight = 10
 
 [sub_resource type="Resource" id="Resource_mkpar"]
 script = ExtResource("2_vawkx")
 id = 3066
-amountMin = 1
-amountMax = 1
 weight = 10
 
 [sub_resource type="Resource" id="Resource_qfo3o"]
 script = ExtResource("2_vawkx")
 id = 3067
-amountMin = 1
-amountMax = 1
 weight = 10
 
 [sub_resource type="Resource" id="Resource_kr81l"]
 script = ExtResource("2_vawkx")
 id = 3068
-amountMin = 1
-amountMax = 1
 weight = 10
 
 [sub_resource type="Resource" id="Resource_fpepo"]
 script = ExtResource("2_vawkx")
 id = 3068
-amountMin = 1
-amountMax = 1
 weight = 10
 
 [sub_resource type="Resource" id="Resource_iwufd"]
 script = ExtResource("2_vawkx")
 id = 3069
-amountMin = 1
-amountMax = 1
 weight = 10
 
 [sub_resource type="Resource" id="Resource_ms5pq"]
 script = ExtResource("2_vawkx")
 id = 3076
-amountMin = 1
-amountMax = 1
 weight = 20
 
 [sub_resource type="Resource" id="Resource_apgno"]
 script = ExtResource("2_vawkx")
 id = 3078
-amountMin = 1
-amountMax = 1
 weight = 20
 
 [sub_resource type="Resource" id="Resource_4wt1b"]
@@ -176,78 +140,56 @@ weight = 40
 [sub_resource type="Resource" id="Resource_mt08k"]
 script = ExtResource("2_vawkx")
 id = 3141
-amountMin = 1
-amountMax = 1
 weight = 5
 
 [sub_resource type="Resource" id="Resource_grp8u"]
 script = ExtResource("2_vawkx")
 id = 3142
-amountMin = 1
-amountMax = 1
 weight = 2
 
 [sub_resource type="Resource" id="Resource_6ptgb"]
 script = ExtResource("2_vawkx")
 id = 3147
-amountMin = 1
-amountMax = 1
 weight = 5
 
 [sub_resource type="Resource" id="Resource_cb2bx"]
 script = ExtResource("2_vawkx")
 id = 3159
-amountMin = 1
-amountMax = 1
 weight = 10
 
 [sub_resource type="Resource" id="Resource_8b6is"]
 script = ExtResource("2_vawkx")
 id = 3161
-amountMin = 1
-amountMax = 1
 weight = 2
 
 [sub_resource type="Resource" id="Resource_gqex7"]
 script = ExtResource("2_vawkx")
 id = 3163
-amountMin = 1
-amountMax = 1
 weight = 2
 
 [sub_resource type="Resource" id="Resource_4rkd3"]
 script = ExtResource("2_vawkx")
 id = 3164
-amountMin = 1
-amountMax = 1
 weight = 2
 
 [sub_resource type="Resource" id="Resource_cs2w1"]
 script = ExtResource("2_vawkx")
 id = 3165
-amountMin = 1
-amountMax = 1
 weight = 2
 
 [sub_resource type="Resource" id="Resource_rjvvh"]
 script = ExtResource("2_vawkx")
 id = 3166
-amountMin = 1
-amountMax = 1
 weight = 2
 
 [sub_resource type="Resource" id="Resource_6n7k7"]
 script = ExtResource("2_vawkx")
 id = 3167
-amountMin = 1
-amountMax = 1
 weight = 2
 
 [sub_resource type="Resource" id="Resource_l0nnb"]
 script = ExtResource("2_vawkx")
 id = 3197
-amountMin = 1
-amountMax = 1
 weight = 2
 
 [sub_resource type="Resource" id="Resource_js6nd"]
@@ -259,10 +201,7 @@ table = Array[ExtResource("2_vawkx")]([SubResource("Resource_duaum"), SubResourc
 [resource]
 script = ExtResource("1_xngf1")
 loottable = SubResource("Resource_js6nd")
-unlockAchievement = false
 itemName = "Crate"
-subtext = ""
-desc = ""
 texture = ExtResource("4_8dk5y")
 maxStackSize = 99
 clickToUse = true

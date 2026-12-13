@@ -1,18 +1,14 @@
-[gd_resource type="Resource" script_class="ItemFood" load_steps=3 format=3 uid="uid://xcmclf57m21q"]
+[gd_resource type="Resource" script_class="ItemFood" format=3 uid="uid://xcmclf57m21q"]
 
-[ext_resource type="Script" path="res://item_resources/item_classes/ItemFood.gd" id="1_0d85f"]
+[ext_resource type="Script" uid="uid://bipi0b3aogk21" path="res://item_resources/item_classes/ItemFood.gd" id="1_0d85f"]
 [ext_resource type="Texture2D" uid="uid://csnhh05pm3u5t" path="res://items/food/sunflowerCracker.png" id="2_0eigr"]
+[ext_resource type="Script" uid="uid://b5p0tarxqtoru" path="res://object_scenes/specialResource/statusEffects/StatusInflictor.gd" id="2_6oejh"]
 
 [resource]
 script = ExtResource("1_0d85f")
 healingAmount = 10
 eatTime = 0.8
 particleColor = Color(0.890196, 0.52549, 0.341176, 1)
-statusInflictors = Array[Resource("res://object_scenes/specialResource/statusEffects/StatusInflictor.gd")]([])
 itemName = "Sunflower Cracker"
-subtext = ""
-desc = ""
 texture = ExtResource("2_0eigr")
 maxStackSize = 5
-clickToUse = false
-infiniteReach = false

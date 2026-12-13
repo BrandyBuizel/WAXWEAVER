@@ -6,7 +6,7 @@ class_name Player
 @onready var sprite = $PlayerLayers
 @onready var animationPlayer = $AnimationPlayer
 @onready var cameraOrigin = $CameraOrigin
-@onready var mouseIcon: Sprite2D = $rightClicker/MouseIcon
+@onready var mouseIcon: AnimatedSprite2D = $rightClicker/MouseIcon
 
 @onready var shipDEBUG = preload("res://world_scenes/ship/ship.tscn")
 
@@ -137,6 +137,8 @@ func _ready():
 	Network.connect("updatePlayerList",newPlayerJoined)
 
 func _process(delta):
+	#$"."updateHunger()
+	
 	if not _has_cursor_texture(mouseIcon) or not mouseIcon.is_visible_in_tree():
 		_use_system_cursor_fallback(mouseIcon)
 	
@@ -148,9 +150,9 @@ func _process(delta):
 	
 	var jumpStretch: float = 0.2
 	
-	if Input.is_action_pressed("move_left") && $rightClicker.position < $PlayerLayers.position && !noClip: 
+	if Input.is_action_pressed("move_left") && !Input.is_action_pressed("mouse_left") && !noClip: 
 		$PlayerLayers.rotation += -movementAngle
-	if Input.is_action_pressed("move_right") && $rightClicker.position > $PlayerLayers.position && !noClip: 
+	if Input.is_action_pressed("move_right") && !Input.is_action_pressed("mouse_left") && !noClip: 
 		$PlayerLayers.rotation += movementAngle
 	#var holdTick: int = 0
 	#if Input.is_action_just_pressed("jump"):
@@ -246,10 +248,10 @@ func _process(delta):
 				Network.send_p2p_packet(Network.lobby_host,{"packetType":"inventory","data":PlayerData.inventory},2)
 				invPacketTick = 0.0
 
-func _has_cursor_texture(cursor: Sprite2D) -> bool:
-	return is_instance_valid(cursor) and cursor.is_visible_in_tree() and cursor.texture != null and cursor.texture.get_width() > 0 and cursor.texture.get_height() > 0
+func _has_cursor_texture(cursor: AnimatedSprite2D) -> bool:
+	return is_instance_valid(cursor) and cursor.is_visible_in_tree() and cursor.sprite_frames != null 
 
-func _use_system_cursor_fallback(cursor: Sprite2D) -> void:
+func _use_system_cursor_fallback(cursor: AnimatedSprite2D) -> void:
 	if is_instance_valid(cursor):
 		# 98% of the time
 		cursor.hide()
@@ -1390,6 +1392,7 @@ func updateLightStatic():
 ######################################################
 
 func _on_health_component_health_changed():
+	
 	PlayerData.sendHealthUpdate(healthComponent.health,healthComponent.maxHealth)
 
 func spawnShip():
@@ -1502,6 +1505,7 @@ func dashingParticle():
 
 func teleport():
 	$rotateRand/teleport.emitting = true
+	$rays.emitting = true
 	SoundManager.playSound("items/teleport",global_position,0.6,0.04)
 
 func lerpCameraRotation(rot,delta):

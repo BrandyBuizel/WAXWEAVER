@@ -1,5 +1,7 @@
 extends Node2D
 
+
+
 @onready var holdSlot = $holdingSlot
 
 @onready var crafting = $Menu/Crafting
@@ -61,6 +63,8 @@ func _ready():
 		$Menu/creativetoggle.show()
 	
 func _process(delta):
+	if GlobalRef.cheatsEnabled:
+		$time.show()
 	var pos = to_local(get_global_mouse_position()) - Vector2(6,6)
 	holdSlot.position = Vector2i( pos )
 	if Input.is_action_just_pressed("inventory") and !GlobalRef.chatIsOpen:
@@ -86,7 +90,6 @@ func _process(delta):
 			$shop.hide()
 	
 	# mana
-	
 	$HealthBar/manabar.max_value = PlayerData.manaMax
 	$HealthBar/manabar.value = PlayerData.mana
 	$HealthBar/manabar.visible = PlayerData.mana != PlayerData.manaMax
@@ -292,6 +295,9 @@ func updateHealth():
 	$HealthBar/bar.scale.x = h.health
 	$HealthBar/barShadow.scale.x = h.maxHealth
 
+func updateHunger():
+	$HealthBar/hungerbar.max_value = GlobalRef.player.healthComponent.maxHunger
+	$HealthBar/hungerbar.value = GlobalRef.player.healthComponent.hunger
 
 func interpretCommand(text):
 	
@@ -422,7 +428,7 @@ func interpretCommand(text):
 			GlobalRef.player.healthComponent.inflictStatus(effect,float(time))
 			GlobalRef.sendChat("Inflicted player with " + effect + " for " + time + " seconds.")
 		"heal":
-			GlobalRef.player.healthComponent.heal(99999)
+			GlobalRef.player.healthComponent.heal(99999, 99999)
 			GlobalRef.sendChat("Healed player.")
 		"kill":
 			GlobalRef.player.healthComponent.damagePassive(99999,"cheats")

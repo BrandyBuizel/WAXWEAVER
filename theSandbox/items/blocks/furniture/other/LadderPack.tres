@@ -1,6 +1,6 @@
-[gd_resource type="Resource" script_class="ItemTypeBlock" load_steps=3 format=3 uid="uid://dj0swcojgrkfd"]
+[gd_resource type="Resource" script_class="ItemTypeBlock" format=3 uid="uid://dj0swcojgrkfd"]
 
-[ext_resource type="Script" path="res://item_resources/item_classes/ItemTypeBlock.gd" id="1_qsj2j"]
+[ext_resource type="Script" uid="uid://bjpmmjm6q1wfa" path="res://item_resources/item_classes/ItemTypeBlock.gd" id="1_qsj2j"]
 [ext_resource type="Texture2D" uid="uid://bnl2iurxg72vc" path="res://items/blocks/furniture/other/ladderPack.png" id="2_dil5f"]
 
 [resource]
@@ -8,9 +8,5 @@ script = ExtResource("1_qsj2j")
 blockID = 79
 multiTileId = 20
 itemName = "Ladder Pack"
-subtext = ""
 desc = "Creates a stack of ladders"
 texture = ExtResource("2_dil5f")
-maxStackSize = 99
-clickToUse = false
-infiniteReach = false

@@ -1,15 +1,10 @@
-[gd_resource type="Resource" script_class="ItemArrow" load_steps=3 format=3 uid="uid://bylnrcbcmn102"]
+[gd_resource type="Resource" script_class="ItemArrow" format=3 uid="uid://bylnrcbcmn102"]
 
-[ext_resource type="Script" path="res://item_resources/item_classes/ItemArrow.gd" id="1_6m5rf"]
+[ext_resource type="Script" uid="uid://bujh0nh87ewck" path="res://item_resources/item_classes/ItemArrow.gd" id="1_6m5rf"]
 [ext_resource type="Texture2D" uid="uid://cqtkayy2cs3q3" path="res://items/weapons/arrows/arrow.png" id="2_cdtts"]
+[ext_resource type="Script" uid="uid://b5p0tarxqtoru" path="res://object_scenes/specialResource/statusEffects/StatusInflictor.gd" id="2_gusia"]
 
 [resource]
 script = ExtResource("1_6m5rf")
-damage = 3
-velocityMultiplier = 1.0
-statusInflictors = Array[Resource("res://object_scenes/specialResource/statusEffects/StatusInflictor.gd")]([])
 itemName = "Arrow"
-subtext = ""
 texture = ExtResource("2_cdtts")
-maxStackSize = 99
-clickToUse = false

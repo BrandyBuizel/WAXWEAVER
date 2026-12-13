@@ -1,12 +1,9 @@
-[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://ckua6p88myjmx"]
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://ckua6p88myjmx"]
 
-[ext_resource type="Script" path="res://item_resources/Item.gd" id="1_dw2um"]
+[ext_resource type="Script" uid="uid://b4g81qy333ovv" path="res://item_resources/Item.gd" id="1_dw2um"]
 [ext_resource type="Texture2D" uid="uid://dfli6hpcyyqbl" path="res://items/blocks/ores/copperOreDrop.png" id="2_su6nr"]
 
 [resource]
 script = ExtResource("1_dw2um")
 itemName = "Copper Ore"
 texture = ExtResource("2_su6nr")
-maxStackSize = 99
-clickToUse = false
-materialIn = Array[int]([])

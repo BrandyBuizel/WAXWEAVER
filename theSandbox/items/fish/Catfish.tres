@@ -1,14 +1,13 @@
-[gd_resource type="Resource" script_class="ItemFood" load_steps=5 format=3 uid="uid://tk65qrjhlvhq"]
+[gd_resource type="Resource" script_class="ItemFood" format=3 uid="uid://tk65qrjhlvhq"]
 
-[ext_resource type="Script" path="res://item_resources/item_classes/ItemFood.gd" id="1_83ktu"]
+[ext_resource type="Script" uid="uid://bipi0b3aogk21" path="res://item_resources/item_classes/ItemFood.gd" id="1_83ktu"]
 [ext_resource type="Texture2D" uid="uid://coo10g635ybj2" path="res://items/fish/catfish.png" id="2_8gui8"]
-[ext_resource type="Script" path="res://object_scenes/specialResource/statusEffects/StatusInflictor.gd" id="2_a8kqv"]
+[ext_resource type="Script" uid="uid://b5p0tarxqtoru" path="res://object_scenes/specialResource/statusEffects/StatusInflictor.gd" id="2_a8kqv"]
 
 [sub_resource type="Resource" id="Resource_55ajq"]
 script = ExtResource("2_a8kqv")
 effectName = "goodRegen"
 seconds = 5.0
-chance = 100
 
 [resource]
 script = ExtResource("1_83ktu")
@@ -17,9 +16,5 @@ eatTime = 10.0
 particleColor = Color(0.658824, 0.0666667, 0.0823529, 1)
 statusInflictors = Array[ExtResource("2_a8kqv")]([SubResource("Resource_55ajq")])
 itemName = "Catfish"
-subtext = ""
-desc = ""
 texture = ExtResource("2_8gui8")
 maxStackSize = 99
-clickToUse = false
-infiniteReach = false

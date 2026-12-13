@@ -1,6 +1,6 @@
-[gd_resource type="Resource" script_class="ItemTypeBlock" load_steps=3 format=3 uid="uid://bth0ux23ua61t"]
+[gd_resource type="Resource" script_class="ItemTypeBlock" format=3 uid="uid://bth0ux23ua61t"]
 
-[ext_resource type="Script" path="res://item_resources/item_classes/ItemTypeBlock.gd" id="1_527c7"]
+[ext_resource type="Script" uid="uid://bjpmmjm6q1wfa" path="res://item_resources/item_classes/ItemTypeBlock.gd" id="1_527c7"]
 [ext_resource type="Texture2D" uid="uid://hetf3d5r2ui6" path="res://items/blocks/building/colors/wools/woolColor7.png" id="2_yn1rt"]
 
 [resource]
@@ -8,7 +8,4 @@ script = ExtResource("1_527c7")
 blockID = 53
 multiTileId = 6
 itemName = "Purple Wool"
-subtext = ""
 texture = ExtResource("2_yn1rt")
-maxStackSize = 99
-clickToUse = false

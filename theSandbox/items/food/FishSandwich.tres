@@ -1,25 +1,20 @@
-[gd_resource type="Resource" script_class="ItemFood" load_steps=5 format=3 uid="uid://b56ic1e63tnbt"]
+[gd_resource type="Resource" script_class="ItemFood" format=3 uid="uid://b56ic1e63tnbt"]
 
-[ext_resource type="Script" path="res://item_resources/item_classes/ItemFood.gd" id="1_xjiba"]
-[ext_resource type="Script" path="res://object_scenes/specialResource/statusEffects/StatusInflictor.gd" id="2_a5o16"]
+[ext_resource type="Script" uid="uid://bipi0b3aogk21" path="res://item_resources/item_classes/ItemFood.gd" id="1_xjiba"]
+[ext_resource type="Script" uid="uid://b5p0tarxqtoru" path="res://object_scenes/specialResource/statusEffects/StatusInflictor.gd" id="2_a5o16"]
 [ext_resource type="Texture2D" uid="uid://cgrbdy0o6vu7a" path="res://items/food/fishSandwich.png" id="3_iim72"]
 
 [sub_resource type="Resource" id="Resource_gxcic"]
 script = ExtResource("2_a5o16")
 effectName = "normalRegen"
 seconds = 40.0
-chance = 100
 
 [resource]
 script = ExtResource("1_xjiba")
 healingAmount = 100
 eatTime = 1.6
-particleColor = Color(1, 1, 1, 1)
 statusInflictors = Array[ExtResource("2_a5o16")]([SubResource("Resource_gxcic")])
 itemName = "Fish Sandwich"
-subtext = ""
 desc = "Gives BIG regen"
 texture = ExtResource("3_iim72")
 maxStackSize = 1
-clickToUse = false
-infiniteReach = false

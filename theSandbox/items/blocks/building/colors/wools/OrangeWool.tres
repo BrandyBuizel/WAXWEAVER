@@ -1,6 +1,6 @@
-[gd_resource type="Resource" script_class="ItemTypeBlock" load_steps=3 format=3 uid="uid://gqckjjv6nf8e"]
+[gd_resource type="Resource" script_class="ItemTypeBlock" format=3 uid="uid://gqckjjv6nf8e"]
 
-[ext_resource type="Script" path="res://item_resources/item_classes/ItemTypeBlock.gd" id="1_7wuui"]
+[ext_resource type="Script" uid="uid://bjpmmjm6q1wfa" path="res://item_resources/item_classes/ItemTypeBlock.gd" id="1_7wuui"]
 [ext_resource type="Texture2D" uid="uid://dl3npfr1ee0qn" path="res://items/blocks/building/colors/wools/woolColor2.png" id="2_esyij"]
 
 [resource]
@@ -8,7 +8,4 @@ script = ExtResource("1_7wuui")
 blockID = 53
 multiTileId = 1
 itemName = "Orange Wool"
-subtext = ""
 texture = ExtResource("2_esyij")
-maxStackSize = 99
-clickToUse = false

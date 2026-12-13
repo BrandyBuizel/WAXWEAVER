@@ -61,6 +61,7 @@ func heal(amount, hungerAmount):
 	
 	if isPlayer:
 		Indicators.damnPopup(amount,parent.global_position,"healPlayer")
+		Indicators.damnPopup(hungerAmount,parent.global_position,"hunger")
 	else:
 		Indicators.damnPopup(amount,parent.global_position,"heal")
 	

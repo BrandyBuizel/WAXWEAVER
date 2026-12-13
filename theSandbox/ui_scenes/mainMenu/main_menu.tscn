@@ -24,6 +24,7 @@
 [ext_resource type="Texture2D" uid="uid://csibj827o7h0h" path="res://ui_scenes/mainMenu/saveSlot/rect.png" id="16_kilqg"]
 [ext_resource type="Script" uid="uid://xk50fps1r7rb" path="res://ui_scenes/mainMenu/joinLobbyScreen.gd" id="18_72svt"]
 [ext_resource type="AudioStream" uid="uid://bfyxmvere0cue" path="res://sound/music/reweaverMenu.ogg" id="24_gs0jr"]
+[ext_resource type="AudioStream" uid="uid://btxxarndu8cad" path="res://sound/music/reweaver183.ogg" id="24_wks6p"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_e2jik"]
 atlas = ExtResource("2_q71dy")
@@ -217,6 +218,7 @@ centered = false
 
 [node name="backgroundLayer" parent="bg" unique_id=1833174286 instance=ExtResource("5_r3d4t")]
 modulate = Color(0.521569, 0.756863, 1, 0.0941176)
+texture_filter = 6
 position = Vector2(-2, -3)
 texture = ExtResource("3_5156g")
 
@@ -1089,10 +1091,15 @@ stream = ExtResource("11_ny3be")
 volume_db = -20.0
 autoplay = true
 bus = &"AMBIENT"
+parameters/looping = true
 
-[node name="Music" type="AudioStreamPlayer" parent="." unique_id=1952884914]
+[node name="Music0" type="AudioStreamPlayer" parent="." unique_id=1952884914]
 stream = ExtResource("24_gs0jr")
 volume_db = -12.0
+bus = &"MUSIC"
+
+[node name="Music1" type="AudioStreamPlayer" parent="." unique_id=1216551094]
+stream = ExtResource("24_wks6p")
 bus = &"MUSIC"
 
 [node name="joiningLobby" type="Node2D" parent="." unique_id=2047754633]

@@ -102,7 +102,16 @@ func explode():
 	
 	setLight(3.0)
 	planet.editTiles(changes,true,0,2)
+	if getPlayerDistance() < 100:
+		GlobalRef.camera.shake(2)
+	elif getPlayerDistance() < 45:
+		GlobalRef.camera.shake(4)
+		await get_tree().create_timer(0.1).timeout
+		GlobalRef.camera.shake(2)
+	await get_tree().create_timer(0.1).timeout
+	GlobalRef.camera.resetShake()
 	queue_free()
+	
 
 func setColor():
 	if red:

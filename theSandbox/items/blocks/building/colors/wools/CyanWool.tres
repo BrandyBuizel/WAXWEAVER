@@ -1,6 +1,6 @@
-[gd_resource type="Resource" script_class="ItemTypeBlock" load_steps=3 format=3 uid="uid://m0g25kr84tqu"]
+[gd_resource type="Resource" script_class="ItemTypeBlock" format=3 uid="uid://m0g25kr84tqu"]
 
-[ext_resource type="Script" path="res://item_resources/item_classes/ItemTypeBlock.gd" id="1_tg87f"]
+[ext_resource type="Script" uid="uid://bjpmmjm6q1wfa" path="res://item_resources/item_classes/ItemTypeBlock.gd" id="1_tg87f"]
 [ext_resource type="Texture2D" uid="uid://c05u421j4b7c7" path="res://items/blocks/building/colors/wools/woolColor5.png" id="2_yj6g4"]
 
 [resource]
@@ -8,7 +8,4 @@ script = ExtResource("1_tg87f")
 blockID = 53
 multiTileId = 4
 itemName = "Cyan Wool"
-subtext = ""
 texture = ExtResource("2_yj6g4")
-maxStackSize = 99
-clickToUse = false

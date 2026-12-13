@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bs3bt35c4e6k8"
-path="res://.godot/imported/mana.png-70b88e8642f679c231fcf9a7f8ea197f.ctex"
+uid="uid://cu6c7iqcg2v20"
+path="res://.godot/imported/bar.png-71d445e6ae1c0d8af2d46707ad4a7b0e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://object_scenes/player/mana.png"
-dest_files=["res://.godot/imported/mana.png-70b88e8642f679c231fcf9a7f8ea197f.ctex"]
+source_file="res://ui_scenes/playerHUD/hungerBar/bar.png"
+dest_files=["res://.godot/imported/bar.png-71d445e6ae1c0d8af2d46707ad4a7b0e.ctex"]
 
 [params]
 

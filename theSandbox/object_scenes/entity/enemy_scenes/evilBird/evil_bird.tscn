@@ -21,7 +21,7 @@ weight = 750
 
 [sub_resource type="Resource" id="Resource_jagty"]
 script = ExtResource("4_rlqay")
-id = 3036
+id = 3137
 weight = 10
 
 [sub_resource type="Resource" id="Resource_pleow"]

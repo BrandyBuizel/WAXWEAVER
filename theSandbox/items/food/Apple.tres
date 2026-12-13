@@ -12,6 +12,7 @@ seconds = 60.0
 [resource]
 script = ExtResource("1_2ogf0")
 healingAmount = 12
+hungerAmount = 30
 eatTime = 2.8
 particleColor = Color(0.713726, 0.196078, 0.2, 1)
 statusInflictors = Array[ExtResource("2_0ndlw")]([SubResource("Resource_7rwj7")])

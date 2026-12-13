@@ -1,6 +1,6 @@
-[gd_resource type="Resource" script_class="ItemWall" load_steps=3 format=3 uid="uid://e0kp6wypkqsr"]
+[gd_resource type="Resource" script_class="ItemWall" format=3 uid="uid://e0kp6wypkqsr"]
 
-[ext_resource type="Script" path="res://item_resources/item_classes/ItemWall.gd" id="1_jyhdi"]
+[ext_resource type="Script" uid="uid://b0ku654unv7ne" path="res://item_resources/item_classes/ItemWall.gd" id="1_jyhdi"]
 [ext_resource type="Texture2D" uid="uid://pch4e50mj54" path="res://items/walls/woodPlank.png" id="2_d5gsa"]
 
 [resource]
@@ -9,5 +9,3 @@ blockID = -13
 itemName = "Wood Wall"
 texture = ExtResource("2_d5gsa")
 maxStackSize = 99
-clickToUse = false
-materialIn = Array[int]([])

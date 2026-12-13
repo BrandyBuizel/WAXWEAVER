@@ -6,9 +6,5 @@
 [resource]
 script = ExtResource("1_okxjy")
 itemName = "Wheat"
-subtext = ""
-desc = ""
 texture = ExtResource("2_0boha")
 maxStackSize = 99
-clickToUse = false
-infiniteReach = false

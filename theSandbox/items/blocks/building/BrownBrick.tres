@@ -1,15 +1,10 @@
-[gd_resource type="Resource" script_class="ItemBlock" load_steps=3 format=3 uid="uid://4p47vkhgeckw"]
+[gd_resource type="Resource" script_class="ItemBlock" format=3 uid="uid://4p47vkhgeckw"]
 
-[ext_resource type="Script" path="res://item_resources/item_classes/ItemBlock.gd" id="1_gjyyr"]
+[ext_resource type="Script" uid="uid://dmkmw2v0hhw6i" path="res://item_resources/item_classes/ItemBlock.gd" id="1_gjyyr"]
 [ext_resource type="Texture2D" uid="uid://c1elqeowvb6ca" path="res://items/blocks/building/brownBrick.png" id="2_vqji0"]
 
 [resource]
 script = ExtResource("1_gjyyr")
 blockID = 65
 itemName = "Dirt Brick"
-subtext = ""
-desc = ""
 texture = ExtResource("2_vqji0")
-maxStackSize = 99
-clickToUse = false
-infiniteReach = false

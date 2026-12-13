@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://tuchjkmx8fxo"
-path="res://.godot/imported/placeholder.png-c0568bdd247f6ed0bb1f8466cc3feda6.ctex"
+uid="uid://bo20spmre737t"
+path="res://.godot/imported/locket2.png-ad37641d16c91304c6f953d990343da8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://items/weapons/guns/placeholder.png"
-dest_files=["res://.godot/imported/placeholder.png-c0568bdd247f6ed0bb1f8466cc3feda6.ctex"]
+source_file="res://items/tools/special/locket2.png"
+dest_files=["res://.godot/imported/locket2.png-ad37641d16c91304c6f953d990343da8.ctex"]
 
 [params]
 

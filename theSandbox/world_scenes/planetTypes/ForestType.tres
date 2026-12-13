@@ -267,24 +267,29 @@ script = ExtResource("2_jpcmu")
 id = "snail"
 weight = 50
 
-[sub_resource type="Resource" id="Resource_fcrlm"]
-script = ExtResource("2_jpcmu")
-id = "praffin"
-weight = 45
-
-[sub_resource type="Resource" id="Resource_r6phs"]
+[sub_resource type="Resource" id="Resource_yqy0h"]
 script = ExtResource("2_jpcmu")
 id = "firefly"
-weight = 60
+weight = 80
+metadata/_custom_type_script = "uid://r4whpbtnhajq"
 
-[sub_resource type="Resource" id="Resource_l3ot6"]
+[sub_resource type="Resource" id="Resource_et6hc"]
 script = ExtResource("2_jpcmu")
 id = "evilBird"
 weight = 10
+metadata/_custom_type_script = "uid://r4whpbtnhajq"
 
-[sub_resource type="Resource" id="Resource_b27hs"]
+[sub_resource type="Resource" id="Resource_37f87"]
+script = ExtResource("2_jpcmu")
+id = "praffin"
+weight = 45
+metadata/_custom_type_script = "uid://r4whpbtnhajq"
+
+[sub_resource type="Resource" id="Resource_ot1mr"]
 script = ExtResource("2_jpcmu")
 id = "apparition"
+weight = 5
+metadata/_custom_type_script = "uid://r4whpbtnhajq"
 
 [sub_resource type="Resource" id="Resource_5e5dr"]
 script = ExtResource("1_5rukt")
@@ -686,6 +691,20 @@ script = ExtResource("2_jpcmu")
 id = "flower"
 weight = 5
 
+[sub_resource type="Resource" id="Resource_fcrlm"]
+script = ExtResource("2_jpcmu")
+id = "praffin"
+weight = 30
+
+[sub_resource type="Resource" id="Resource_l3ot6"]
+script = ExtResource("2_jpcmu")
+id = "evilBird"
+weight = 60
+
+[sub_resource type="Resource" id="Resource_b27hs"]
+script = ExtResource("2_jpcmu")
+id = "apparition"
+
 [sub_resource type="Resource" id="Resource_sxmvn"]
 script = ExtResource("2_jpcmu")
 id = "cobble"
@@ -733,4 +752,4 @@ snowyDay = Array[ExtResource("2_jpcmu")]([SubResource("Resource_tstxf"), SubReso
 snowyNight = Array[ExtResource("2_jpcmu")]([SubResource("Resource_17dk7"), SubResource("Resource_ebow2"), SubResource("Resource_3ks8v"), SubResource("Resource_m8kvh")])
 snowyUnderground = Array[ExtResource("2_jpcmu")]([SubResource("Resource_6jcgl"), SubResource("Resource_orrr2"), SubResource("Resource_f7k0o"), SubResource("Resource_7ujlb"), SubResource("Resource_urpmm")])
 moss = Array[ExtResource("2_jpcmu")]([SubResource("Resource_8p1vs"), SubResource("Resource_xojti"), SubResource("Resource_d45g0"), SubResource("Resource_6trxu"), SubResource("Resource_jcp77"), SubResource("Resource_t4a1d"), SubResource("Resource_c6hy1")])
-fireflyNight = Array[ExtResource("2_jpcmu")]([SubResource("Resource_fcrlm"), SubResource("Resource_r6phs"), SubResource("Resource_l3ot6"), SubResource("Resource_b27hs")])
+fireflyNight = Array[ExtResource("2_jpcmu")]([SubResource("Resource_yqy0h"), SubResource("Resource_et6hc"), SubResource("Resource_37f87"), SubResource("Resource_ot1mr")])

@@ -51,6 +51,7 @@ var playerHasInteractedWithChest :bool= false
 
 var playerHC :HealthComponent
 
+
 var claimedPraffinBossPrize :bool = false
 var claimedWormBossPrize :bool = false
 var claimedFinalBossPrize :bool = false

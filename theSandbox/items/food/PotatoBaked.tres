@@ -1,6 +1,7 @@
-[gd_resource type="Resource" script_class="ItemFood" load_steps=3 format=3 uid="uid://3uyf76bg0imv"]
+[gd_resource type="Resource" script_class="ItemFood" format=3 uid="uid://3uyf76bg0imv"]
 
-[ext_resource type="Script" path="res://item_resources/item_classes/ItemFood.gd" id="1_c7cxb"]
+[ext_resource type="Script" uid="uid://bipi0b3aogk21" path="res://item_resources/item_classes/ItemFood.gd" id="1_c7cxb"]
+[ext_resource type="Script" uid="uid://b5p0tarxqtoru" path="res://object_scenes/specialResource/statusEffects/StatusInflictor.gd" id="2_0kf1d"]
 [ext_resource type="Texture2D" uid="uid://33qpomexvcha" path="res://items/food/potatoBaked.png" id="2_dw3lg"]
 
 [resource]
@@ -8,9 +9,6 @@ script = ExtResource("1_c7cxb")
 healingAmount = 5
 eatTime = 0.5
 particleColor = Color(0.643137, 0.337255, 0.172549, 1)
-statusInflictors = Array[Resource("res://object_scenes/specialResource/statusEffects/StatusInflictor.gd")]([])
 itemName = "Baked Potato"
-subtext = ""
 texture = ExtResource("2_dw3lg")
 maxStackSize = 5
-clickToUse = false

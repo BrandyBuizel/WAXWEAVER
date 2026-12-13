@@ -1,16 +1,10 @@
-[gd_resource type="Resource" script_class="ItemTypeBlock" load_steps=3 format=3 uid="uid://cikp66o3o0nq3"]
+[gd_resource type="Resource" script_class="ItemTypeBlock" format=3 uid="uid://cikp66o3o0nq3"]
 
-[ext_resource type="Script" path="res://item_resources/item_classes/ItemTypeBlock.gd" id="1_bfjkt"]
+[ext_resource type="Script" uid="uid://bjpmmjm6q1wfa" path="res://item_resources/item_classes/ItemTypeBlock.gd" id="1_bfjkt"]
 [ext_resource type="Texture2D" uid="uid://bcrsc218p5651" path="res://items/blocks/building/shingle/redShingle.png" id="2_pomuo"]
 
 [resource]
 script = ExtResource("1_bfjkt")
 blockID = 142
-multiTileId = 0
 itemName = "Red Shingle"
-subtext = ""
-desc = ""
 texture = ExtResource("2_pomuo")
-maxStackSize = 99
-clickToUse = false
-infiniteReach = false

@@ -1,17 +1,11 @@
-[gd_resource type="Resource" script_class="ItemChair" load_steps=3 format=3 uid="uid://bi5an7remydsy"]
+[gd_resource type="Resource" script_class="ItemChair" format=3 uid="uid://bi5an7remydsy"]
 
-[ext_resource type="Script" path="res://item_resources/item_classes/ItemChair.gd" id="1_rlu4u"]
+[ext_resource type="Script" uid="uid://mhdqh6dxkl5d" path="res://item_resources/item_classes/ItemChair.gd" id="1_rlu4u"]
 [ext_resource type="Texture2D" uid="uid://bfpkar8kqd551" path="res://items/blocks/foliage/trees/sunflowerTree/item.png" id="2_fm8gg"]
 
 [resource]
 script = ExtResource("1_rlu4u")
 blockID = 59
 grounded = true
-needsWalls = false
-chairType = 0
 itemName = "Sunflower"
-subtext = ""
 texture = ExtResource("2_fm8gg")
-maxStackSize = 99
-clickToUse = false
-infiniteReach = false

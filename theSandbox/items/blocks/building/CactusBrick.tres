@@ -1,15 +1,10 @@
-[gd_resource type="Resource" script_class="ItemBlock" load_steps=3 format=3 uid="uid://bd1svbu5tnfsw"]
+[gd_resource type="Resource" script_class="ItemBlock" format=3 uid="uid://bd1svbu5tnfsw"]
 
-[ext_resource type="Script" path="res://item_resources/item_classes/ItemBlock.gd" id="1_fcmn7"]
+[ext_resource type="Script" uid="uid://dmkmw2v0hhw6i" path="res://item_resources/item_classes/ItemBlock.gd" id="1_fcmn7"]
 [ext_resource type="Texture2D" uid="uid://bo3c815lc1qlm" path="res://items/blocks/building/cactusBrick.png" id="2_7oqta"]
 
 [resource]
 script = ExtResource("1_fcmn7")
 blockID = 149
 itemName = "Cactus Brick"
-subtext = ""
-desc = ""
 texture = ExtResource("2_7oqta")
-maxStackSize = 99
-clickToUse = false
-infiniteReach = false

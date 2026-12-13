@@ -1,6 +1,6 @@
-[gd_resource type="Resource" script_class="ItemMultitile" load_steps=6 format=3 uid="uid://caf3sgobyh25w"]
+[gd_resource type="Resource" script_class="ItemMultitile" format=3 uid="uid://caf3sgobyh25w"]
 
-[ext_resource type="Script" path="res://item_resources/item_classes/ItemMultitile.gd" id="1_e5n3f"]
+[ext_resource type="Script" uid="uid://l2heffbrllnm" path="res://item_resources/item_classes/ItemMultitile.gd" id="1_e5n3f"]
 [ext_resource type="Texture2D" uid="uid://cvlo4eqedg8mw" path="res://items/blocks/furniture/lights/campfireframes/itemcampfiire1.png" id="2_8lnm6"]
 [ext_resource type="Texture2D" uid="uid://djfgq6dn3w6nj" path="res://items/blocks/furniture/lights/campfireframes/itemcampfiire2.png" id="3_lygj8"]
 [ext_resource type="Texture2D" uid="uid://dciilsc0ksv7i" path="res://items/blocks/furniture/lights/campfireframes/itemcampfiire3.png" id="4_llseq"]
@@ -19,11 +19,6 @@ script = ExtResource("1_e5n3f")
 blockID = 117
 size = Vector2i(2, 2)
 grounded = true
-needsWalls = false
 itemName = "Campfire"
-subtext = ""
-desc = ""
+desc = "fire for camping"
 texture = SubResource("AnimatedTexture_dlna0")
-maxStackSize = 99
-clickToUse = false
-infiniteReach = false

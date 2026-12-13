@@ -52,6 +52,7 @@ scale_amount_curve = SubResource("Curve_wrtyv")
 color_ramp = SubResource("Gradient_j3pel")
 
 [node name="CPUParticles2D2" type="CPUParticles2D" parent="." unique_id=1054836544]
+z_index = 3
 emitting = false
 texture = SubResource("CompressedTexture2D_hdnuv")
 lifetime = 0.17

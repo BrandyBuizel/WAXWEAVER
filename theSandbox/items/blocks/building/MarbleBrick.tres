@@ -1,15 +1,10 @@
-[gd_resource type="Resource" script_class="ItemBlock" load_steps=3 format=3 uid="uid://b0xldn5s0damt"]
+[gd_resource type="Resource" script_class="ItemBlock" format=3 uid="uid://b0xldn5s0damt"]
 
-[ext_resource type="Script" path="res://item_resources/item_classes/ItemBlock.gd" id="1_oadsw"]
+[ext_resource type="Script" uid="uid://dmkmw2v0hhw6i" path="res://item_resources/item_classes/ItemBlock.gd" id="1_oadsw"]
 [ext_resource type="Texture2D" uid="uid://cfs8yi0a0g5sp" path="res://items/blocks/building/marbleBrick.png" id="2_akxy5"]
 
 [resource]
 script = ExtResource("1_oadsw")
 blockID = 115
 itemName = "Marble Brick"
-subtext = ""
-desc = ""
 texture = ExtResource("2_akxy5")
-maxStackSize = 99
-clickToUse = false
-infiniteReach = false

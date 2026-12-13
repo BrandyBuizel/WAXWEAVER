@@ -1,14 +1,9 @@
-[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://7ujvhnfi6p3a"]
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://7ujvhnfi6p3a"]
 
-[ext_resource type="Script" path="res://item_resources/Item.gd" id="1_7fv1f"]
+[ext_resource type="Script" uid="uid://b4g81qy333ovv" path="res://item_resources/Item.gd" id="1_7fv1f"]
 [ext_resource type="Texture2D" uid="uid://dadof3bygu1wt" path="res://items/blocks/foliage/trees/pinkTree/pinkPedals.png" id="2_ahruw"]
 
 [resource]
 script = ExtResource("1_7fv1f")
 itemName = "Pink Pedals"
-subtext = ""
-desc = ""
 texture = ExtResource("2_ahruw")
-maxStackSize = 99
-clickToUse = false
-infiniteReach = false
