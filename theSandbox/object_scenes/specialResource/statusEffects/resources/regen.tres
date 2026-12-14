@@ -1,14 +1,11 @@
-[gd_resource type="Resource" script_class="StatusEffectPassiveHealing" load_steps=3 format=3 uid="uid://b43y8gcoghjtt"]
+[gd_resource type="Resource" script_class="StatusEffectPassiveHealing" format=3 uid="uid://b43y8gcoghjtt"]
 
-[ext_resource type="Script" path="res://object_scenes/specialResource/statusEffects/StatusEffectPassiveHealing.gd" id="1_hcain"]
-[ext_resource type="Texture2D" uid="uid://c8pdg5ojxk2ve" path="res://object_scenes/specialResource/statusEffects/playerDisplayIcon/regen.png" id="1_lyolw"]
+[ext_resource type="Script" uid="uid://7gurm47s57we" path="res://object_scenes/specialResource/statusEffects/StatusEffectPassiveHealing.gd" id="1_hcain"]
+[ext_resource type="Texture2D" uid="uid://cjd4psv6l6ki5" path="res://object_scenes/specialResource/statusEffects/playerDisplayIcon/regenPoor.png" id="1_u1qwj"]
 
 [resource]
 script = ExtResource("1_hcain")
 rateInSeconds = 3.0
-amount = 1
 displayName = "Poor Regen"
-icon = ExtResource("1_lyolw")
-description = "0.33 health per second"
-dyeColor = Color(1, 1, 1, 1)
-incompatibleEffects = Array[String]([])
+icon = ExtResource("1_u1qwj")
+description = "minor health regeneration!"

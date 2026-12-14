@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://boh8v6livcjjk"
-path="res://.godot/imported/body1.png-d288a42ed122612d083cab812a2c68db.ctex"
+uid="uid://b3bqdv2foqivu"
+path="res://.godot/imported/body.png-650df36048e753085d8b7a1924f5ff68.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://object_scenes/entity/enemy_scenes/cobble/body1.png"
-dest_files=["res://.godot/imported/body1.png-d288a42ed122612d083cab812a2c68db.ctex"]
+source_file="res://object_scenes/entity/enemy_scenes/cobble/body.png"
+dest_files=["res://.godot/imported/body.png-650df36048e753085d8b7a1924f5ff68.ctex"]
 
 [params]
 

@@ -25,6 +25,10 @@ func _physics_process(delta):
 			stunned(delta)
 
 func hunt(delta):
+	$HealthComponent.idleSound="praffin/aggro"
+	$HealthComponent.idleChance=5
+	$HealthComponent.idleRate=45
+	
 	var vel = getVelocity()
 	
 	var dir = getDirectionTowardsPlayer()
@@ -89,6 +93,8 @@ func stunned(delta):
 		state = 1
 
 func wander(delta):
+	#$HealthComponent.idleSound="praffin/idle"
+	
 	var vel = getVelocity()
 	
 	if randi() % 100 == 0:

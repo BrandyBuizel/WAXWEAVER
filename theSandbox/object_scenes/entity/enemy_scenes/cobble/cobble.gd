@@ -2,8 +2,6 @@ extends Enemy
 
 @export var HC : HealthComponent
 @export var rotationOrigin : Node2D
-@export var sprite:Sprite2D 
-@export var spriteBack:Sprite2D 
 @export var wallWay :RayCast2D
 @export var floorRay :RayCast2D
 
@@ -13,23 +11,21 @@ var state = 1 # 0 = passive, 1 = hunting, 2 = stunned
 var wanderDir := 0
 var animTick :int= 0
 var animSin :int= 0
-var sinAm :float= randf_range(0.1,0.3)
+var sinAm :float= randf_range(0.05,0.2)
 var floatamount :float= 25.0
 var dashCD :int= 10
-var randVar :int= randi_range(0,3)
+var randomMultiplier :int= 30+randi()%51
+var randVar :int= randi()%4
 
 
-@export var walkSpeed :float= 50.0
+@export var walkSpeed :float= 30.0
 
 func _ready():
+	walkSpeed += (randomMultiplier*0.3)-15
 	HC.connect("smacked",smack)
-	sprite = $axis/legBack
-	spriteBack = $axis/legFront
-	$axis/spr.animation = str(randVar)
+	$axis/spr.frame = randVar
 
 func _physics_process(delta):
-	
-	
 	match state:
 		1:
 			hunt(delta)
@@ -39,6 +35,7 @@ func _physics_process(delta):
 			#chill
 
 func hunt(delta):
+	$Hitbox/CollisionShape2D.disabled=false
 	var vel = getVelocity()
 	
 	var dir = getDirectionTowardsPlayer()
@@ -57,22 +54,31 @@ func hunt(delta):
 	
 	wallWay.target_position.x = 8 * dir
 	wallWay.force_raycast_update()
+	
 	if wallWay.is_colliding() and floorRay.is_colliding():
-		vel.y = -120
-		vel.x = randi_range(-1,1) * randi_range(10,40)
-		#if ra
+		if getPlayerDistance() < 150:
+			#print(str(getPlayerDistance()))
+			vel.x = dir * randi_range(10,40)
+			vel.y = -120-randi()%101
+			playJumpSound(2)
+		else:
+			vel.x = (randi()%3-1) * randi_range(10,40)
+			vel.y = -90-randi()%101
+			playJumpSound(5)
 	
 	if getPlayerDistance() < 32 and floorRay.is_colliding():
-		if dashCD == 50:
+		if dashCD == randomMultiplier:
 			dashCD = 0
-			vel.y = -80
-			vel.x = dir * 60
+			vel.y = -30-randomMultiplier
+			vel.x = dir * (10+randomMultiplier)
+			playJumpSound()
+			#$Hitbox/CollisionShape2D.disabled=false
 		dashCD +=1
 	
 	if randi() % 250 == 0 and floorRay.is_colliding(): # random jump
 		vel.y = -15
 		vel.x = dir * 60
-		
+		playJumpSound(2)
 	if getWater() > 0.5:
 		vel.y -= floatamount * 60 * delta
 	
@@ -81,6 +87,10 @@ func hunt(delta):
 	move_and_slide()
 	
 	animation(dir,delta)
+
+func playJumpSound(chance:int=1):
+	if randi()%chance==0:
+		SoundManager.playVariatedSound("enemy/cobble/jump",global_position,4,0.6,0.2)
 
 func smack():
 	state = 2
@@ -95,10 +105,9 @@ func smack():
 		3:
 			randItemDrop = 27
 	if randi()%6==0:
-		BlockData.spawnItemRaw(getPos().x,getPos().y, randItemDrop,planet, randi()%6+1)
+		BlockData.spawnItemRaw(getPos().x,getPos().y, randItemDrop,planet, randi()%3+1)
 
 #func chill(delta):
-	
 
 func stunned(delta):
 	var vel = getVelocity()
@@ -123,21 +132,27 @@ func stunned(delta):
 
 func animation(dir,delta):
 	animSin += 1
-	$axis/spr.offset.y = -5.5 + sin(animSin*sinAm) * (getVelocity().x*0.1)
-	$axis/spr.offset.x = cos(animSin *0.1) * (getVelocity().x*0.05)
+	$axis/spr.offset.y = -5.5 + sin(animSin*sinAm) * min(getVelocity().x*0.1,6)
+	$axis/spr.offset.x = cos(animSin *0.1) * min(getVelocity().x*0.1,6)
+	var speedSc:float=(getVelocity().x*0.03)*dir
+	$axis/legBack.speed_scale=speedSc
+	$axis/legFront.speed_scale=speedSc
 	if dir != 0:
 		$axis/legBack.flip_h = dir == -1
 		$axis/spr.flip_h = dir == -1
 		$axis/legFront.flip_h = dir == -1
-		sprite.frame = (animTick/12)
-		spriteBack.frame = (animTick/12)
 		if animTick == 48: animTick = 0
 		animTick += 1
-		
+	if floorRay.is_colliding():
+		legsPlay(true)
 	else:
-		sprite.frame = 0
-		spriteBack.frame = 2
-	if !floorRay.is_colliding():
-		sprite.frame = 3
-		spriteBack.frame = 1
+		legsPlay(false)
 		return
+
+func legsPlay(boolean:bool):
+	if boolean==true:
+		$axis/legFront.play()
+		$axis/legBack.play()
+	else:
+		$axis/legFront.stop()
+		$axis/legBack.stop()

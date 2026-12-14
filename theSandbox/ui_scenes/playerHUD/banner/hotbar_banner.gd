@@ -1,7 +1,5 @@
 extends Node2D
 
-
-
 @onready var holdSlot = $holdingSlot
 
 @onready var crafting = $Menu/Crafting
@@ -19,7 +17,6 @@ var previousMessage = ""
 @onready var chatMessageScene = preload("res://ui_scenes/chat/chat_message.tscn")
 
 var longassstring :PackedStringArray
-
 
 @onready var hb = $BossHealthbar/hb
 
@@ -61,7 +58,7 @@ func _ready():
 	if Saving.worldType == 2:
 		$Menu/CreativeMenu.show()
 		$Menu/creativetoggle.show()
-	
+
 func _process(delta):
 	if GlobalRef.cheatsEnabled:
 		$time.show()
@@ -133,7 +130,7 @@ func _process(delta):
 			screenshotTick = -99999
 	if Input.is_action_just_released("screenshot"):
 		screenshotTick = 0
-	
+
 func clickedSlot(slot):
 	if !invOpen:
 		return
@@ -295,9 +292,9 @@ func updateHealth():
 	$HealthBar/bar.scale.x = h.health
 	$HealthBar/barShadow.scale.x = h.maxHealth
 
-func updateHunger():
-	$HealthBar/hungerbar.max_value = GlobalRef.player.healthComponent.maxHunger
-	$HealthBar/hungerbar.value = GlobalRef.player.healthComponent.hunger
+#func updateHunger():
+	#$HealthBar/hungerbar.max_value = GlobalRef.player.healthComponent.maxHunger
+	#$HealthBar/hungerbar.value = GlobalRef.player.healthComponent.hunger
 
 func interpretCommand(text):
 	
@@ -578,7 +575,6 @@ func forceOpenInventory():
 	#crafting.createCraftingIcons()
 	$ItemPreview.position.x = (197 * int(invOpen)) + (3 * (1-int(invOpen) ))
 
-
 func _on_crafting_vi_s_toggle_pressed():
 	crafting.showUncraftables = !crafting.showUncraftables
 	crafting.forceReload()
@@ -654,7 +650,6 @@ func showShop():
 func isShopVisible():
 	return $shop.visible
 
-
 func _on_changerecipedisplay_pressed():
 	var current = PlayerData.displayedCrafting
 	current += 1
@@ -681,7 +676,6 @@ func _on_changerecipedisplay_pressed():
 	
 	$Menu/changerecipedisplay/craftdisplay.frame = current + 1
 	PlayerData.updateCraftingDisplay(current)
-
 
 func _on_toggle_creative_pressed():
 	$Menu/CreativeMenu.visible = !$Menu/CreativeMenu.visible

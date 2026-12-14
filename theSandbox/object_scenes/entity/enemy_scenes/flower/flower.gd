@@ -38,15 +38,12 @@ func idle(delta):
 	
 	if getPlayerDistance() < 16:
 		state = 1
-		SoundManager.playSound("enemy/flower/flee"+str(randi()%4),global_position,1,0.2)
+		SoundManager.playVariatedSound("enemy/flower/flee",global_position,4,1,0.2)
 
 func smack():
 	if state==0:
-		SoundManager.playSound("enemy/flower/flee"+str(randi()%4),global_position,1,0.2)
+		SoundManager.playVariatedSound("enemy/flower/flee",global_position,4,1,0.2)
 	state = 1
-	SoundManager.playSound("enemy/flower/hurt"+str(randi()%4),global_position,1,0.2)
-	#if healthComp.died:
-		#SoundManager.playSound("enemy/flower/die",global_position,1,0.2)
 func stunned(delta):
 	var vel = getVelocity()
 	vel.y += 1000 * delta

@@ -1,12 +1,11 @@
-[gd_resource type="Resource" script_class="StatusEffect" load_steps=3 format=3 uid="uid://swb85iiprme8"]
+[gd_resource type="Resource" script_class="StatusEffect" format=3 uid="uid://swb85iiprme8"]
 
 [ext_resource type="Texture2D" uid="uid://d10qsbfxb0qku" path="res://object_scenes/specialResource/statusEffects/playerDisplayIcon/frozen.png" id="1_by2gg"]
-[ext_resource type="Script" path="res://object_scenes/specialResource/statusEffects/StatusEffect.gd" id="1_g73vn"]
+[ext_resource type="Script" uid="uid://dkvqfc18dsvl8" path="res://object_scenes/specialResource/statusEffects/StatusEffect.gd" id="1_g73vn"]
 
 [resource]
 script = ExtResource("1_g73vn")
 displayName = "Frozen"
 icon = ExtResource("1_by2gg")
-description = "brrr..."
+description = "you're unable to move!"
 dyeColor = Color(0.258824, 0.788235, 1, 1)
-incompatibleEffects = Array[String]([])

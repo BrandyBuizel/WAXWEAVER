@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="StatusLight" load_steps=3 format=3 uid="uid://dpntuwe6woeu5"]
+[gd_resource type="Resource" script_class="StatusLight" format=3 uid="uid://dpntuwe6woeu5"]
 
 [ext_resource type="Texture2D" uid="uid://clgwqu2cc8q7p" path="res://object_scenes/specialResource/statusEffects/playerDisplayIcon/glowing.png" id="1_j17yk"]
-[ext_resource type="Script" path="res://object_scenes/specialResource/statusEffects/StatusLight.gd" id="1_ne0pv"]
+[ext_resource type="Script" uid="uid://brx6xx7nbetc5" path="res://object_scenes/specialResource/statusEffects/StatusLight.gd" id="1_ne0pv"]
 
 [resource]
 script = ExtResource("1_ne0pv")
@@ -10,4 +10,3 @@ displayName = "Glowing"
 icon = ExtResource("1_j17yk")
 description = "you glow in the dark!"
 dyeColor = Color(1.1, 1.1, 1.1, 1)
-incompatibleEffects = Array[String]([])

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c8pdg5ojxk2ve"
-path="res://.godot/imported/regen.png-bc5fe25b31faae49ae2db225b3995ec0.ctex"
+uid="uid://ce3jucd5llreu"
+path="res://.godot/imported/midHungy.png-da0d0ee27329c66ac5c026c58e449eae.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://object_scenes/specialResource/statusEffects/playerDisplayIcon/regen.png"
-dest_files=["res://.godot/imported/regen.png-bc5fe25b31faae49ae2db225b3995ec0.ctex"]
+source_file="res://object_scenes/specialResource/statusEffects/playerDisplayIcon/midHungy.png"
+dest_files=["res://.godot/imported/midHungy.png-da0d0ee27329c66ac5c026c58e449eae.ctex"]
 
 [params]
 

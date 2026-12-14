@@ -110,7 +110,6 @@ func waitForPlayer(delta):
 		$axis/AnimatedSprite2D.play("fly"+str(randomTexture))
 
 func _on_health_component_smacked():
-	SoundManager.playSound("enemy/bird/hurt"+str(randi()%4),global_position,1,0.2)
 	if !playerSpotted:
 		if playerHidden == -1:
 			SoundManager.playSound("enemy/bird/crow",global_position,0.6, 0.1)

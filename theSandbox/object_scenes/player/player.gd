@@ -106,6 +106,8 @@ var invPacketTick : float = 0.0
 
 var lastLadderDir :int = 0
 
+#var playerSavedPosition :
+
 ######################################################################
 ########################### BASIC FUNCTIONS ###########################
 ######################################################################
@@ -1386,7 +1388,6 @@ func updateLightStatic():
 	var newPos = (currentChunk * 64) - Vector2(1024,1024) - Vector2(288,288)
 	GlobalRef.lightmap.pushUpdate(planetOn,newPos)
 
-
 ######################################################
 ####################### OTHER ########################
 ######################################################
@@ -1430,6 +1431,20 @@ func dieAndRespawn():
 	PlayerData.selectSlot(PlayerData.selectedSlot)
 	$CollisionShape2D.disabled = noClip
 
+#func respawnAtSavedPosition():
+	#print("pooooooo no spawn")
+	#if is_instance_valid(GlobalRef.playerSpawnPlanet):
+		#var spawn = GlobalRef.playerSavedPosition
+		#print("pooooooo "+ var_to_str(spawn))
+		#if spawn == null:
+			#respawn()
+		#else:
+			#position = str_to_var(spawn)
+	#else:
+		#respawn()
+	#airTime = 0.0 # cancel fall damage
+	#velocity = Vector2.ZERO # cancel vel
+
 func respawn():
 	
 	if is_instance_valid(GlobalRef.playerSpawnPlanet):
@@ -1457,7 +1472,7 @@ func respawn():
 	
 	airTime = 0.0 # cancel fall damage
 	velocity = Vector2.ZERO # cancel vel
-	
+
 func _unhandled_input(event):
 	
 	if event is InputEventMouseButton:
@@ -1469,7 +1484,6 @@ func _unhandled_input(event):
 		if event["button_index"] == 2:
 			if event["pressed"]:
 				$rightClicker.onRightClick()
-				
 
 func toggleNoClip():
 	noClip = !noClip

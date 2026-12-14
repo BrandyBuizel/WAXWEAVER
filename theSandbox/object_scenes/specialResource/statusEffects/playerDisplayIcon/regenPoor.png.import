@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b3bqdv2foqivu"
-path="res://.godot/imported/body0.png-fb47fa1d76c04450eaa80561baa7b7bf.ctex"
+uid="uid://cjd4psv6l6ki5"
+path="res://.godot/imported/regenPoor.png-6409694e3284cd31de491252a20e6fe0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://object_scenes/entity/enemy_scenes/cobble/body0.png"
-dest_files=["res://.godot/imported/body0.png-fb47fa1d76c04450eaa80561baa7b7bf.ctex"]
+source_file="res://object_scenes/specialResource/statusEffects/playerDisplayIcon/regenPoor.png"
+dest_files=["res://.godot/imported/regenPoor.png-6409694e3284cd31de491252a20e6fe0.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c0atq6hftyeu6"
-path="res://.godot/imported/body2.png-ebe6ff64313fab4d27565d4a437a7185.ctex"
+uid="uid://dtp6omfc8h4oh"
+path="res://.godot/imported/bigHungy.png-65dfae44306fd29b3e64b5e8f7337970.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://object_scenes/entity/enemy_scenes/cobble/body2.png"
-dest_files=["res://.godot/imported/body2.png-ebe6ff64313fab4d27565d4a437a7185.ctex"]
+source_file="res://object_scenes/specialResource/statusEffects/playerDisplayIcon/bigHungy.png"
+dest_files=["res://.godot/imported/bigHungy.png-65dfae44306fd29b3e64b5e8f7337970.ctex"]
 
 [params]
 

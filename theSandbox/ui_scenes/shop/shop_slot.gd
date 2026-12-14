@@ -63,13 +63,13 @@ func _on_purchase_pressed():
 			if !response:
 				if i == 0:
 					return
-				SoundManager.playSound("inventory/purchase",GlobalRef.player.global_position,0.3,0.1)
+				SoundManager.playSound("inventory/bigPurchase",GlobalRef.player.global_position,1,0.0)
 				AchievementData.unlockMedal("makePurchase")
 				return
 	
 	else:
 		if makePurchase():
-			SoundManager.playSound("inventory/purchase",GlobalRef.player.global_position,0.3,0.1)
+			SoundManager.playSound("inventory/purchase",GlobalRef.player.global_position,1,0.0)
 			AchievementData.unlockMedal("makePurchase")
 	
 func makePurchase() -> bool:

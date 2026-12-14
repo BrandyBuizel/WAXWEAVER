@@ -133,6 +133,7 @@ func generateNewSystem():
 		var pee = forestPlanet.DATAC.findSpawnPosition(BlockData.theChunker.returnLookup())
 		player.position = Vector2(pee) + forestPlanet.position
 		player.attachToPlanet(forestPlanet)
+		#player.respawnAtSavedPosition()
 		player.respawn()
 	
 		var children = cosmicBodyContainer.get_children()
@@ -140,7 +141,7 @@ func generateNewSystem():
 		GlobalRef.camera.map.map(self,children)
 		
 		await get_tree().create_timer(0.1).timeout
-		player.respawn()
+		player.respawnAtSavedPosition()
 		saveGameToFile()
 
 # the actual saving
@@ -164,6 +165,7 @@ func saveGameToFile():
 	gameData["chests"] = chestDictionary
 	gameData["playerInventory"] = var_to_bytes(PlayerData.inventory).hex_encode()
 	gameData["playerHealth"] = GlobalRef.player.healthComponent.health
+	#gameData["playerSavedPosition"] = GlobalRef.playerSavedPosition
 	gameData["playtime"] = GlobalRef.globalTick
 	gameData["worldname"] = Saving.worldName
 	gameData["worldType"] = Saving.worldType
@@ -194,6 +196,7 @@ func saveGameToFile():
 # loading files
 func loadSaveFromFile():
 	# check if multiplayer world first
+	
 	if Saving.loadedFile == "multiplayer":
 		multiplayerWorldLoad()
 		return
@@ -202,7 +205,6 @@ func loadSaveFromFile():
 	if gameData == null:
 		printerr( "Failed to load save, save file doesn't exist." )
 		return
-	
 	var planetDic :Array = gameData["planets"]
 	var chestDic :Array = gameData["chests"]
 	var id :int= 0
@@ -224,7 +226,9 @@ func loadSaveFromFile():
 	
 	# inventory
 	PlayerData.inventory = bytes_to_var(gameData["playerInventory"].hex_decode())
-	
+	#if gameData.has("playerSavedPosition"):
+		#GlobalRef.playerSavedPosition = str_to_var(gameData["playerSavedPosition"])
+		#print(GlobalRef.playerSavedPosition) 
 	# spawnpoint
 	if gameData.has("spawnpoint"):
 		GlobalRef.playerSpawnPlanet = planets[ gameData["spawnPlanet"] ] # gets planet id

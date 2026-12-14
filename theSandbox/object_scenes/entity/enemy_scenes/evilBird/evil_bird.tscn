@@ -181,6 +181,10 @@ knockbackResist = 0.8
 defense = 4
 loottable = SubResource("Resource_pleow")
 moneyToDrop = 10
+hurtSound = "bird/hurt"
+hurtPitch = 0.1
+deathSound = "bird/die"
+deathPitch = 0.1
 
 [node name="DeleteMeOutsideOfChunk" parent="." unique_id=1968244034 instance=ExtResource("3_nn12s")]
 

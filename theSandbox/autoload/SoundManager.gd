@@ -101,6 +101,8 @@ func _process(delta):
 				else:
 					playAmbient("ambient/spookywind",0.1)
 
+func playVariatedSound(file:String,globalPos:Vector2,soundCount:int=4,volumeLinear:float=1.0,pitchVariation:float=0.0):
+	playSound(file+str(randi()%soundCount),globalPos,volumeLinear,pitchVariation)
 
 func playSound(file:String,globalPos:Vector2,volumeLinear:float,pitchVariation:float=0.0,bus:String="SFX") -> void:
 	
@@ -219,4 +221,3 @@ func stopBossMusic():
 	
 	await tweenOut.finished
 	deleteMusicNode()
-	

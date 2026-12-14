@@ -6,7 +6,7 @@
 
 [sub_resource type="Gradient" id="Gradient_mnmed"]
 offsets = PackedFloat32Array(0, 0.2, 0.6, 1)
-colors = PackedColorArray(0.6862745, 0.6431373, 0.74509805, 0, 0.6850846, 0.6434657, 0.7468711, 1, 1, 0.95176953, 0.9575427, 1, 0.85705924, 0.5825975, 0.56509423, 1)
+colors = PackedColorArray(0.6862745, 0.6431373, 0.74509805, 0, 0.6850846, 0.6434657, 0.7468711, 1, 1, 0.95176953, 0.9575427, 1, 0.48271638, 0.69920284, 0.81003404, 1)
 metadata/_snap_enabled = true
 
 [resource]

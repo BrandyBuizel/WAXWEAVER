@@ -50,6 +50,8 @@ maxHealth = 32
 knockbackResist = 0.8
 loottable = SubResource("Resource_kh8ft")
 moneyToDrop = 30
+hurtSound = "flower/hurt"
+deathSound = "flower/die"
 
 [node name="swimmingDetector" parent="." unique_id=252867766 instance=ExtResource("4_6s8f7")]
 

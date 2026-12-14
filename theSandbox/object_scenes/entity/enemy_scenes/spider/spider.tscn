@@ -1,14 +1,14 @@
-[gd_scene load_steps=16 format=3 uid="uid://xt3vfsegvgjj"]
+[gd_scene format=3 uid="uid://xt3vfsegvgjj"]
 
-[ext_resource type="Script" path="res://object_scenes/entity/enemy_scenes/spider/spider.gd" id="1_rpbfy"]
+[ext_resource type="Script" uid="uid://biypp45l2ljdt" path="res://object_scenes/entity/enemy_scenes/spider/spider.gd" id="1_rpbfy"]
 [ext_resource type="Texture2D" uid="uid://b6xs2nif25drt" path="res://object_scenes/entity/enemy_scenes/spider/sprite.png" id="2_cn8la"]
 [ext_resource type="PackedScene" uid="uid://84sah16y8gwq" path="res://object_scenes/entity/components/delete_me_outside_of_chunk.tscn" id="3_f6yp8"]
-[ext_resource type="Script" path="res://object_scenes/entity/components/health_component.gd" id="3_gfi00"]
+[ext_resource type="Script" uid="uid://jwy2lovdhttc" path="res://object_scenes/entity/components/health_component.gd" id="3_gfi00"]
 [ext_resource type="PackedScene" uid="uid://c05kukkqfrg40" path="res://object_scenes/entity/components/hitbox.tscn" id="4_ei6ps"]
-[ext_resource type="Script" path="res://object_scenes/specialResource/lootTables/LootTable.gd" id="5_ba1cl"]
+[ext_resource type="Script" uid="uid://bsqkusqbdik1c" path="res://object_scenes/specialResource/lootTables/LootTable.gd" id="5_ba1cl"]
 [ext_resource type="PackedScene" uid="uid://8jw6pruiu3cf" path="res://object_scenes/entity/components/hurtbox.tscn" id="5_tyfpu"]
-[ext_resource type="Script" path="res://object_scenes/specialResource/lootTables/RollableItem.gd" id="6_nwrfc"]
-[ext_resource type="Script" path="res://object_scenes/specialResource/statusEffects/StatusInflictor.gd" id="9_nx6ue"]
+[ext_resource type="Script" uid="uid://le0x1mddfbgt" path="res://object_scenes/specialResource/lootTables/RollableItem.gd" id="6_nwrfc"]
+[ext_resource type="Script" uid="uid://b5p0tarxqtoru" path="res://object_scenes/specialResource/statusEffects/StatusInflictor.gd" id="9_nx6ue"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_arcvd"]
 radius = 3.8
@@ -16,15 +16,19 @@ radius = 3.8
 [sub_resource type="Resource" id="Resource_cleda"]
 script = ExtResource("6_nwrfc")
 id = 3004
-amountMin = 2
 amountMax = 3
 weight = 1000
+
+[sub_resource type="Resource" id="Resource_ee34h"]
+script = ExtResource("6_nwrfc")
+id = 3140
+weight = 10
+metadata/_custom_type_script = "uid://le0x1mddfbgt"
 
 [sub_resource type="Resource" id="Resource_igsjl"]
 script = ExtResource("5_ba1cl")
 rollType = 2
-rollCount = 1
-table = Array[ExtResource("6_nwrfc")]([SubResource("Resource_cleda")])
+table = Array[ExtResource("6_nwrfc")]([SubResource("Resource_cleda"), SubResource("Resource_ee34h")])
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_k1ben"]
 radius = 7.0
@@ -38,47 +42,61 @@ chance = 25
 [sub_resource type="CircleShape2D" id="CircleShape2D_bm3sh"]
 radius = 6.0
 
-[node name="spider" type="CharacterBody2D" node_paths=PackedStringArray("sprite", "healthComp")]
+[node name="spider" type="CharacterBody2D" unique_id=782623062 node_paths=PackedStringArray("sprite", "healthComp")]
 collision_layer = 128
 script = ExtResource("1_rpbfy")
 sprite = NodePath("Sprite")
 healthComp = NodePath("HealthComponent")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1687255843]
 shape = SubResource("CircleShape2D_arcvd")
 
-[node name="Sprite" type="Sprite2D" parent="."]
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1364289228]
 texture = ExtResource("2_cn8la")
 hframes = 4
+vframes = 5
+frame = 5
 
-[node name="wallcast" type="RayCast2D" parent="Sprite"]
+[node name="wallcast" type="RayCast2D" parent="Sprite" unique_id=2040106977]
 target_position = Vector2(7, 0)
 
-[node name="DeleteMeOutsideOfChunk" parent="." instance=ExtResource("3_f6yp8")]
+[node name="Sprite2D" type="Sprite2D" parent="Sprite" unique_id=280972801]
+visible = false
+modulate = Color(1, 1, 1, 0.39215687)
+z_index = 3
+texture_filter = 6
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("2_cn8la")
+hframes = 4
+vframes = 5
 
-[node name="HealthComponent" type="Node" parent="."]
+[node name="DeleteMeOutsideOfChunk" parent="." unique_id=1557264978 instance=ExtResource("3_f6yp8")]
+
+[node name="HealthComponent" type="Node" parent="." unique_id=1624661996]
 script = ExtResource("3_gfi00")
 maxHealth = 15
 defense = 4
 loottable = SubResource("Resource_igsjl")
 moneyToDrop = 8
+hurtSound = "spider/hurt"
+deathSound = "spider/die"
 
-[node name="Hitbox" parent="." node_paths=PackedStringArray("healthComponent", "colliderShape") instance=ExtResource("4_ei6ps")]
+[node name="Hitbox" parent="." unique_id=266382136 node_paths=PackedStringArray("healthComponent", "colliderShape") instance=ExtResource("4_ei6ps")]
 healthComponent = NodePath("../HealthComponent")
 enemyBox = null
 invincTime = null
 colliderShape = NodePath("CollisionShape2D")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=905782262]
 shape = SubResource("CircleShape2D_k1ben")
 
-[node name="Hurtbox" parent="." instance=ExtResource("5_tyfpu")]
+[node name="Hurtbox" parent="." unique_id=1505033170 instance=ExtResource("5_tyfpu")]
 damage = 16
 knockback = 0.2
 enemyName = "spider"
 statusInflictors = Array[ExtResource("9_nx6ue")]([SubResource("Resource_swkgj")])
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=2065489510]
 shape = SubResource("CircleShape2D_bm3sh")
 
 [connection signal="smacked" from="HealthComponent" to="." method="_on_health_component_smacked"]
