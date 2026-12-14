@@ -31,8 +31,10 @@ func _process(delta):
 		var depth = GlobalRef.currentPlanet.getSurfaceDistance(pos.x,pos.y)
 		
 		# 0.5 - 1.0
-		(depth - 20.5) / 100.0
-		var fireflyLOUDNESS = clamp(0.5, 0.0, 1)
+		var ff = (depth - 20.5) / 100.0
+		ff = clamp(ff, 0.0, 1)
+		
+		
 		if GlobalRef.isNight() && GlobalRef.isFireflyNight && GlobalRef.globalTick % 45 == 0: 
 			playAmbient("ambient/fireflies"+str(randi()%8+1),0.03)
 		
