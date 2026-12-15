@@ -4,6 +4,7 @@
 ## Table of Contents
 
 [latest windows release](https://drive.google.com/file/d/1N-ZBVvFCFcz_Hi7fTy25ulFhLlgA8k2S/view?usp=sharing)
+[latest macOs release](https://drive.google.com/file/d/1vN9Iq0OXHCDwcNmVtub-lACVYqqwdJR-/view?usp=sharing)
 
 * [How to Build](#how-to-build)
 * [Intro to Modding](MODDING.md)
