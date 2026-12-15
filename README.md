@@ -5,6 +5,8 @@
 
 ### [Latest Windows release](https://drive.google.com/file/d/1N-ZBVvFCFcz_Hi7fTy25ulFhLlgA8k2S/view?usp=sharing)
 
+### [Latest Linux release](https://drive.google.com/file/d/1TbEmu3O5sT7U2Q5BqFQIdGbnyO6ga4gq/view?usp=sharing)
+
 ### [Latest MacOs release](https://drive.google.com/file/d/1vN9Iq0OXHCDwcNmVtub-lACVYqqwdJR-/view?usp=sharing)
 
 * [How to Build](#how-to-build)
