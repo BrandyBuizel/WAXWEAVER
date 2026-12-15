@@ -3,7 +3,7 @@
 
 ## Table of Contents
 
-[latest windows release](https://drive.google.com/file/d/1_3bTzJPRI5pE24ka2XaCTtkoJCbv_913/view?usp=sharing)
+[latest windows release](https://drive.google.com/file/d/1N-ZBVvFCFcz_Hi7fTy25ulFhLlgA8k2S/view?usp=sharing)
 
 * [How to Build](#how-to-build)
 * [Intro to Modding](MODDING.md)
