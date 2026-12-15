@@ -6,9 +6,9 @@ class_name HealthComponent
 #@export_category("Main")
 @export var maxHealth :int= 100
 
-var maxHunger :int= 100
+#var maxHunger :int= 100
 
-var hunger :int= 0
+#var hunger :int= 0
 var health :int= 0
 # simple knockback multiplier
 @export var knockbackResist :float = 1.0
@@ -62,8 +62,8 @@ var idleTick:int=0
 
 func _ready():
 	health = maxHealth
-	if parent == Player:
-		hunger = maxHunger
+	#if parent == Player:
+		#hunger = maxHunger
 	
 	statusEffects = []
 
@@ -71,8 +71,8 @@ func heal(amount, hungerAmount):
 	
 	if isPlayer:
 		amount = Stats.getBonusHealing(amount)
-		hunger += hungerAmount
-		hunger = min(hunger,maxHunger)
+		#hunger += hungerAmount
+		#hunger = min(hunger,maxHunger)
 	
 	health += amount
 	health = min(health,maxHealth)
@@ -81,7 +81,7 @@ func heal(amount, hungerAmount):
 	
 	if isPlayer:
 		Indicators.damnPopup(amount,parent.global_position,"healPlayer")
-		Indicators.damnPopup(hungerAmount,parent.global_position,"hunger")
+		#Indicators.damnPopup(hungerAmount,parent.global_position,"hunger")
 	else:
 		Indicators.damnPopup(amount,parent.global_position,"heal")
 	

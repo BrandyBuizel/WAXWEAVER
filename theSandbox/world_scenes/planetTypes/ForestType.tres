@@ -227,6 +227,27 @@ amountMin = 4
 amountMax = 4
 weight = 40
 
+[sub_resource type="Resource" id="Resource_hcfi8"]
+script = ExtResource("1_5rukt")
+id = 3094
+amountMax = 15
+weight = 50
+metadata/_custom_type_script = "uid://le0x1mddfbgt"
+
+[sub_resource type="Resource" id="Resource_3pqlt"]
+script = ExtResource("1_5rukt")
+id = 3235
+amountMax = 15
+weight = 40
+metadata/_custom_type_script = "uid://le0x1mddfbgt"
+
+[sub_resource type="Resource" id="Resource_e2ulq"]
+script = ExtResource("1_5rukt")
+id = 3236
+amountMax = 15
+weight = 25
+metadata/_custom_type_script = "uid://le0x1mddfbgt"
+
 [sub_resource type="Resource" id="Resource_13oga"]
 script = ExtResource("2_jpcmu")
 id = "mummy"
@@ -340,6 +361,11 @@ weight = 560
 script = ExtResource("1_5rukt")
 id = 3219
 weight = 50
+
+[sub_resource type="Resource" id="Resource_tbo0u"]
+script = ExtResource("1_5rukt")
+id = 3234
+metadata/_custom_type_script = "uid://le0x1mddfbgt"
 
 [sub_resource type="Resource" id="Resource_b110y"]
 script = ExtResource("1_5rukt")
@@ -621,6 +647,12 @@ script = ExtResource("1_5rukt")
 id = 3197
 weight = 100
 
+[sub_resource type="Resource" id="Resource_le5cc"]
+script = ExtResource("1_5rukt")
+id = 3093
+weight = 10
+metadata/_custom_type_script = "uid://le0x1mddfbgt"
+
 [sub_resource type="Resource" id="Resource_tstxf"]
 script = ExtResource("2_jpcmu")
 id = "praffin"
@@ -737,10 +769,10 @@ weight = 100
 
 [resource]
 script = ExtResource("1_j2ok1")
-rareItems = Array[ExtResource("1_5rukt")]([SubResource("Resource_i0iyx"), SubResource("Resource_rn0xa"), SubResource("Resource_jt0yo"), SubResource("Resource_0iqcu"), SubResource("Resource_c71ju"), SubResource("Resource_1aa78"), SubResource("Resource_ritix"), SubResource("Resource_yjrof"), SubResource("Resource_85rl2"), SubResource("Resource_0oyo6"), SubResource("Resource_bnrpw"), SubResource("Resource_e6apj"), SubResource("Resource_4ruaf"), SubResource("Resource_x5tb5"), SubResource("Resource_cutux"), SubResource("Resource_x3g7q"), SubResource("Resource_uydqx"), SubResource("Resource_swpu7"), SubResource("Resource_h8ft7"), SubResource("Resource_dyjgs"), SubResource("Resource_6g66u"), SubResource("Resource_5qg4x")])
-commonItems = Array[ExtResource("1_5rukt")]([SubResource("Resource_wj633"), SubResource("Resource_xth5j"), SubResource("Resource_fa6ll"), SubResource("Resource_o6u4c"), SubResource("Resource_4bc7s"), SubResource("Resource_wnpcp"), SubResource("Resource_a63aw"), SubResource("Resource_ip3fi"), SubResource("Resource_eesvg"), SubResource("Resource_usrig"), SubResource("Resource_unpgf"), SubResource("Resource_asymn"), SubResource("Resource_rtkgy"), SubResource("Resource_fjti5"), SubResource("Resource_3orkn"), SubResource("Resource_uqukj"), SubResource("Resource_26ufk"), SubResource("Resource_h2pwd"), SubResource("Resource_w5sdp"), SubResource("Resource_j4dqu"), SubResource("Resource_mepk5"), SubResource("Resource_ugbl3"), SubResource("Resource_tjd8c"), SubResource("Resource_1r5sg"), SubResource("Resource_7k8kt"), SubResource("Resource_ax5nh"), SubResource("Resource_nvvrw"), SubResource("Resource_jb83j"), SubResource("Resource_66udc"), SubResource("Resource_sd7kh"), SubResource("Resource_nsv1f"), SubResource("Resource_34obr"), SubResource("Resource_5gehw"), SubResource("Resource_ojrjc"), SubResource("Resource_uetax"), SubResource("Resource_06f3x")])
+rareItems = Array[ExtResource("1_5rukt")]([SubResource("Resource_i0iyx"), SubResource("Resource_rn0xa"), SubResource("Resource_jt0yo"), SubResource("Resource_0iqcu"), SubResource("Resource_c71ju"), SubResource("Resource_1aa78"), SubResource("Resource_ritix"), SubResource("Resource_yjrof"), SubResource("Resource_85rl2"), SubResource("Resource_0oyo6"), SubResource("Resource_bnrpw"), SubResource("Resource_e6apj"), SubResource("Resource_4ruaf"), SubResource("Resource_x5tb5"), SubResource("Resource_cutux"), SubResource("Resource_x3g7q"), SubResource("Resource_uydqx"), SubResource("Resource_swpu7"), SubResource("Resource_h8ft7"), SubResource("Resource_dyjgs"), SubResource("Resource_6g66u"), SubResource("Resource_5qg4x"), SubResource("Resource_le5cc")])
+commonItems = Array[ExtResource("1_5rukt")]([SubResource("Resource_wj633"), SubResource("Resource_xth5j"), SubResource("Resource_fa6ll"), SubResource("Resource_o6u4c"), SubResource("Resource_4bc7s"), SubResource("Resource_wnpcp"), SubResource("Resource_a63aw"), SubResource("Resource_ip3fi"), SubResource("Resource_eesvg"), SubResource("Resource_usrig"), SubResource("Resource_unpgf"), SubResource("Resource_asymn"), SubResource("Resource_rtkgy"), SubResource("Resource_fjti5"), SubResource("Resource_3orkn"), SubResource("Resource_uqukj"), SubResource("Resource_26ufk"), SubResource("Resource_h2pwd"), SubResource("Resource_w5sdp"), SubResource("Resource_j4dqu"), SubResource("Resource_mepk5"), SubResource("Resource_ugbl3"), SubResource("Resource_tjd8c"), SubResource("Resource_1r5sg"), SubResource("Resource_7k8kt"), SubResource("Resource_ax5nh"), SubResource("Resource_nvvrw"), SubResource("Resource_jb83j"), SubResource("Resource_66udc"), SubResource("Resource_sd7kh"), SubResource("Resource_nsv1f"), SubResource("Resource_34obr"), SubResource("Resource_5gehw"), SubResource("Resource_ojrjc"), SubResource("Resource_uetax"), SubResource("Resource_06f3x"), SubResource("Resource_hcfi8"), SubResource("Resource_3pqlt"), SubResource("Resource_e2ulq")])
 funItems = Array[ExtResource("1_5rukt")]([SubResource("Resource_b110y"), SubResource("Resource_wncux"), SubResource("Resource_ipvf4"), SubResource("Resource_ak76h"), SubResource("Resource_fskh7"), SubResource("Resource_1pk33"), SubResource("Resource_wcsak"), SubResource("Resource_kmls0"), SubResource("Resource_nwwit"), SubResource("Resource_c23a0"), SubResource("Resource_teygi"), SubResource("Resource_udfw4"), SubResource("Resource_xbaiq"), SubResource("Resource_21me8"), SubResource("Resource_82rrh"), SubResource("Resource_t8s51"), SubResource("Resource_uhqd0"), SubResource("Resource_g3j4j"), SubResource("Resource_gxwe0"), SubResource("Resource_4scg4"), SubResource("Resource_lpikj"), SubResource("Resource_qqnai"), SubResource("Resource_v0mwr"), SubResource("Resource_y5t73"), SubResource("Resource_hhnne"), SubResource("Resource_npsph"), SubResource("Resource_38c5c")])
-fish = Array[ExtResource("1_5rukt")]([SubResource("Resource_5e5dr"), SubResource("Resource_y2h6p"), SubResource("Resource_o5prv"), SubResource("Resource_u24lq"), SubResource("Resource_3xk2w"), SubResource("Resource_hfe3i"), SubResource("Resource_s565u"), SubResource("Resource_2yyvm"), SubResource("Resource_ealgr"), SubResource("Resource_xe70s")])
+fish = Array[ExtResource("1_5rukt")]([SubResource("Resource_5e5dr"), SubResource("Resource_y2h6p"), SubResource("Resource_o5prv"), SubResource("Resource_u24lq"), SubResource("Resource_3xk2w"), SubResource("Resource_hfe3i"), SubResource("Resource_s565u"), SubResource("Resource_2yyvm"), SubResource("Resource_ealgr"), SubResource("Resource_xe70s"), SubResource("Resource_tbo0u")])
 surfaceDay = Array[ExtResource("2_jpcmu")]([SubResource("Resource_2krwu"), SubResource("Resource_c7q03"), SubResource("Resource_7kvi4")])
 surfaceNight = Array[ExtResource("2_jpcmu")]([SubResource("Resource_fcrlm"), SubResource("Resource_l3ot6"), SubResource("Resource_b27hs")])
 underground = Array[ExtResource("2_jpcmu")]([SubResource("Resource_sxmvn"), SubResource("Resource_juyfm"), SubResource("Resource_qb7kf"), SubResource("Resource_qmk12"), SubResource("Resource_qc22m")])

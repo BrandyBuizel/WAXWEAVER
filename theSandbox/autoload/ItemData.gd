@@ -554,5 +554,5 @@ func getItemTexture(id):
 func getItemMaxStack(id):
 	var d = getItem(id)
 	if !is_instance_valid(d):
-		return 99
+		return 999
 	return d.maxStackSize

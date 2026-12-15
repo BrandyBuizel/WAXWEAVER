@@ -8,4 +8,3 @@ script = ExtResource("1_3bfb0")
 blockID = 31
 itemName = "Iron Bar"
 texture = ExtResource("2_uutrt")
-maxStackSize = 99

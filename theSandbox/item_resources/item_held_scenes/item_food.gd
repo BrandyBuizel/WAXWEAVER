@@ -20,7 +20,7 @@ func onEquip():
 	
 	timeToEat = itemData.eatTime
 	amountToHeal = itemData.healingAmount
-	amountToReplenish = itemData.hungerAmount
+	#amountToReplenish = itemData.hungerAmount
 	$origin/CPUParticles2D.modulate = itemData.particleColor
 
 func onFirstUse():

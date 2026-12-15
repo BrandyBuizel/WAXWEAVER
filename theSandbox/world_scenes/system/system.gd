@@ -141,7 +141,7 @@ func generateNewSystem():
 		GlobalRef.camera.map.map(self,children)
 		
 		await get_tree().create_timer(0.1).timeout
-		player.respawnAtSavedPosition()
+		player.respawn()
 		saveGameToFile()
 
 # the actual saving

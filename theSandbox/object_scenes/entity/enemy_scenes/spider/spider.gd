@@ -25,21 +25,21 @@ func _ready():
 	$Sprite.modulate.r=0.3
 	$Sprite.modulate.g=0.3
 	$Sprite.modulate.b=0.3
-	if randi()%3==0: #RED
-		$Sprite/Sprite2D.visible=true
-		randC=randi()%3-1
-		randR=randf()
-		randR*=randC
-	if randi()%5==0: #GREEN
+	if randi()%3==0: #GREEN
 		$Sprite/Sprite2D.visible=true
 		randC=randi()%3-1
 		randG=randf()
 		randG*=randC
-	if randi()%7==0: #BLUE
+	if randi()%5==0: #BLUE
 		$Sprite/Sprite2D.visible=true
 		randC=randi()%3-1
 		randB=randf()
 		randB*=randC
+	if randi()%7==0: #RED
+		$Sprite/Sprite2D.visible=true
+		randC=randi()%3-1
+		randR=randf()
+		randR*=randC
 
 func _process(delta):
 	$Sprite/Sprite2D.frame=$Sprite.frame
@@ -68,6 +68,7 @@ func _process(delta):
 		var b:float= 0.5 -(sin(animationTick*0.5*(randB*0.5))*randB)-randB
 		$Sprite.modulate.b = b
 		$Sprite/Sprite2D.modulate.b = b
+
 func hunt(delta):
 	var vel = getVelocity()
 	

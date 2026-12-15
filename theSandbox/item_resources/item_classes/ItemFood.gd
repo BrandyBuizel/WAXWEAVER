@@ -5,7 +5,7 @@ class_name ItemFood
 
 @export var healingAmount :int = 1
 
-@export var hungerAmount :int = 0
+#@export var hungerAmount :int = 0
 
 ## in seconds
 @export var eatTime :float = 1.0

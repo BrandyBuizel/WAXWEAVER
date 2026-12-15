@@ -5,9 +5,9 @@ var maxHealth :int= 100  ## just for health bar shit u feel
 var currentHealth :int= 100
 signal updateHealth
 
-var maxHunger :int=100
-var currentHunger :int=100
-var hungerTick :int=0
+#var maxHunger :int=100
+#var currentHunger :int=100
+#var hungerTick :int=0
 
 ## INVENTORY ##
 # [ITEMID,COUNT]
@@ -57,10 +57,10 @@ func _process(delta):
 			emit_signal("selectedSlotChanged")
 
 func _physics_process(delta):
-	hungerTick+=1
-	if hungerTick%5==0 and currentHunger <= maxHunger and currentHunger > 1:
-		currentHunger -= 1
-		
+	#hungerTick+=1
+	#if hungerTick%5==0 and currentHunger <= maxHunger and currentHunger > 1:
+		#currentHunger -= 1
+	
 	
 	if !is_instance_valid(GlobalRef.player):
 		return
