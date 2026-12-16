@@ -6,18 +6,18 @@ extends Enemy
 @export var spr:Sprite2D
 
 var tick :float= 0
+var tickAnim:int= 0
 var animTick = 0
 
 var targetX :float= 0
 var targetY :float= -1
 
 func _ready():
-	spr.frame_coords.y = randi() % 6
+	spr.frame_coords.y = randi() % 12
 	spr.frame_coords.x = randi() % 2
 
 func _process(delta):
 	var vel = getVelocity()
-	
 	
 	if tick > 0.016:
 		targetX = (randi() % 3) - 1
@@ -40,6 +40,8 @@ func _process(delta):
 	move_and_slide()
 	
 	tick += delta
+	tickAnim += 1
+	offsetAnimation(tickAnim)
 	
 	animTick += delta
 	if animTick > 0.5:
@@ -52,3 +54,7 @@ func _process(delta):
 	
 	if getWater() > 0.5:
 		HC.damage(1)
+
+func offsetAnimation(tickAnim):
+	$Spr.offset.x = sin(tick*3)*3
+	$Spr.offset.y = cos(tick*3)*3

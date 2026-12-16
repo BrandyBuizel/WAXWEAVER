@@ -1,12 +1,10 @@
-[gd_resource type="Resource" script_class="StatusEffect" load_steps=3 format=3 uid="uid://ddyg5wd2ixsc5"]
+[gd_resource type="Resource" script_class="StatusEffect" format=3 uid="uid://ddyg5wd2ixsc5"]
 
 [ext_resource type="Texture2D" uid="uid://c27w05md1iwre" path="res://object_scenes/specialResource/statusEffects/playerDisplayIcon/dizzy.png" id="1_1icvb"]
-[ext_resource type="Script" path="res://object_scenes/specialResource/statusEffects/StatusEffect.gd" id="1_w6idi"]
+[ext_resource type="Script" uid="uid://dkvqfc18dsvl8" path="res://object_scenes/specialResource/statusEffects/StatusEffect.gd" id="1_w6idi"]
 
 [resource]
 script = ExtResource("1_w6idi")
 displayName = "Dizzy"
 icon = ExtResource("1_1icvb")
-description = "you can't teleport !"
-dyeColor = Color(1, 1, 1, 1)
-incompatibleEffects = Array[String]([])
+description = "you cannot teleport !"

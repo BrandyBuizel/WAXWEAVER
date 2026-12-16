@@ -1,15 +1,35 @@
-[gd_resource type="Resource" script_class="ItemMirror" load_steps=3 format=3 uid="uid://co08vo8upub8l"]
+[gd_resource type="Resource" script_class="ItemMirror" format=3 uid="uid://co08vo8upub8l"]
 
-[ext_resource type="Script" path="res://item_resources/item_classes/ItemMirror.gd" id="1_psuht"]
-[ext_resource type="Texture2D" uid="uid://bwrt50hwvoptu" path="res://items/tools/special/magicMirror.png" id="2_wfcoa"]
+[ext_resource type="Script" uid="uid://de8nm0m4332cm" path="res://item_resources/item_classes/ItemMirror.gd" id="1_psuht"]
+[ext_resource type="Texture2D" uid="uid://dt0gxf38bommk" path="res://items/tools/special/locket0.png" id="2_mkd63"]
+[ext_resource type="Texture2D" uid="uid://dg62l7hb1qp4h" path="res://items/tools/special/locket1.png" id="3_6puxe"]
+[ext_resource type="Texture2D" uid="uid://bo20spmre737t" path="res://items/tools/special/locket2.png" id="4_4n32a"]
+[ext_resource type="Texture2D" uid="uid://cpt0ad3hnbmuq" path="res://items/tools/special/locket3.png" id="5_x25gh"]
+[ext_resource type="Texture2D" uid="uid://d0r6nnt2kxnw" path="res://items/tools/special/locket4.png" id="6_5aupe"]
+[ext_resource type="Texture2D" uid="uid://da2438yyr3wcs" path="res://items/tools/special/locket5.png" id="7_cmq8q"]
+
+[sub_resource type="AnimatedTexture" id="AnimatedTexture_j3pel"]
+frames = 6
+speed_scale = 11.0
+frame_0/texture = ExtResource("2_mkd63")
+frame_0/duration = 30.0
+frame_1/texture = ExtResource("3_6puxe")
+frame_1/duration = 1.0
+frame_2/texture = ExtResource("4_4n32a")
+frame_2/duration = 1.0
+frame_3/texture = ExtResource("5_x25gh")
+frame_3/duration = 1.0
+frame_4/texture = ExtResource("6_5aupe")
+frame_4/duration = 1.0
+frame_5/texture = ExtResource("7_cmq8q")
+frame_5/duration = 1.0
 
 [resource]
 script = ExtResource("1_psuht")
 itemName = "Familiar Locket"
-subtext = ""
 desc = "teleports you to spawn
 \"reminds you of home\""
-texture = ExtResource("2_wfcoa")
+texture = SubResource("AnimatedTexture_j3pel")
 maxStackSize = 1
 clickToUse = true
 infiniteReach = true

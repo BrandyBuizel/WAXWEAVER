@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://ublwiisl8un6"]
+
+[ext_resource type="Script" uid="uid://b4g81qy333ovv" path="res://item_resources/Item.gd" id="1_okxjy"]
+[ext_resource type="Texture2D" uid="uid://c4kcwxd5j3t1s" path="res://items/food/wheatItem.png" id="2_0boha"]
+
+[resource]
+script = ExtResource("1_okxjy")
+itemName = "Wheat"
+texture = ExtResource("2_0boha")
+maxStackSize = 99

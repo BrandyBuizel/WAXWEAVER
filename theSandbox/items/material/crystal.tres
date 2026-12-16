@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://dgdyw8m3jn1x4"]
+
+[ext_resource type="Script" uid="uid://b4g81qy333ovv" path="res://item_resources/Item.gd" id="1_0uc4d"]
+[ext_resource type="Texture2D" uid="uid://bhc2yx43ssv6d" path="res://items/material/crystalitem.png" id="2_ivuhd"]
+
+[resource]
+script = ExtResource("1_0uc4d")
+itemName = "Crystal"
+desc = "Emits barely noticeable glow"
+texture = ExtResource("2_ivuhd")

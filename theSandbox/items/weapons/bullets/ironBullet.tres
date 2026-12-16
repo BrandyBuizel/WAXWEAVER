@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemBullet" format=3 uid="uid://coue4jky1qgfs"]
+
+[ext_resource type="Script" uid="uid://ht7wjcbwl17n" path="res://item_resources/item_classes/ItemBullet.gd" id="1_mnmed"]
+[ext_resource type="Script" uid="uid://b5p0tarxqtoru" path="res://object_scenes/specialResource/statusEffects/StatusInflictor.gd" id="2_colv5"]
+[ext_resource type="Texture2D" uid="uid://bxlrh8uxxhtjd" path="res://items/weapons/bullets/ironBullet.png" id="3_mnmed"]
+
+[sub_resource type="Gradient" id="Gradient_mnmed"]
+offsets = PackedFloat32Array(0, 0.2, 0.6, 1)
+colors = PackedColorArray(0.6862745, 0.6431373, 0.74509805, 0, 0.6850846, 0.6434657, 0.7468711, 1, 1, 0.95176953, 0.9575427, 1, 0.48271638, 0.69920284, 0.81003404, 1)
+metadata/_snap_enabled = true
+
+[resource]
+script = ExtResource("1_mnmed")
+damage = 6
+bulletGradient = SubResource("Gradient_mnmed")
+itemName = "Iron Bullet"
+desc = "damage: 6"
+texture = ExtResource("3_mnmed")

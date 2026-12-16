@@ -1,19 +1,14 @@
-[gd_resource type="Resource" script_class="ItemMultitile" load_steps=3 format=3 uid="uid://qw3juplsv66l"]
+[gd_resource type="Resource" script_class="ItemMultitile" format=3 uid="uid://qw3juplsv66l"]
 
-[ext_resource type="Script" path="res://item_resources/item_classes/ItemMultitile.gd" id="1_f335s"]
+[ext_resource type="Script" uid="uid://l2heffbrllnm" path="res://item_resources/item_classes/ItemMultitile.gd" id="1_f335s"]
 [ext_resource type="Texture2D" uid="uid://c7n1eld4gx02o" path="res://items/blocks/furniture/itemFrame/itemFrameItem.png" id="2_crvov"]
 
 [resource]
 script = ExtResource("1_f335s")
 blockID = 162
 size = Vector2i(2, 2)
-grounded = false
 needsWalls = true
 itemName = "Item Frame"
-subtext = ""
 desc = "Interact with an item
 to place it inside."
 texture = ExtResource("2_crvov")
-maxStackSize = 99
-clickToUse = false
-infiniteReach = false

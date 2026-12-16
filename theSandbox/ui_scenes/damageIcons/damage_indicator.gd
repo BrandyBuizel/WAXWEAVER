@@ -31,6 +31,10 @@ func _ready():
 		"critEnemy" :
 			flashSpeed = 1.0
 			z_index += 1
+		#"hunger" :
+			#z_index += 1
+			#modulate = Color.DARK_ORANGE
+			
 	
 	await get_tree().create_timer(1).timeout
 	queue_free()

@@ -25,9 +25,11 @@ var globalTick : int = 0
 
 var playerSide = 0 # 0 : facing left, 1 : facing right
 
+
 var chatIsOpen = false
 var playerCanUseItem = true
 
+#var playerSavedPosition
 var playerSpawn = null
 var playerSpawnPlanet = null
 var savedHealth = 100
@@ -51,6 +53,7 @@ var playerHasInteractedWithChest :bool= false
 
 var playerHC :HealthComponent
 
+
 var claimedPraffinBossPrize :bool = false
 var claimedWormBossPrize :bool = false
 var claimedFinalBossPrize :bool = false
@@ -65,7 +68,7 @@ var commandLineAvailable :bool = false
 
 var steamInitialized:bool=false
 
-var isFireflyNight:bool=false
+var isFireflyNight:bool=true
 
 func _ready():
 	pass
@@ -95,6 +98,9 @@ func clearEverything():
 	claimedFinalBossPrize = false
 
 func _process(delta):
+	#if globalTick%20==0 and player!=null:
+		#playerSavedPosition = GlobalRef.player.position
+		#print("saved location"+str(playerSavedPosition))
 	
 	moonPhase = (GlobalRef.dayCount % 10) + 1
 	

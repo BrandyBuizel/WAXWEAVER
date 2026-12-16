@@ -1,15 +1,10 @@
-[gd_resource type="Resource" script_class="ItemBlock" load_steps=3 format=3 uid="uid://btok3sud7tc0t"]
+[gd_resource type="Resource" script_class="ItemBlock" format=3 uid="uid://btok3sud7tc0t"]
 
-[ext_resource type="Script" path="res://item_resources/item_classes/ItemBlock.gd" id="1_515lj"]
+[ext_resource type="Script" uid="uid://dmkmw2v0hhw6i" path="res://item_resources/item_classes/ItemBlock.gd" id="1_515lj"]
 [ext_resource type="Texture2D" uid="uid://ci4x4ae5jqv6m" path="res://items/blocks/building/blackstoneBrick.png" id="2_7jant"]
 
 [resource]
 script = ExtResource("1_515lj")
 blockID = 141
 itemName = "Blackstone"
-subtext = ""
-desc = ""
 texture = ExtResource("2_7jant")
-maxStackSize = 99
-clickToUse = false
-infiniteReach = false

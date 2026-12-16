@@ -2,6 +2,7 @@ extends Area2D
 class_name Hurtbox
 
 @export var enemyBox :bool = true
+@export var canIgnoreIFrames :bool = false
 @export var damage :int = 1
 @export var knockback : float = 1.0
 

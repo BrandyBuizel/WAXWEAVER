@@ -1,24 +1,35 @@
-[gd_scene load_steps=3 format=3 uid="uid://b3m1qlmu31fx4"]
+[gd_scene format=3 uid="uid://b3m1qlmu31fx4"]
 
-[ext_resource type="Script" path="res://object_scenes/particles/bubblewand/bubblepop.gd" id="1_87pm5"]
+[ext_resource type="Script" uid="uid://ciby1hcekxprn" path="res://object_scenes/particles/bubblewand/bubblepop.gd" id="1_87pm5"]
 
 [sub_resource type="Curve" id="Curve_g65bg"]
-max_value = 2.0
-_data = [Vector2(0, 2), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
-point_count = 2
+_limits = [0.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.070539415, 2), 0.0, 0.0, 0, 0, Vector2(0.47302905, 0.55652165), -3.3852854, -3.3852854, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
 
-[node name="bubblepop" type="CPUParticles2D"]
+[sub_resource type="Gradient" id="Gradient_51bpa"]
+offsets = PackedFloat32Array(0, 0.25, 0.5, 0.75, 1)
+colors = PackedColorArray(0.8235294, 0.6392157, 0.9098039, 0.7058824, 0.8039216, 0.8352941, 0.91764706, 0.7058824, 0.91764706, 0.8039216, 0.9019608, 0.7058824, 0.91764706, 0.9411765, 0.8509804, 0.9372549, 0.9647059, 0.99215686, 1, 1)
+metadata/_snap_enabled = true
+metadata/_snap_count = 4
+
+[node name="bubblepop" type="CPUParticles2D" unique_id=1064293049]
 emitting = false
+lifetime = 1.1
 one_shot = true
 preprocess = 0.05
+speed_scale = 3.0
 explosiveness = 1.0
 spread = 180.0
-gravity = Vector2(0, 0)
+gravity = Vector2(0, 10)
 initial_velocity_min = 38.25
 initial_velocity_max = 38.25
 damping_min = 100.0
 damping_max = 100.0
+angle_min = -360.0
+angle_max = 360.0
 scale_amount_curve = SubResource("Curve_g65bg")
+color_initial_ramp = SubResource("Gradient_51bpa")
 script = ExtResource("1_87pm5")
 
 [connection signal="finished" from="." to="." method="_on_finished"]

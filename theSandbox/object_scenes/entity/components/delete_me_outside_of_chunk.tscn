@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3 uid="uid://84sah16y8gwq"]
+[gd_scene format=3 uid="uid://84sah16y8gwq"]
 
-[ext_resource type="Script" path="res://object_scenes/entity/components/AmIAllowedToExist.gd" id="1_y25tc"]
+[ext_resource type="Script" uid="uid://bxfgtlsum6n2c" path="res://object_scenes/entity/components/AmIAllowedToExist.gd" id="1_y25tc"]
 
-[node name="DeleteMeOutsideOfChunk" type="Node"]
+[node name="DeleteMeOutsideOfChunk" type="Node" unique_id=1257754242]
 script = ExtResource("1_y25tc")

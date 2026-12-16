@@ -1,14 +1,10 @@
-[gd_resource type="Resource" script_class="StatusEffectPassiveHealing" load_steps=3 format=3 uid="uid://om5fndk6xsp4"]
+[gd_resource type="Resource" script_class="StatusEffectPassiveHealing" format=3 uid="uid://om5fndk6xsp4"]
 
-[ext_resource type="Texture2D" uid="uid://c8pdg5ojxk2ve" path="res://object_scenes/specialResource/statusEffects/playerDisplayIcon/regen.png" id="1_52qa4"]
-[ext_resource type="Script" path="res://object_scenes/specialResource/statusEffects/StatusEffectPassiveHealing.gd" id="2_sadem"]
+[ext_resource type="Texture2D" uid="uid://byd72c04olscs" path="res://object_scenes/specialResource/statusEffects/playerDisplayIcon/regenMid.png" id="1_p8yse"]
+[ext_resource type="Script" uid="uid://7gurm47s57we" path="res://object_scenes/specialResource/statusEffects/StatusEffectPassiveHealing.gd" id="2_sadem"]
 
 [resource]
 script = ExtResource("2_sadem")
-rateInSeconds = 1.0
-amount = 1
 displayName = "Regeneration"
-icon = ExtResource("1_52qa4")
-description = "1 health per second"
-dyeColor = Color(1, 1, 1, 1)
-incompatibleEffects = Array[String]([])
+icon = ExtResource("1_p8yse")
+description = "medium health regeneration!"

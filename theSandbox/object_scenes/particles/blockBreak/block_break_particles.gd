@@ -42,7 +42,7 @@ func _ready():
 		var tex = ImageTexture.create_from_image(croppedImg)
 			
 		texture = tex
-	
+	$".".rotation = GlobalRef.camera.rotation
 	one_shot = true
 	emitting = true
 

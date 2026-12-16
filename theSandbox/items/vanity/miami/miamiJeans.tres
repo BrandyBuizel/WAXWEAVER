@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemArmorLegs" format=3 uid="uid://cpa6dmrbopfjj"]
+
+[ext_resource type="Texture2D" uid="uid://ctmmx50qwmrmr" path="res://items/vanity/miami/miamiJeans.png" id="1_m8tkl"]
+[ext_resource type="Script" uid="uid://diku3trhok1sp" path="res://item_resources/item_classes/ItemArmorLegs.gd" id="2_3t8iy"]
+[ext_resource type="Texture2D" uid="uid://jcylxl6efs3p" path="res://items/vanity/miami/miamiJeansItem.png" id="3_m8tkl"]
+
+[resource]
+script = ExtResource("2_3t8iy")
+armorTexture = ExtResource("1_m8tkl")
+itemName = "Miami Jeans"
+texture = ExtResource("3_m8tkl")
+maxStackSize = 1
+metadata/_custom_type_script = "uid://diku3trhok1sp"

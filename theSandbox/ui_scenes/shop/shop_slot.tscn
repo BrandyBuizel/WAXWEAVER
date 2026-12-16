@@ -1,6 +1,6 @@
-[gd_scene load_steps=8 format=3 uid="uid://doctvq0wxktvg"]
+[gd_scene format=3 uid="uid://doctvq0wxktvg"]
 
-[ext_resource type="Script" path="res://ui_scenes/shop/shop_slot.gd" id="1_p7alp"]
+[ext_resource type="Script" uid="uid://ckjbv46inhukc" path="res://ui_scenes/shop/shop_slot.gd" id="1_p7alp"]
 [ext_resource type="Texture2D" uid="uid://bodffw8kjtfe2" path="res://ui_scenes/shop/soldOut.png" id="2_fa33f"]
 [ext_resource type="Texture2D" uid="uid://dsx26qk658wlo" path="res://items/food/bread.png" id="2_qtxcn"]
 [ext_resource type="Texture2D" uid="uid://cfpnwrfbjmq36" path="res://ui_scenes/playerHUD/crafting/craftingIcon.png" id="2_uj81g"]
@@ -13,27 +13,27 @@ font_size = 8
 outline_size = 4
 outline_color = Color(0, 0, 0, 1)
 
-[node name="ShopSlot" type="ColorRect"]
+[node name="ShopSlot" type="ColorRect" unique_id=391850811]
 custom_minimum_size = Vector2(24, 24)
 offset_right = 24.0
 offset_bottom = 24.0
 color = Color(1, 1, 1, 0)
 script = ExtResource("1_p7alp")
 
-[node name="bg" type="Sprite2D" parent="."]
+[node name="bg" type="Sprite2D" parent="." unique_id=629517328]
 position = Vector2(12, 12)
 texture = ExtResource("2_uj81g")
 
-[node name="itemSprite" type="Sprite2D" parent="."]
+[node name="itemSprite" type="Sprite2D" parent="." unique_id=1089714505]
 position = Vector2(12, 12)
 texture = ExtResource("2_qtxcn")
 
-[node name="soldOutSprite" type="Sprite2D" parent="."]
+[node name="soldOutSprite" type="Sprite2D" parent="." unique_id=747380045]
 visible = false
 position = Vector2(12, 12)
 texture = ExtResource("2_fa33f")
 
-[node name="price" type="Label" parent="."]
+[node name="price" type="Label" parent="." unique_id=2119785417]
 layout_mode = 0
 offset_left = -5.0
 offset_top = 17.0
@@ -43,7 +43,7 @@ text = "$123"
 label_settings = SubResource("LabelSettings_d8r6e")
 horizontal_alignment = 2
 
-[node name="purchase" type="Button" parent="."]
+[node name="purchase" type="Button" parent="." unique_id=1290854680]
 modulate = Color(1, 1, 1, 0)
 layout_mode = 0
 offset_left = 2.0
@@ -53,7 +53,7 @@ offset_bottom = 22.0
 mouse_filter = 1
 flat = true
 
-[node name="Sale" type="Sprite2D" parent="."]
+[node name="Sale" type="Sprite2D" parent="." unique_id=2060101265]
 visible = false
 position = Vector2(12, 12)
 texture = ExtResource("6_rayae")

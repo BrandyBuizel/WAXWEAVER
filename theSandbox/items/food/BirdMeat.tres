@@ -1,8 +1,8 @@
-[gd_resource type="Resource" script_class="ItemFood" load_steps=5 format=3 uid="uid://b05cdu4dh6bg1"]
+[gd_resource type="Resource" script_class="ItemFood" format=3 uid="uid://b05cdu4dh6bg1"]
 
-[ext_resource type="Script" path="res://item_resources/item_classes/ItemFood.gd" id="1_oat03"]
+[ext_resource type="Script" uid="uid://bipi0b3aogk21" path="res://item_resources/item_classes/ItemFood.gd" id="1_oat03"]
 [ext_resource type="Texture2D" uid="uid://dlexgb4yfmn38" path="res://items/food/birdMeat.png" id="2_iiy3s"]
-[ext_resource type="Script" path="res://object_scenes/specialResource/statusEffects/StatusInflictor.gd" id="2_yar2i"]
+[ext_resource type="Script" uid="uid://b5p0tarxqtoru" path="res://object_scenes/specialResource/statusEffects/StatusInflictor.gd" id="2_yar2i"]
 
 [sub_resource type="Resource" id="Resource_hnu38"]
 script = ExtResource("2_yar2i")
@@ -13,14 +13,11 @@ chance = 95
 [resource]
 script = ExtResource("1_oat03")
 healingAmount = 5
-eatTime = 1.0
 particleColor = Color(0.913725, 0.713726, 0.0862745, 1)
 statusInflictors = Array[ExtResource("2_yar2i")]([SubResource("Resource_hnu38")])
 itemName = "Raw Egg"
-subtext = ""
 desc = "Tastes okay.
 Reduces defense. "
 texture = ExtResource("2_iiy3s")
 maxStackSize = 6
-clickToUse = false
 infiniteReach = true

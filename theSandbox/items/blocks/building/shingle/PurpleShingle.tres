@@ -1,6 +1,6 @@
-[gd_resource type="Resource" script_class="ItemTypeBlock" load_steps=3 format=3 uid="uid://wst1naidb4cq"]
+[gd_resource type="Resource" script_class="ItemTypeBlock" format=3 uid="uid://wst1naidb4cq"]
 
-[ext_resource type="Script" path="res://item_resources/item_classes/ItemTypeBlock.gd" id="1_0653t"]
+[ext_resource type="Script" uid="uid://bjpmmjm6q1wfa" path="res://item_resources/item_classes/ItemTypeBlock.gd" id="1_0653t"]
 [ext_resource type="Texture2D" uid="uid://dhj4rlk7cuoc6" path="res://items/blocks/building/shingle/purpleShingle.png" id="2_q36wc"]
 
 [resource]
@@ -8,9 +8,4 @@ script = ExtResource("1_0653t")
 blockID = 142
 multiTileId = 4
 itemName = "Purple Shingle"
-subtext = ""
-desc = ""
 texture = ExtResource("2_q36wc")
-maxStackSize = 99
-clickToUse = false
-infiniteReach = false

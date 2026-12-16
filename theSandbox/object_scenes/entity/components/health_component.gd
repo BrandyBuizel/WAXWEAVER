@@ -3,11 +3,12 @@ class_name HealthComponent
 
 ## COOL EXPORTS ##
 #self explanitory
+#@export_category("Main")
 @export var maxHealth :int= 100
 
-@export var maxHunger :int= 100
+#var maxHunger :int= 100
 
-var hunger :int= 0
+#var hunger :int= 0
 var health :int= 0
 # simple knockback multiplier
 @export var knockbackResist :float = 1.0
@@ -23,7 +24,7 @@ var health :int= 0
 @export var isPlayer :bool = false
 @export var deleteOnDeath :bool = true
 
-@export var attackVolume :float = 0.8
+@export var attackVolume :float = 0.5
 
 signal healthChanged
 signal smacked
@@ -40,22 +41,38 @@ var god :bool= false # prevents damage and knockback if true
 
 var alreadyDead :bool = false
 
+@export_category("Sounds")
+var idleTick:int=0
+@export var idleSound:String= "null" ##Sound location relative to "enemy" folder. Example location: "praffin/idle" 
+@export var idleSoundCount:int= 4 ##Number of idle sounds (0 - x)
+@export var idleVolume:float= 1.0
+@export var idlePitch:float= 0.2
+@export var idleChance:int= 20 ##Chance to play idle sound. Bigger number = smaller chance
+@export var idleRate:int= 100
+
+@export var hurtSound:String= "null" 
+@export var hurtSoundCount:int= 4
+@export var hurtVolume:float= 1.0
+@export var hurtPitch:float= 0.2
+
+@export var deathSound:String= "null"
+@export var deathSoundCount:int= 1
+@export var deathVolume:float= 1.0
+@export var deathPitch:float= 0.2
+
 func _ready():
 	health = maxHealth
-	
-	if parent == Player:
-		hunger = maxHunger
+	#if parent == Player:
+		#hunger = maxHunger
 	
 	statusEffects = []
 
-func heal(amount):
+func heal(amount, hungerAmount):
 	
 	if isPlayer:
 		amount = Stats.getBonusHealing(amount)
-		
-		hunger += amount*1.5
-		
-		hunger = min(hunger,maxHunger)
+		#hunger += hungerAmount
+		#hunger = min(hunger,maxHunger)
 	
 	health += amount
 	health = min(health,maxHealth)
@@ -64,13 +81,15 @@ func heal(amount):
 	
 	if isPlayer:
 		Indicators.damnPopup(amount,parent.global_position,"healPlayer")
+		#Indicators.damnPopup(hungerAmount,parent.global_position,"hunger")
 	else:
 		Indicators.damnPopup(amount,parent.global_position,"heal")
 	
 	emit_signal("healthChanged")
 
 func damage(amount,area:Hurtbox=null,hitCrit:bool=false,source:String="idk",type:int=0):
-	
+	if hurtSound!="null":
+		SoundManager.playVariatedSound("enemy/"+hurtSound,parent.global_position,hurtSoundCount,hurtVolume,hurtPitch)
 	if isPlayer:
 		if parent.dead:
 			return
@@ -176,10 +195,10 @@ func dealKnockback(amount:float,dir:Vector2,mult:float):
 			"position":parent.position,"velocity":parent.velocity})
 	
 func die(source:String="idk"):
-	
 	if deleteOnDeath:
 		SoundManager.playSound("enemy/killSquish",parent.global_position,0.5, 0.1 )
-	
+		if deathSound!="null":
+			SoundManager.playVariatedSound("enemy/"+deathSound,parent.global_position,deathSoundCount,deathVolume,deathPitch)
 	emit_signal("died")
 	
 	if isPlayer:
@@ -283,7 +302,10 @@ func clearAllStatus():
 		effect.time = -10.0
 
 func _process(delta):
-
+	if idleSound!="null":
+		idleTick+=1
+		if idleTick%idleRate==0 and randi()%idleChance==0:
+			SoundManager.playVariatedSound("enemy/"+idleSound,parent.global_position,idleSoundCount,idleVolume,idlePitch)
 	var names = []
 	for effect in statusEffects:
 		if effect.time <= 0.0 and is_instance_valid(effect):
@@ -297,7 +319,7 @@ func _process(delta):
 				if checkIfHasEffect(i):
 					effect.time = -10.0
 					continue
-	
+
 func checkIfHasEffect(effect:String):
 	for i in statusEffects:
 		if is_instance_valid(i):

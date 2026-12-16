@@ -1,15 +1,10 @@
-[gd_resource type="Resource" script_class="ItemBlock" load_steps=3 format=3 uid="uid://d1lbge8jwtdqk"]
+[gd_resource type="Resource" script_class="ItemBlock" format=3 uid="uid://d1lbge8jwtdqk"]
 
-[ext_resource type="Script" path="res://item_resources/item_classes/ItemBlock.gd" id="1_faxqn"]
+[ext_resource type="Script" uid="uid://dmkmw2v0hhw6i" path="res://item_resources/item_classes/ItemBlock.gd" id="1_faxqn"]
 [ext_resource type="Texture2D" uid="uid://bi338nq7tgngt" path="res://items/blocks/foliage/leavespineplaceable.png" id="2_earga"]
 
 [resource]
 script = ExtResource("1_faxqn")
 blockID = 165
 itemName = "Pine Leaves"
-subtext = ""
-desc = ""
 texture = ExtResource("2_earga")
-maxStackSize = 99
-clickToUse = false
-infiniteReach = false

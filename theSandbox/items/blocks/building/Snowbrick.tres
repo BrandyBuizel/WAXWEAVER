@@ -1,15 +1,10 @@
-[gd_resource type="Resource" script_class="ItemBlock" load_steps=3 format=3 uid="uid://baccuj733ed06"]
+[gd_resource type="Resource" script_class="ItemBlock" format=3 uid="uid://baccuj733ed06"]
 
-[ext_resource type="Script" path="res://item_resources/item_classes/ItemBlock.gd" id="1_k2hhw"]
+[ext_resource type="Script" uid="uid://dmkmw2v0hhw6i" path="res://item_resources/item_classes/ItemBlock.gd" id="1_k2hhw"]
 [ext_resource type="Texture2D" uid="uid://caju0er3ud55o" path="res://items/blocks/building/snowbrick.png" id="2_o450i"]
 
 [resource]
 script = ExtResource("1_k2hhw")
 blockID = 109
 itemName = "Snow Brick"
-subtext = ""
-desc = ""
 texture = ExtResource("2_o450i")
-maxStackSize = 99
-clickToUse = false
-infiniteReach = false

@@ -7,6 +7,7 @@ var timeTick :float= 0.0
 var timeToEat :float= 1.0
 
 var amountToHeal :int = 1
+var amountToReplenish :int = 0
 
 var soundTick :float= 0.0
 
@@ -19,6 +20,7 @@ func onEquip():
 	
 	timeToEat = itemData.eatTime
 	amountToHeal = itemData.healingAmount
+	#amountToReplenish = itemData.hungerAmount
 	$origin/CPUParticles2D.modulate = itemData.particleColor
 
 func onFirstUse():
@@ -42,7 +44,7 @@ func onUsing(delta):
 	if timeTick >= timeToEat:
 		timeTick = 0.0
 		onFirstUse()
-		GlobalRef.player.healthComponent.heal(amountToHeal)
+		GlobalRef.player.healthComponent.heal(amountToHeal, amountToReplenish)
 		
 		for effect in itemData.statusInflictors:
 			var chance :int= (randi() % 100) + 1

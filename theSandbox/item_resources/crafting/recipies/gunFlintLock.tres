@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="CraftingRecipe" format=3 uid="uid://ceqol7xsk0r52"]
+
+[ext_resource type="Script" uid="uid://bck0b4ekg0ttv" path="res://item_resources/crafting/CraftingIngredient.gd" id="1_8hnt2"]
+[ext_resource type="Script" uid="uid://dysud8qtkgqvl" path="res://item_resources/crafting/CraftingRecipe.gd" id="2_0av6g"]
+
+[sub_resource type="Resource" id="Resource_sdogw"]
+script = ExtResource("1_8hnt2")
+ingredient = 3003
+amount = 10
+metadata/_custom_type_script = "uid://bck0b4ekg0ttv"
+
+[sub_resource type="Resource" id="Resource_ae762"]
+script = ExtResource("1_8hnt2")
+ingredient = 31
+amount = 15
+metadata/_custom_type_script = "uid://bck0b4ekg0ttv"
+
+[sub_resource type="Resource" id="Resource_u17p4"]
+script = ExtResource("1_8hnt2")
+ingredient = 13
+amount = 5
+metadata/_custom_type_script = "uid://bck0b4ekg0ttv"
+
+[resource]
+script = ExtResource("2_0av6g")
+itemToCraft = 3093
+ingredients = Array[ExtResource("1_8hnt2")]([SubResource("Resource_sdogw"), SubResource("Resource_ae762"), SubResource("Resource_u17p4")])
+station = 94
+recipieType = 3
+metadata/_custom_type_script = "uid://dysud8qtkgqvl"

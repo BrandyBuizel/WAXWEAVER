@@ -1,12 +1,10 @@
-[gd_resource type="Resource" script_class="StatusEffect" load_steps=3 format=3 uid="uid://b07c031libug1"]
+[gd_resource type="Resource" script_class="StatusEffect" format=3 uid="uid://b07c031libug1"]
 
 [ext_resource type="Texture2D" uid="uid://dvml35pcqhwoo" path="res://object_scenes/specialResource/statusEffects/playerDisplayIcon/tough.png" id="1_00p12"]
-[ext_resource type="Script" path="res://object_scenes/specialResource/statusEffects/StatusEffect.gd" id="1_wjrmy"]
+[ext_resource type="Script" uid="uid://dkvqfc18dsvl8" path="res://object_scenes/specialResource/statusEffects/StatusEffect.gd" id="1_wjrmy"]
 
 [resource]
 script = ExtResource("1_wjrmy")
 displayName = "Tough"
 icon = ExtResource("1_00p12")
-description = "+5 defense!"
-dyeColor = Color(1, 1, 1, 1)
-incompatibleEffects = Array[String]([])
+description = "increased defense!"

@@ -22,6 +22,8 @@
 [ext_resource type="Script" uid="uid://42rb4upxe76p" path="res://ui_scenes/playerHUD/banner/hb.gd" id="15_odhhx"]
 [ext_resource type="Texture2D" uid="uid://bx5lqwndcg5cl" path="res://ui_scenes/creativeMenu/toggleCreative.png" id="15_yyi2s"]
 [ext_resource type="Texture2D" uid="uid://csibj827o7h0h" path="res://ui_scenes/mainMenu/saveSlot/rect.png" id="16_d7dbx"]
+[ext_resource type="Texture2D" uid="uid://djtwi0611pral" path="res://ui_scenes/playerHUD/hungerBar/bar under.png" id="19_pscnw"]
+[ext_resource type="Texture2D" uid="uid://cu6c7iqcg2v20" path="res://ui_scenes/playerHUD/hungerBar/bar.png" id="20_tygv0"]
 [ext_resource type="PackedScene" uid="uid://b1mdxx5hdn5h0" path="res://ui_scenes/shop/shop.tscn" id="21_cffew"]
 [ext_resource type="PackedScene" uid="uid://ksl0y6max404" path="res://ui_scenes/creativeMenu/creative_menu.tscn" id="23_a1nnx"]
 
@@ -549,13 +551,24 @@ horizontal_alignment = 2
 
 [node name="manabar" type="TextureProgressBar" parent="HealthBar" unique_id=253713450]
 offset_left = -99.0
-offset_top = 13.0
+offset_top = 10.0
 offset_right = 1.0
-offset_bottom = 15.0
+offset_bottom = 12.0
 value = 24.0
 fill_mode = 1
 texture_under = ExtResource("14_gob8w")
 texture_progress = ExtResource("15_h0jug")
+
+[node name="hungerbar" type="TextureProgressBar" parent="HealthBar" unique_id=399847697]
+visible = false
+offset_left = -99.0
+offset_top = 10.0
+offset_right = 1.0
+offset_bottom = 12.0
+value = 24.0
+fill_mode = 1
+texture_under = ExtResource("19_pscnw")
+texture_progress = ExtResource("20_tygv0")
 
 [node name="Cheat" type="Node2D" parent="." unique_id=1402436921]
 visible = false
@@ -804,6 +817,7 @@ label_settings = SubResource("LabelSettings_bk67w")
 horizontal_alignment = 2
 
 [node name="time" type="Label" parent="." unique_id=63132906]
+visible = false
 offset_left = 3.0
 offset_top = 281.0
 offset_right = 134.0

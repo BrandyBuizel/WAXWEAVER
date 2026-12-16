@@ -1,12 +1,9 @@
-[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://dmsrmqb4y3mjo"]
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://dmsrmqb4y3mjo"]
 
-[ext_resource type="Script" path="res://item_resources/Item.gd" id="1_mkh8e"]
+[ext_resource type="Script" uid="uid://b4g81qy333ovv" path="res://item_resources/Item.gd" id="1_mkh8e"]
 [ext_resource type="Texture2D" uid="uid://mf6pwpiprm5c" path="res://items/material/string.png" id="2_l6ncy"]
 
 [resource]
 script = ExtResource("1_mkh8e")
 itemName = "String"
-subtext = ""
 texture = ExtResource("2_l6ncy")
-maxStackSize = 99
-clickToUse = false

@@ -11,7 +11,7 @@ var shopItems :Array= []
 
 var mutliplayerInventories :Dictionary= {} # steamID : [ [-1,-1], [-1,-1], ... ]
 var multiplayerHealths :Dictionary= {}
-
+#var multiplayerHungers :Dictionary= {}
 func _ready():
 	pass
 

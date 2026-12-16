@@ -12,7 +12,9 @@ var wanderDir = 1
 var animTick = 0
 var floatamount = 25.0
 
+
 func _ready():
+	sprite.texture = load("res://object_scenes/entity/enemy_scenes/flower/sprite"+str(randi()%4)+".png")
 	HC.connect("smacked",smack)
 	wanderDir = ((randi() % 2) * 2) - 1
 
@@ -36,10 +38,12 @@ func idle(delta):
 	
 	if getPlayerDistance() < 16:
 		state = 1
+		SoundManager.playVariatedSound("enemy/flower/flee",global_position,4,1,0.2)
 
 func smack():
+	if state==0:
+		SoundManager.playVariatedSound("enemy/flower/flee",global_position,4,1,0.2)
 	state = 1
-	
 func stunned(delta):
 	var vel = getVelocity()
 	vel.y += 1000 * delta
@@ -94,6 +98,7 @@ func flee(delta):
 	animation(wanderDir,delta)
 
 func animation(dir,delta):
+	
 	
 	if dir != 0:
 		sprite.flip_h = dir == -1

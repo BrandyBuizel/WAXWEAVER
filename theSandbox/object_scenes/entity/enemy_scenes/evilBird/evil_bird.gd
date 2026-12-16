@@ -60,7 +60,7 @@ func chase(delta):
 
 	if (playerHidden==5):
 		$axis/AnimatedSprite2D.play("chillin"+str(randomTexture))
-		$axis.rotation = global_rotation
+		$axis.rotation = GlobalRef.camera.rotation
 		playerSpotted=false
 		playerHidden=0
 		
@@ -102,7 +102,7 @@ func waitForPlayer(delta):
 		if searchTicks > 10:
 			playerSpotted = true
 			if playerHidden == -1:
-				SoundManager.playSound("enemy/birdcrow",global_position,0.6, 0.1)
+				SoundManager.playSound("enemy/bird/crow",global_position,0.6, 0.1)
 			$axis/AnimatedSprite2D.play("fly"+str(randomTexture))
 	
 	if getSurface() < 0.0 and !GlobalRef.isNight():
@@ -112,6 +112,6 @@ func waitForPlayer(delta):
 func _on_health_component_smacked():
 	if !playerSpotted:
 		if playerHidden == -1:
-			SoundManager.playSound("enemy/birdcrow",global_position,0.6, 0.1)
+			SoundManager.playSound("enemy/bird/crow",global_position,0.6, 0.1)
 		playerSpotted = true
 		$axis/AnimatedSprite2D.play("fly"+str(randomTexture))

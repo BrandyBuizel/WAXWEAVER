@@ -1,371 +1,216 @@
-[gd_resource type="Resource" script_class="ItemGift" load_steps=57 format=3 uid="uid://bq43p67gn1t4o"]
+[gd_resource type="Resource" script_class="ItemGift" format=3 uid="uid://bq43p67gn1t4o"]
 
-[ext_resource type="Script" path="res://item_resources/item_classes/ItemGift.gd" id="1_8dgjr"]
-[ext_resource type="Script" path="res://object_scenes/specialResource/lootTables/LootTable.gd" id="1_buwi6"]
-[ext_resource type="Script" path="res://object_scenes/specialResource/lootTables/RollableItem.gd" id="2_lw6vd"]
+[ext_resource type="Script" uid="uid://dmtfgm75lpl3b" path="res://item_resources/item_classes/ItemGift.gd" id="1_8dgjr"]
+[ext_resource type="Script" uid="uid://bsqkusqbdik1c" path="res://object_scenes/specialResource/lootTables/LootTable.gd" id="1_buwi6"]
+[ext_resource type="Script" uid="uid://le0x1mddfbgt" path="res://object_scenes/specialResource/lootTables/RollableItem.gd" id="2_lw6vd"]
 [ext_resource type="Texture2D" uid="uid://bep8dhcsna3cs" path="res://items/gifts/present.png" id="4_vioaf"]
 
 [sub_resource type="Resource" id="Resource_iopna"]
 script = ExtResource("2_lw6vd")
 id = 3079
-amountMin = 1
-amountMax = 1
-weight = 1
 
 [sub_resource type="Resource" id="Resource_v6rhu"]
 script = ExtResource("2_lw6vd")
 id = 3080
-amountMin = 1
-amountMax = 1
-weight = 1
 
 [sub_resource type="Resource" id="Resource_tb13f"]
 script = ExtResource("2_lw6vd")
 id = 3081
-amountMin = 1
-amountMax = 1
-weight = 1
 
 [sub_resource type="Resource" id="Resource_aw7sl"]
 script = ExtResource("2_lw6vd")
 id = 3082
-amountMin = 1
-amountMax = 1
-weight = 1
 
 [sub_resource type="Resource" id="Resource_5uymu"]
 script = ExtResource("2_lw6vd")
 id = 3083
-amountMin = 1
-amountMax = 1
-weight = 1
 
 [sub_resource type="Resource" id="Resource_rb758"]
 script = ExtResource("2_lw6vd")
 id = 3084
-amountMin = 1
-amountMax = 1
-weight = 1
 
 [sub_resource type="Resource" id="Resource_lpb4g"]
 script = ExtResource("2_lw6vd")
 id = 3088
-amountMin = 1
-amountMax = 1
-weight = 1
 
 [sub_resource type="Resource" id="Resource_7g0xm"]
 script = ExtResource("2_lw6vd")
 id = 3089
-amountMin = 1
-amountMax = 1
-weight = 1
 
 [sub_resource type="Resource" id="Resource_uavdh"]
 script = ExtResource("2_lw6vd")
 id = 3090
-amountMin = 1
-amountMax = 1
-weight = 1
 
 [sub_resource type="Resource" id="Resource_rhrqx"]
 script = ExtResource("2_lw6vd")
 id = 3010
-amountMin = 1
-amountMax = 1
-weight = 1
 
 [sub_resource type="Resource" id="Resource_l2kqx"]
 script = ExtResource("2_lw6vd")
 id = 3022
-amountMin = 1
-amountMax = 1
-weight = 1
 
 [sub_resource type="Resource" id="Resource_38ldp"]
 script = ExtResource("2_lw6vd")
 id = 3096
-amountMin = 1
-amountMax = 1
-weight = 1
 
 [sub_resource type="Resource" id="Resource_yqmh1"]
 script = ExtResource("2_lw6vd")
 id = 3097
-amountMin = 1
-amountMax = 1
-weight = 1
 
 [sub_resource type="Resource" id="Resource_t4x35"]
 script = ExtResource("2_lw6vd")
 id = 3098
-amountMin = 1
-amountMax = 1
-weight = 1
 
 [sub_resource type="Resource" id="Resource_1esq7"]
 script = ExtResource("2_lw6vd")
 id = 3099
-amountMin = 1
-amountMax = 1
-weight = 1
 
 [sub_resource type="Resource" id="Resource_q3x4g"]
 script = ExtResource("2_lw6vd")
 id = 3100
-amountMin = 1
-amountMax = 1
-weight = 1
 
 [sub_resource type="Resource" id="Resource_yjjrg"]
 script = ExtResource("2_lw6vd")
 id = 3101
-amountMin = 1
-amountMax = 1
-weight = 1
 
 [sub_resource type="Resource" id="Resource_6rt7t"]
 script = ExtResource("2_lw6vd")
 id = 3102
-amountMin = 1
-amountMax = 1
-weight = 1
 
 [sub_resource type="Resource" id="Resource_drq1a"]
 script = ExtResource("2_lw6vd")
 id = 3103
-amountMin = 1
-amountMax = 1
-weight = 1
 
 [sub_resource type="Resource" id="Resource_7ns2q"]
 script = ExtResource("2_lw6vd")
 id = 3104
-amountMin = 1
-amountMax = 1
-weight = 1
 
 [sub_resource type="Resource" id="Resource_sfhmp"]
 script = ExtResource("2_lw6vd")
 id = 3105
-amountMin = 1
-amountMax = 1
-weight = 1
 
 [sub_resource type="Resource" id="Resource_uy562"]
 script = ExtResource("2_lw6vd")
 id = 3106
-amountMin = 1
-amountMax = 1
-weight = 1
 
 [sub_resource type="Resource" id="Resource_1id2v"]
 script = ExtResource("2_lw6vd")
 id = 3107
-amountMin = 1
-amountMax = 1
-weight = 1
 
 [sub_resource type="Resource" id="Resource_sgom0"]
 script = ExtResource("2_lw6vd")
 id = 3108
-amountMin = 1
-amountMax = 1
-weight = 1
 
 [sub_resource type="Resource" id="Resource_c5jtk"]
 script = ExtResource("2_lw6vd")
 id = 3109
-amountMin = 1
-amountMax = 1
-weight = 1
 
 [sub_resource type="Resource" id="Resource_vlkdt"]
 script = ExtResource("2_lw6vd")
 id = 3110
-amountMin = 1
-amountMax = 1
-weight = 1
 
 [sub_resource type="Resource" id="Resource_cp8l2"]
 script = ExtResource("2_lw6vd")
 id = 3111
-amountMin = 1
-amountMax = 1
-weight = 1
 
 [sub_resource type="Resource" id="Resource_2qegk"]
 script = ExtResource("2_lw6vd")
 id = 3112
-amountMin = 1
-amountMax = 1
-weight = 1
 
 [sub_resource type="Resource" id="Resource_jbarp"]
 script = ExtResource("2_lw6vd")
 id = 3113
-amountMin = 1
-amountMax = 1
-weight = 1
 
 [sub_resource type="Resource" id="Resource_22n5s"]
 script = ExtResource("2_lw6vd")
 id = 3114
-amountMin = 1
-amountMax = 1
-weight = 1
 
 [sub_resource type="Resource" id="Resource_2tohj"]
 script = ExtResource("2_lw6vd")
 id = 3115
-amountMin = 1
-amountMax = 1
-weight = 1
 
 [sub_resource type="Resource" id="Resource_c8bn5"]
 script = ExtResource("2_lw6vd")
 id = 3116
-amountMin = 1
-amountMax = 1
-weight = 1
 
 [sub_resource type="Resource" id="Resource_jkw4a"]
 script = ExtResource("2_lw6vd")
 id = 3117
-amountMin = 1
-amountMax = 1
-weight = 1
 
 [sub_resource type="Resource" id="Resource_7xwih"]
 script = ExtResource("2_lw6vd")
 id = 3118
-amountMin = 1
-amountMax = 1
-weight = 1
 
 [sub_resource type="Resource" id="Resource_bywxd"]
 script = ExtResource("2_lw6vd")
 id = 3119
-amountMin = 1
-amountMax = 1
-weight = 1
 
 [sub_resource type="Resource" id="Resource_t3dx3"]
 script = ExtResource("2_lw6vd")
 id = 3120
-amountMin = 1
-amountMax = 1
-weight = 1
 
 [sub_resource type="Resource" id="Resource_4upif"]
 script = ExtResource("2_lw6vd")
 id = 3121
-amountMin = 1
-amountMax = 1
-weight = 1
 
 [sub_resource type="Resource" id="Resource_5aj25"]
 script = ExtResource("2_lw6vd")
 id = 3122
-amountMin = 1
-amountMax = 1
-weight = 1
 
 [sub_resource type="Resource" id="Resource_1b5db"]
 script = ExtResource("2_lw6vd")
 id = 3123
-amountMin = 1
-amountMax = 1
-weight = 1
 
 [sub_resource type="Resource" id="Resource_i2uva"]
 script = ExtResource("2_lw6vd")
 id = 3201
-amountMin = 1
-amountMax = 1
-weight = 1
 
 [sub_resource type="Resource" id="Resource_twffw"]
 script = ExtResource("2_lw6vd")
 id = 3202
-amountMin = 1
-amountMax = 1
-weight = 1
 
 [sub_resource type="Resource" id="Resource_4xn44"]
 script = ExtResource("2_lw6vd")
 id = 3203
-amountMin = 1
-amountMax = 1
-weight = 1
 
 [sub_resource type="Resource" id="Resource_aq32a"]
 script = ExtResource("2_lw6vd")
 id = 3204
-amountMin = 1
-amountMax = 1
-weight = 1
 
 [sub_resource type="Resource" id="Resource_c2bmd"]
 script = ExtResource("2_lw6vd")
 id = 3205
-amountMin = 1
-amountMax = 1
-weight = 1
 
 [sub_resource type="Resource" id="Resource_j5b7i"]
 script = ExtResource("2_lw6vd")
 id = 3206
-amountMin = 1
-amountMax = 1
-weight = 1
 
 [sub_resource type="Resource" id="Resource_lqnf5"]
 script = ExtResource("2_lw6vd")
 id = 3207
-amountMin = 1
-amountMax = 1
-weight = 1
 
 [sub_resource type="Resource" id="Resource_t7bpu"]
 script = ExtResource("2_lw6vd")
 id = 3208
-amountMin = 1
-amountMax = 1
-weight = 1
 
 [sub_resource type="Resource" id="Resource_grt6m"]
 script = ExtResource("2_lw6vd")
 id = 3209
-amountMin = 1
-amountMax = 1
-weight = 1
 
 [sub_resource type="Resource" id="Resource_xhied"]
 script = ExtResource("2_lw6vd")
 id = 3210
-amountMin = 1
-amountMax = 1
-weight = 1
 
 [sub_resource type="Resource" id="Resource_unude"]
 script = ExtResource("2_lw6vd")
 id = 3211
-amountMin = 1
-amountMax = 1
-weight = 1
 
 [sub_resource type="Resource" id="Resource_rvxin"]
 script = ExtResource("2_lw6vd")
 id = 3212
-amountMin = 1
-amountMax = 1
-weight = 1
 
 [sub_resource type="Resource" id="Resource_sq6vm"]
 script = ExtResource("1_buwi6")
-rollType = 0
-rollCount = 1
 table = Array[ExtResource("2_lw6vd")]([SubResource("Resource_iopna"), SubResource("Resource_v6rhu"), SubResource("Resource_tb13f"), SubResource("Resource_aw7sl"), SubResource("Resource_5uymu"), SubResource("Resource_rb758"), SubResource("Resource_lpb4g"), SubResource("Resource_7g0xm"), SubResource("Resource_uavdh"), SubResource("Resource_rhrqx"), SubResource("Resource_l2kqx"), SubResource("Resource_38ldp"), SubResource("Resource_yqmh1"), SubResource("Resource_t4x35"), SubResource("Resource_1esq7"), SubResource("Resource_q3x4g"), SubResource("Resource_yjjrg"), SubResource("Resource_6rt7t"), SubResource("Resource_drq1a"), SubResource("Resource_7ns2q"), SubResource("Resource_sfhmp"), SubResource("Resource_uy562"), SubResource("Resource_1id2v"), SubResource("Resource_sgom0"), SubResource("Resource_c5jtk"), SubResource("Resource_vlkdt"), SubResource("Resource_cp8l2"), SubResource("Resource_2qegk"), SubResource("Resource_jbarp"), SubResource("Resource_22n5s"), SubResource("Resource_2tohj"), SubResource("Resource_c8bn5"), SubResource("Resource_jkw4a"), SubResource("Resource_7xwih"), SubResource("Resource_bywxd"), SubResource("Resource_t3dx3"), SubResource("Resource_4upif"), SubResource("Resource_5aj25"), SubResource("Resource_1b5db"), SubResource("Resource_i2uva"), SubResource("Resource_twffw"), SubResource("Resource_4xn44"), SubResource("Resource_aq32a"), SubResource("Resource_c2bmd"), SubResource("Resource_j5b7i"), SubResource("Resource_lqnf5"), SubResource("Resource_t7bpu"), SubResource("Resource_grt6m"), SubResource("Resource_xhied"), SubResource("Resource_unude"), SubResource("Resource_rvxin")])
 
 [resource]
@@ -373,7 +218,6 @@ script = ExtResource("1_8dgjr")
 loottable = SubResource("Resource_sq6vm")
 unlockAchievement = true
 itemName = "Present"
-subtext = ""
 desc = "Contains vanity items"
 texture = ExtResource("4_vioaf")
 maxStackSize = 99

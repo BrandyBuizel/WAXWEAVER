@@ -1,6 +1,6 @@
-[gd_resource type="Resource" script_class="ItemMultitile" load_steps=3 format=3 uid="uid://u0jtwg45v3ec"]
+[gd_resource type="Resource" script_class="ItemMultitile" format=3 uid="uid://u0jtwg45v3ec"]
 
-[ext_resource type="Script" path="res://item_resources/item_classes/ItemMultitile.gd" id="1_ardpf"]
+[ext_resource type="Script" uid="uid://l2heffbrllnm" path="res://item_resources/item_classes/ItemMultitile.gd" id="1_ardpf"]
 [ext_resource type="Texture2D" uid="uid://c6dn0a85pp7tb" path="res://items/blocks/furniture/stations/trinketStationItem.png" id="2_6icjt"]
 
 [resource]
@@ -8,12 +8,7 @@ script = ExtResource("1_ardpf")
 blockID = 129
 size = Vector2i(2, 2)
 grounded = true
-needsWalls = false
 itemName = "Research Station"
-subtext = ""
 desc = "Used to craft more powerful
 trinkets by combining them."
 texture = ExtResource("2_6icjt")
-maxStackSize = 99
-clickToUse = false
-infiniteReach = false

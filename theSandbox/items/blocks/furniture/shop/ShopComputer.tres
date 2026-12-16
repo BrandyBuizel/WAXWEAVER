@@ -1,15 +1,11 @@
-[gd_resource type="Resource" script_class="ItemBlock" load_steps=3 format=3 uid="uid://d005rtv576nye"]
+[gd_resource type="Resource" script_class="ItemBlock" format=3 uid="uid://d005rtv576nye"]
 
-[ext_resource type="Script" path="res://item_resources/item_classes/ItemBlock.gd" id="1_a3203"]
+[ext_resource type="Script" uid="uid://dmkmw2v0hhw6i" path="res://item_resources/item_classes/ItemBlock.gd" id="1_a3203"]
 [ext_resource type="Texture2D" uid="uid://co6f7nsflu5bn" path="res://items/blocks/furniture/shop/computer.png" id="2_dkukh"]
 
 [resource]
 script = ExtResource("1_a3203")
 blockID = 139
 itemName = "Shop Computer"
-subtext = ""
 desc = "Use this to purchase items"
 texture = ExtResource("2_dkukh")
-maxStackSize = 99
-clickToUse = false
-infiniteReach = false

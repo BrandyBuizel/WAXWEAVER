@@ -25,6 +25,9 @@ var renameWorldContainer:String = "save1"
 
 var worldTypeSet :int = 0
 
+var randMusDel:int= 500+randi_range(200,700)
+
+
 @onready var mouseIcon = get_node_or_null("MouseIcon")
 
 func _ready():
@@ -58,8 +61,13 @@ func _process(delta):
 	if mouseIcon != null and mouseIcon.visible:
 		mouseIcon.position = get_local_mouse_position()
 	waitUntilMusic += 1
-	if waitUntilMusic == 1200:
-		$Music.play()
+	if waitUntilMusic == randMusDel:
+		if randi()%2==0:
+			$Music0.play()
+		else:
+			$Music1.play()
+
+		
 	if Input.is_action_pressed("pause"):
 		holdToClearSave += 1
 		if holdToClearSave > 600:

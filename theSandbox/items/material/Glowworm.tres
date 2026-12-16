@@ -1,14 +1,9 @@
-[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://cmw1aeigrulo6"]
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://cmw1aeigrulo6"]
 
-[ext_resource type="Script" path="res://item_resources/Item.gd" id="1_evsi2"]
+[ext_resource type="Script" uid="uid://b4g81qy333ovv" path="res://item_resources/Item.gd" id="1_evsi2"]
 [ext_resource type="Texture2D" uid="uid://ckpr2qt1l1s8m" path="res://items/material/glowworm.png" id="2_tepg0"]
 
 [resource]
 script = ExtResource("1_evsi2")
 itemName = "Luminous Sack"
-subtext = ""
-desc = ""
 texture = ExtResource("2_tepg0")
-maxStackSize = 99
-clickToUse = false
-infiniteReach = false

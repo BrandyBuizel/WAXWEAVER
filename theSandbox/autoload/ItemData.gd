@@ -13,14 +13,14 @@ var data = {
 	14:load("res://items/blocks/natural/SandItem.tres"),
 	15:load("res://items/torches/TorchItem.tres"),
 	16:load("res://items/blocks/furniture/stations/Furnace.tres"),
-	17:load("res://items/blocks/foliage/crops/WheatSeed.tres"),
+	17:load("res://items/food/WheatSeed.tres"),
 	18:load("res://items/blocks/ores/CopperOre.tres"),
 	20:load("res://items/blocks/furniture/stations/WorkBench.tres"),
 	21:load("res://items/blocks/building/GlassItem.tres"),
 	-21:load("res://items/walls/GlassWallItem.tres"),
 	24:load("res://items/blocks/ores/GoldOre.tres"),
 	25:load("res://items/blocks/furniture/other/Ladder.tres"),
-	26:load("res://items/blocks/foliage/flowers/LilyItem.tres"),
+	26:load("res://items/material/flowers/LilyItem.tres"),
 	27:load("res://items/blocks/ores/IronOre.tres"),
 	28:load("res://items/blocks/natural/GravelItem.tres"),
 	
@@ -32,7 +32,7 @@ var data = {
 	-32:load("res://items/walls/StoneBrickWall.tres"),
 	
 	35:load("res://items/blocks/natural/SoilItem.tres"),
-	37:load("res://items/blocks/foliage/crops/Potato.tres"),
+	37:load("res://items/food/Potato.tres"),
 	
 	# paintings batch 1
 	39:load("res://items/paintings/StagPlump.tres"),
@@ -72,12 +72,12 @@ var data = {
 	
 	73:load("res://items/blocks/furniture/lights/JarFirefly.tres"),
 	74:load("res://items/blocks/natural/MossItem.tres"),
-	76:load("res://items/blocks/foliage/moss/OrbItem.tres"),
+	76:load("res://items/material/flowers/OrbItem.tres"),
 	78:load("res://items/blocks/furniture/stations/MagicInfuser.tres"),
 	79:load("res://items/blocks/furniture/other/LadderPack.tres"),
 	80:load("res://items/blocks/natural/CalciteItem.tres"),
-	81:load("res://items/blocks/foliage/rockFoliage/crystal.tres"),
-	83:load("res://items/blocks/foliage/crops/WheatItem.tres"),
+	81:load("res://items/material/crystal.tres"),
+	83:load("res://items/food/WheatItem.tres"),
 	84:load("res://items/blocks/natural/SandstoneItem.tres"),
 	-84:load("res://items/walls/SandstoneWall.tres"),
 	85:load("res://items/blocks/natural/SnowItem.tres"),
@@ -135,7 +135,7 @@ var data = {
 	-144:load("res://items/walls/wallpaper/GreenWallpaper.tres"),
 	-145:load("res://items/walls/wallpaper/YellowWallpaper.tres"),
 	-146:load("res://items/walls/wallpaper/GrandmaWallpaper.tres"),
-	148:load("res://items/blocks/foliage/crops/LettuceSeed.tres"),
+	148:load("res://items/food/LettuceSeed.tres"),
 	149:load("res://items/blocks/building/CactusBrick.tres"),
 	-149:load("res://items/walls/CactusBrickWall.tres"),
 	150:load("res://items/blocks/building/SunflowerBrick.tres"),
@@ -387,7 +387,7 @@ var data = {
 	3187:load("res://items/weapons/splashPotion/BurnSplash.tres"),
 	3188:load("res://items/weapons/splashPotion/FragileSplash.tres"),
 	
-	3189:load("res://items/blocks/foliage/crops/LettuceItem.tres"),
+	3189:load("res://items/food/LettuceItem.tres"),
 	3190:load("res://items/food/PotatoBread.tres"),
 	3191:load("res://items/food/FishSandwich.tres"),
 	
@@ -438,6 +438,21 @@ var data = {
 	
 	3229:load("res://items/trinket/mobility/feather/shinyFeather.tres"),
 	3230:load("res://items/trinket/curses/curseBlood.tres"),
+	
+	3231:load("res://items/vanity/miami/chickenMask.tres"),
+	3232:load("res://items/vanity/miami/miamiJacket.tres"),
+	3233:load("res://items/vanity/miami/miamiJeans.tres"),
+	
+	3234:load("res://items/weapons/guns/shotgun.tres"),
+	3235:load("res://items/weapons/bullets/goldBullet.tres"),
+	3236:load("res://items/weapons/bullets/ironBullet.tres"),
+	3237:load("res://items/weapons/guns/minigun.tres"),
+	
+	
+	
+	
+	
+	
 	
 	# chairs 6000 - 6049
 	6000:load("res://items/blocks/furniture/chairs/WoodenChair.tres"),
@@ -539,5 +554,5 @@ func getItemTexture(id):
 func getItemMaxStack(id):
 	var d = getItem(id)
 	if !is_instance_valid(d):
-		return 99
+		return 999
 	return d.maxStackSize

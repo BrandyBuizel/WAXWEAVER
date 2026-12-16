@@ -1,6 +1,6 @@
-[gd_resource type="Resource" script_class="ItemPlant" load_steps=3 format=3 uid="uid://pftr3rwj4wun"]
+[gd_resource type="Resource" script_class="ItemPlant" format=3 uid="uid://pftr3rwj4wun"]
 
-[ext_resource type="Script" path="res://item_resources/item_classes/ItemPlant.gd" id="1_vwtgt"]
+[ext_resource type="Script" uid="uid://ddojetcxds1yk" path="res://item_resources/item_classes/ItemPlant.gd" id="1_vwtgt"]
 [ext_resource type="Texture2D" uid="uid://dqtm85smed1i4" path="res://items/blocks/foliage/trees/pineTree/pineSapling.png" id="2_34loc"]
 
 [resource]
@@ -9,9 +9,4 @@ blockToPlace = 110
 acceptableBlocks = Array[int]([3, 4, 85, 74])
 descCanPlaceOn = "dirt, grass, snow, moss"
 itemName = "Pine Sapling"
-subtext = ""
-desc = ""
 texture = ExtResource("2_34loc")
-maxStackSize = 99
-clickToUse = false
-infiniteReach = false

@@ -11,5 +11,5 @@ func onFrame(delta):
 	t += delta
 	if t > rateInSeconds:
 		if is_instance_valid(healthComponent):
-			healthComponent.heal(amount)
+			healthComponent.heal(amount, amount)
 		t -= rateInSeconds

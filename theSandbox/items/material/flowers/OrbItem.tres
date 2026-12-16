@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://bopr47o36ad7c"]
+
+[ext_resource type="Script" uid="uid://b4g81qy333ovv" path="res://item_resources/Item.gd" id="1_18ftx"]
+[ext_resource type="Texture2D" uid="uid://dtbv3qjft4xjv" path="res://items/material/flowers/orbItem.png" id="2_tdtv1"]
+
+[resource]
+script = ExtResource("1_18ftx")
+itemName = "Glowing Orb"
+desc = "it radiates magical energy"
+texture = ExtResource("2_tdtv1")
+maxStackSize = 99

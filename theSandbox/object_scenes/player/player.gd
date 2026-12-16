@@ -6,7 +6,7 @@ class_name Player
 @onready var sprite = $PlayerLayers
 @onready var animationPlayer = $AnimationPlayer
 @onready var cameraOrigin = $CameraOrigin
-@onready var mouseIcon: Sprite2D = $rightClicker/MouseIcon
+@onready var mouseIcon: AnimatedSprite2D = $rightClicker/MouseIcon
 
 @onready var shipDEBUG = preload("res://world_scenes/ship/ship.tscn")
 
@@ -106,6 +106,8 @@ var invPacketTick : float = 0.0
 
 var lastLadderDir :int = 0
 
+#var playerSavedPosition :
+
 ######################################################################
 ########################### BASIC FUNCTIONS ###########################
 ######################################################################
@@ -137,6 +139,8 @@ func _ready():
 	Network.connect("updatePlayerList",newPlayerJoined)
 
 func _process(delta):
+	#$"."updateHunger()
+	
 	if not _has_cursor_texture(mouseIcon) or not mouseIcon.is_visible_in_tree():
 		_use_system_cursor_fallback(mouseIcon)
 	
@@ -148,9 +152,9 @@ func _process(delta):
 	
 	var jumpStretch: float = 0.2
 	
-	if Input.is_action_pressed("move_left") && $rightClicker.position < $PlayerLayers.position && !noClip: 
+	if Input.is_action_pressed("move_left") && !Input.is_action_pressed("mouse_left") && !noClip: 
 		$PlayerLayers.rotation += -movementAngle
-	if Input.is_action_pressed("move_right") && $rightClicker.position > $PlayerLayers.position && !noClip: 
+	if Input.is_action_pressed("move_right") && !Input.is_action_pressed("mouse_left") && !noClip: 
 		$PlayerLayers.rotation += movementAngle
 	#var holdTick: int = 0
 	#if Input.is_action_just_pressed("jump"):
@@ -246,10 +250,10 @@ func _process(delta):
 				Network.send_p2p_packet(Network.lobby_host,{"packetType":"inventory","data":PlayerData.inventory},2)
 				invPacketTick = 0.0
 
-func _has_cursor_texture(cursor: Sprite2D) -> bool:
-	return is_instance_valid(cursor) and cursor.is_visible_in_tree() and cursor.texture != null and cursor.texture.get_width() > 0 and cursor.texture.get_height() > 0
+func _has_cursor_texture(cursor: AnimatedSprite2D) -> bool:
+	return is_instance_valid(cursor) and cursor.is_visible_in_tree() and cursor.sprite_frames != null 
 
-func _use_system_cursor_fallback(cursor: Sprite2D) -> void:
+func _use_system_cursor_fallback(cursor: AnimatedSprite2D) -> void:
 	if is_instance_valid(cursor):
 		# 98% of the time
 		cursor.hide()
@@ -1138,6 +1142,11 @@ func playerAnimation(dir,newVel,delta):
 			animationPlayer.play("walk")
 
 func eyeBallAnim(delta):
+	if airTime > 0.7 && !Stats.hasProperty("fallImmune"):
+		$PlayerLayers/eye/Pupil.scale = Vector2(0.5,0.5)
+	if airTime == 0:
+		$PlayerLayers/eye/Pupil.scale = Vector2(1,1)
+	
 	var glob = global_position - get_global_mouse_position()
 	var gay = glob.rotated(-GlobalRef.camera.rotation)
 	$PlayerLayers/eye/Pupil.offset = gay.normalized() * Vector2(-sprite.scale.x,-1)
@@ -1145,7 +1154,7 @@ func eyeBallAnim(delta):
 	# silly blink
 	blinkTick += delta * 60.0
 	if blinkTick > 120.0:
-		if randi() % 60 == 0:
+		if randi() % 90 == 0:
 			$PlayerLayers/eye.visible = false
 			blinkTick = -5.0
 			if randi() % 6 == 0:
@@ -1379,12 +1388,12 @@ func updateLightStatic():
 	var newPos = (currentChunk * 64) - Vector2(1024,1024) - Vector2(288,288)
 	GlobalRef.lightmap.pushUpdate(planetOn,newPos)
 
-
 ######################################################
 ####################### OTHER ########################
 ######################################################
 
 func _on_health_component_health_changed():
+	
 	PlayerData.sendHealthUpdate(healthComponent.health,healthComponent.maxHealth)
 
 func spawnShip():
@@ -1414,13 +1423,27 @@ func dieAndRespawn():
 	
 	# reset variables
 	healthComponent.clearAllStatus()
-	healthComponent.heal( int(healthComponent.maxHealth * 0.6) )
+	healthComponent.heal( int(healthComponent.maxHealth * 0.6), int(healthComponent.maxHealth * 0.9))
 	rotated = 0
 	sprite.visible = true
 	dead = false
 	noClip = false
 	PlayerData.selectSlot(PlayerData.selectedSlot)
 	$CollisionShape2D.disabled = noClip
+
+#func respawnAtSavedPosition():
+	#print("pooooooo no spawn")
+	#if is_instance_valid(GlobalRef.playerSpawnPlanet):
+		#var spawn = GlobalRef.playerSavedPosition
+		#print("pooooooo "+ var_to_str(spawn))
+		#if spawn == null:
+			#respawn()
+		#else:
+			#position = str_to_var(spawn)
+	#else:
+		#respawn()
+	#airTime = 0.0 # cancel fall damage
+	#velocity = Vector2.ZERO # cancel vel
 
 func respawn():
 	
@@ -1449,7 +1472,7 @@ func respawn():
 	
 	airTime = 0.0 # cancel fall damage
 	velocity = Vector2.ZERO # cancel vel
-	
+
 func _unhandled_input(event):
 	
 	if event is InputEventMouseButton:
@@ -1461,7 +1484,6 @@ func _unhandled_input(event):
 		if event["button_index"] == 2:
 			if event["pressed"]:
 				$rightClicker.onRightClick()
-				
 
 func toggleNoClip():
 	noClip = !noClip
@@ -1497,6 +1519,7 @@ func dashingParticle():
 
 func teleport():
 	$rotateRand/teleport.emitting = true
+	$rays.emitting = true
 	SoundManager.playSound("items/teleport",global_position,0.6,0.04)
 
 func lerpCameraRotation(rot,delta):

@@ -1,7 +1,7 @@
-[gd_scene load_steps=8 format=3 uid="uid://wgv274lr6f7a"]
+[gd_scene format=3 uid="uid://wgv274lr6f7a"]
 
 [ext_resource type="PackedScene" uid="uid://meikam2oyy13" path="res://object_scenes/entity/components/health_component.tscn" id="1_d2671"]
-[ext_resource type="Script" path="res://object_scenes/entity/enemy_scenes/butterfly/butterfly.gd" id="1_w5qk2"]
+[ext_resource type="Script" uid="uid://cig82678q7hdb" path="res://object_scenes/entity/enemy_scenes/butterfly/butterfly.gd" id="1_w5qk2"]
 [ext_resource type="PackedScene" uid="uid://84sah16y8gwq" path="res://object_scenes/entity/components/delete_me_outside_of_chunk.tscn" id="2_8tlwt"]
 [ext_resource type="PackedScene" uid="uid://c05kukkqfrg40" path="res://object_scenes/entity/components/hitbox.tscn" id="2_xvx2u"]
 [ext_resource type="Texture2D" uid="uid://bnnsh6mhn68ql" path="res://object_scenes/entity/enemy_scenes/butterfly/spr.png" id="3_i0spi"]
@@ -12,7 +12,7 @@ radius = 5.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_lt0bf"]
 radius = 3.0
 
-[node name="butterfly" type="CharacterBody2D" node_paths=PackedStringArray("groundCast", "airCast", "HC", "spr", "healthComp")]
+[node name="butterfly" type="CharacterBody2D" unique_id=1713673915 node_paths=PackedStringArray("groundCast", "airCast", "HC", "spr", "healthComp")]
 collision_layer = 128
 collision_mask = 17
 script = ExtResource("1_w5qk2")
@@ -24,28 +24,28 @@ creatureSlots = 1
 passive = true
 healthComp = NodePath("HealthComponent")
 
-[node name="HealthComponent" parent="." instance=ExtResource("1_d2671")]
+[node name="HealthComponent" parent="." unique_id=1266444309 instance=ExtResource("1_d2671")]
 maxHealth = 1
 
-[node name="DeleteMeOutsideOfChunk" parent="." instance=ExtResource("2_8tlwt")]
+[node name="DeleteMeOutsideOfChunk" parent="." unique_id=879163062 instance=ExtResource("2_8tlwt")]
 
-[node name="Hitbox" parent="." node_paths=PackedStringArray("healthComponent", "colliderShape") instance=ExtResource("2_xvx2u")]
+[node name="Hitbox" parent="." unique_id=1984470431 node_paths=PackedStringArray("healthComponent", "colliderShape") instance=ExtResource("2_xvx2u")]
 healthComponent = NodePath("../HealthComponent")
 colliderShape = NodePath("CollisionShape2D")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1598887699]
 shape = SubResource("CircleShape2D_41jnv")
 
-[node name="Spr" type="Sprite2D" parent="."]
+[node name="Spr" type="Sprite2D" parent="." unique_id=829547348]
 texture = ExtResource("3_i0spi")
 hframes = 2
-vframes = 6
+vframes = 12
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=193464750]
 shape = SubResource("CircleShape2D_lt0bf")
 
-[node name="groundCast" type="RayCast2D" parent="."]
+[node name="groundCast" type="RayCast2D" parent="." unique_id=1016802906]
 target_position = Vector2(0, 64)
 
-[node name="groundCast2" type="RayCast2D" parent="."]
+[node name="groundCast2" type="RayCast2D" parent="." unique_id=1016069354]
 target_position = Vector2(0, 20)

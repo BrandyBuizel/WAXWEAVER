@@ -1,6 +1,6 @@
-[gd_resource type="Resource" script_class="ItemMultitile" load_steps=3 format=3 uid="uid://cbxqvwf2movds"]
+[gd_resource type="Resource" script_class="ItemMultitile" format=3 uid="uid://cbxqvwf2movds"]
 
-[ext_resource type="Script" path="res://item_resources/item_classes/ItemMultitile.gd" id="1_4txbv"]
+[ext_resource type="Script" uid="uid://l2heffbrllnm" path="res://item_resources/item_classes/ItemMultitile.gd" id="1_4txbv"]
 [ext_resource type="Texture2D" uid="uid://dyuu8neqmjxa1" path="res://items/blocks/furniture/other/grandfatherItem.png" id="2_8vg70"]
 
 [resource]
@@ -8,11 +8,5 @@ script = ExtResource("1_4txbv")
 blockID = 126
 size = Vector2i(1, 3)
 grounded = true
-needsWalls = false
 itemName = "Grandfather Clock"
-subtext = ""
-desc = ""
 texture = ExtResource("2_8vg70")
-maxStackSize = 99
-clickToUse = false
-infiniteReach = false

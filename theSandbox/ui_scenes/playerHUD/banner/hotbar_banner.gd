@@ -18,7 +18,6 @@ var previousMessage = ""
 
 var longassstring :PackedStringArray
 
-
 @onready var hb = $BossHealthbar/hb
 
 var shopPosition :Vector2= Vector2.ZERO
@@ -59,8 +58,10 @@ func _ready():
 	if Saving.worldType == 2:
 		$Menu/CreativeMenu.show()
 		$Menu/creativetoggle.show()
-	
+
 func _process(delta):
+	if GlobalRef.cheatsEnabled:
+		$time.show()
 	var pos = to_local(get_global_mouse_position()) - Vector2(6,6)
 	holdSlot.position = Vector2i( pos )
 	if Input.is_action_just_pressed("inventory") and !GlobalRef.chatIsOpen:
@@ -86,7 +87,6 @@ func _process(delta):
 			$shop.hide()
 	
 	# mana
-	
 	$HealthBar/manabar.max_value = PlayerData.manaMax
 	$HealthBar/manabar.value = PlayerData.mana
 	$HealthBar/manabar.visible = PlayerData.mana != PlayerData.manaMax
@@ -130,7 +130,7 @@ func _process(delta):
 			screenshotTick = -99999
 	if Input.is_action_just_released("screenshot"):
 		screenshotTick = 0
-	
+
 func clickedSlot(slot):
 	if !invOpen:
 		return
@@ -292,6 +292,9 @@ func updateHealth():
 	$HealthBar/bar.scale.x = h.health
 	$HealthBar/barShadow.scale.x = h.maxHealth
 
+#func updateHunger():
+	#$HealthBar/hungerbar.max_value = GlobalRef.player.healthComponent.maxHunger
+	#$HealthBar/hungerbar.value = GlobalRef.player.healthComponent.hunger
 
 func interpretCommand(text):
 	
@@ -422,7 +425,7 @@ func interpretCommand(text):
 			GlobalRef.player.healthComponent.inflictStatus(effect,float(time))
 			GlobalRef.sendChat("Inflicted player with " + effect + " for " + time + " seconds.")
 		"heal":
-			GlobalRef.player.healthComponent.heal(99999)
+			GlobalRef.player.healthComponent.heal(99999, 99999)
 			GlobalRef.sendChat("Healed player.")
 		"kill":
 			GlobalRef.player.healthComponent.damagePassive(99999,"cheats")
@@ -572,7 +575,6 @@ func forceOpenInventory():
 	#crafting.createCraftingIcons()
 	$ItemPreview.position.x = (197 * int(invOpen)) + (3 * (1-int(invOpen) ))
 
-
 func _on_crafting_vi_s_toggle_pressed():
 	crafting.showUncraftables = !crafting.showUncraftables
 	crafting.forceReload()
@@ -648,7 +650,6 @@ func showShop():
 func isShopVisible():
 	return $shop.visible
 
-
 func _on_changerecipedisplay_pressed():
 	var current = PlayerData.displayedCrafting
 	current += 1
@@ -675,7 +676,6 @@ func _on_changerecipedisplay_pressed():
 	
 	$Menu/changerecipedisplay/craftdisplay.frame = current + 1
 	PlayerData.updateCraftingDisplay(current)
-
 
 func _on_toggle_creative_pressed():
 	$Menu/CreativeMenu.visible = !$Menu/CreativeMenu.visible

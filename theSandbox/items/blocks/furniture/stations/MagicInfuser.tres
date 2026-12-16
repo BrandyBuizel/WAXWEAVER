@@ -1,6 +1,6 @@
-[gd_resource type="Resource" script_class="ItemMultitile" load_steps=3 format=3 uid="uid://ct3s8upela4f"]
+[gd_resource type="Resource" script_class="ItemMultitile" format=3 uid="uid://ct3s8upela4f"]
 
-[ext_resource type="Script" path="res://item_resources/item_classes/ItemMultitile.gd" id="1_wt2vk"]
+[ext_resource type="Script" uid="uid://l2heffbrllnm" path="res://item_resources/item_classes/ItemMultitile.gd" id="1_wt2vk"]
 [ext_resource type="Texture2D" uid="uid://tfk8snotbbmr" path="res://items/blocks/furniture/stations/magicInfuserItem.png" id="2_bi4pd"]
 
 [resource]
@@ -8,11 +8,6 @@ script = ExtResource("1_wt2vk")
 blockID = 78
 size = Vector2i(1, 2)
 grounded = true
-needsWalls = false
 itemName = "Magic Infuser"
-subtext = ""
 desc = "Crafts magical items"
 texture = ExtResource("2_bi4pd")
-maxStackSize = 99
-clickToUse = false
-infiniteReach = false

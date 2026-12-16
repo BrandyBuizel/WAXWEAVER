@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemArmorChest" format=3 uid="uid://d2yr6aqts1jer"]
+
+[ext_resource type="Texture2D" uid="uid://c1ehufugmiicp" path="res://items/vanity/miami/miamiJacket.png" id="1_yn1xt"]
+[ext_resource type="Script" uid="uid://ctg6rkea1x3nl" path="res://item_resources/item_classes/ItemArmorChest.gd" id="2_68t7b"]
+[ext_resource type="Texture2D" uid="uid://qu6ms4v5ljmj" path="res://items/vanity/miami/miamiJacketItem.png" id="3_yn1xt"]
+
+[resource]
+script = ExtResource("2_68t7b")
+armorTexture = ExtResource("1_yn1xt")
+itemName = "Miami Jacket"
+texture = ExtResource("3_yn1xt")
+maxStackSize = 1

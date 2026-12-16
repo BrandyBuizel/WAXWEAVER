@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemArmorHelmet" format=3 uid="uid://cglylvn5qpfh7"]
+
+[ext_resource type="Texture2D" uid="uid://bgvdqwd0x8v17" path="res://items/vanity/miami/chickenMask.png" id="1_ltoot"]
+[ext_resource type="Script" uid="uid://c7s4kqishde83" path="res://item_resources/item_classes/ItemArmorHelmet.gd" id="2_fuefx"]
+[ext_resource type="Texture2D" uid="uid://cah3y3fgpfh1b" path="res://items/vanity/miami/chickenMaskItem.png" id="3_ltoot"]
+
+[resource]
+script = ExtResource("2_fuefx")
+armorTexture = ExtResource("1_ltoot")
+itemName = "Chicken Mask"
+texture = ExtResource("3_ltoot")
+maxStackSize = 1
+metadata/_custom_type_script = "uid://c7s4kqishde83"

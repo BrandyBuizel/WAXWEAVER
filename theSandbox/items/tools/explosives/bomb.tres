@@ -1,16 +1,10 @@
-[gd_resource type="Resource" script_class="ItemExplosive" load_steps=3 format=3 uid="uid://dtwxhj1a5agu4"]
+[gd_resource type="Resource" script_class="ItemExplosive" format=3 uid="uid://dtwxhj1a5agu4"]
 
-[ext_resource type="Script" path="res://item_resources/item_classes/ItemExplosive.gd" id="1_fvjn7"]
+[ext_resource type="Script" uid="uid://bgiu4bc63uvq2" path="res://item_resources/item_classes/ItemExplosive.gd" id="1_fvjn7"]
 [ext_resource type="Texture2D" uid="uid://b1m7ytwt10ye7" path="res://items/tools/explosives/bomb.png" id="2_wx6te"]
 
 [resource]
 script = ExtResource("1_fvjn7")
-radius = 3
-delay = 4.0
-speed = 300
-bounce = 0.5
 itemName = "Bomb"
-subtext = ""
 texture = ExtResource("2_wx6te")
-maxStackSize = 99
 clickToUse = true

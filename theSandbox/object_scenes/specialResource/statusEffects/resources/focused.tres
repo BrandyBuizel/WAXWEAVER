@@ -1,12 +1,11 @@
-[gd_resource type="Resource" script_class="StatusEffect" load_steps=3 format=3 uid="uid://dmjirsivd00hb"]
+[gd_resource type="Resource" script_class="StatusEffect" format=3 uid="uid://dmjirsivd00hb"]
 
-[ext_resource type="Script" path="res://object_scenes/specialResource/statusEffects/StatusEffect.gd" id="1_8wch7"]
+[ext_resource type="Script" uid="uid://dkvqfc18dsvl8" path="res://object_scenes/specialResource/statusEffects/StatusEffect.gd" id="1_8wch7"]
 [ext_resource type="Texture2D" uid="uid://ccf0u6kg4uyty" path="res://object_scenes/specialResource/statusEffects/playerDisplayIcon/focused.png" id="1_lpcvs"]
 
 [resource]
 script = ExtResource("1_8wch7")
 displayName = "Focused"
 icon = ExtResource("1_lpcvs")
-description = "Mana charge x2"
-dyeColor = Color(1, 1, 1, 1)
-incompatibleEffects = Array[String]([])
+description = "mana regeneration doubled!"
+dyeColor = Color(0.8622988, 0.9546096, 0.99999994, 1)

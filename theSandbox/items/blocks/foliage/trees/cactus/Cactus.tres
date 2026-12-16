@@ -1,6 +1,6 @@
-[gd_resource type="Resource" script_class="ItemPlant" load_steps=3 format=3 uid="uid://xv3gehg40nuw"]
+[gd_resource type="Resource" script_class="ItemPlant" format=3 uid="uid://xv3gehg40nuw"]
 
-[ext_resource type="Script" path="res://item_resources/item_classes/ItemPlant.gd" id="1_jk1ka"]
+[ext_resource type="Script" uid="uid://ddojetcxds1yk" path="res://item_resources/item_classes/ItemPlant.gd" id="1_jk1ka"]
 [ext_resource type="Texture2D" uid="uid://cjscceliiyyab" path="res://items/blocks/foliage/trees/cactus/item.png" id="2_cy3ou"]
 
 [resource]
@@ -9,9 +9,4 @@ blockToPlace = 87
 acceptableBlocks = Array[int]([14])
 descCanPlaceOn = "sand"
 itemName = "Cactus"
-subtext = ""
-desc = ""
 texture = ExtResource("2_cy3ou")
-maxStackSize = 99
-clickToUse = false
-infiniteReach = false

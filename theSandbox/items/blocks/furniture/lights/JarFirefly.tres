@@ -1,6 +1,6 @@
-[gd_resource type="Resource" script_class="ItemBlock" load_steps=6 format=3 uid="uid://b65j5y1axnxch"]
+[gd_resource type="Resource" script_class="ItemBlock" format=3 uid="uid://b65j5y1axnxch"]
 
-[ext_resource type="Script" path="res://item_resources/item_classes/ItemBlock.gd" id="1_hcebl"]
+[ext_resource type="Script" uid="uid://dmkmw2v0hhw6i" path="res://item_resources/item_classes/ItemBlock.gd" id="1_hcebl"]
 [ext_resource type="Texture2D" uid="uid://bmnb0qwhgx1a" path="res://items/blocks/furniture/lights/fireflyJar1.png" id="2_e1e8v"]
 [ext_resource type="Texture2D" uid="uid://gdggdb4jnyd8" path="res://items/blocks/furniture/lights/fireflyJar2.png" id="3_sunb8"]
 [ext_resource type="Texture2D" uid="uid://bwfamtxgv4is1" path="res://items/blocks/furniture/lights/fireflyJar3.png" id="4_i7gdq"]
@@ -18,9 +18,4 @@ frame_2/duration = 0.33
 script = ExtResource("1_hcebl")
 blockID = 73
 itemName = "Firefly Jar"
-subtext = ""
-desc = ""
 texture = SubResource("AnimatedTexture_4yd4r")
-maxStackSize = 99
-clickToUse = false
-infiniteReach = false

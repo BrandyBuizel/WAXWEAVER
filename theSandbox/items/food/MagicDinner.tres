@@ -1,14 +1,13 @@
-[gd_resource type="Resource" script_class="ItemFood" load_steps=5 format=3 uid="uid://b0yuta8s3pt5c"]
+[gd_resource type="Resource" script_class="ItemFood" format=3 uid="uid://b0yuta8s3pt5c"]
 
-[ext_resource type="Script" path="res://item_resources/item_classes/ItemFood.gd" id="1_2g07l"]
-[ext_resource type="Script" path="res://object_scenes/specialResource/statusEffects/StatusInflictor.gd" id="2_3tsrj"]
+[ext_resource type="Script" uid="uid://bipi0b3aogk21" path="res://item_resources/item_classes/ItemFood.gd" id="1_2g07l"]
+[ext_resource type="Script" uid="uid://b5p0tarxqtoru" path="res://object_scenes/specialResource/statusEffects/StatusInflictor.gd" id="2_3tsrj"]
 [ext_resource type="Texture2D" uid="uid://crdjj35fku0wx" path="res://items/food/magicDinner.png" id="3_s57t3"]
 
 [sub_resource type="Resource" id="Resource_0nt14"]
 script = ExtResource("2_3tsrj")
 effectName = "focused"
 seconds = 300.0
-chance = 100
 
 [resource]
 script = ExtResource("1_2g07l")
@@ -17,9 +16,6 @@ eatTime = 1.2
 particleColor = Color(0.901961, 0.635294, 0.235294, 1)
 statusInflictors = Array[ExtResource("2_3tsrj")]([SubResource("Resource_0nt14")])
 itemName = "Magic Dinner"
-subtext = ""
 desc = "Gives 2x mana regen!!"
 texture = ExtResource("3_s57t3")
 maxStackSize = 1
-clickToUse = false
-infiniteReach = false

@@ -7,11 +7,11 @@ var checkTick :int = 0
 var checkRand :int = 0
 
 func _ready():
-	checkRand = randi() % 4
+	checkRand = randi() % 10
 
 func _process(delta):
 
-	if checkTick % 4 == checkRand:
+	if checkTick % 100 == checkRand:
 		var tile = planet.posToTile(parent.position)
 		if tile == null: # delete if enemy goes outside planet boundaries
 			CreatureData.creatureDeleted(parent)

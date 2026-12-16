@@ -1,16 +1,18 @@
-[gd_resource type="Resource" script_class="ItemBullet" load_steps=3 format=3 uid="uid://bar4s7p37hv1b"]
+[gd_resource type="Resource" script_class="ItemBullet" format=3 uid="uid://bar4s7p37hv1b"]
 
-[ext_resource type="Script" path="res://item_resources/item_classes/ItemBullet.gd" id="1_r255n"]
+[ext_resource type="Script" uid="uid://ht7wjcbwl17n" path="res://item_resources/item_classes/ItemBullet.gd" id="1_r255n"]
 [ext_resource type="Texture2D" uid="uid://bx0bku48k1nm2" path="res://items/weapons/bullets/copperBullet.png" id="2_n4i6e"]
+[ext_resource type="Script" uid="uid://b5p0tarxqtoru" path="res://object_scenes/specialResource/statusEffects/StatusInflictor.gd" id="2_tv1lu"]
+
+[sub_resource type="Gradient" id="Gradient_tv1lu"]
+offsets = PackedFloat32Array(0, 0.2, 0.6, 1)
+colors = PackedColorArray(0.91764706, 0.5176471, 0.42745098, 0, 0.3295419, 0.7325733, 0.57631433, 1, 0.8039216, 0.9843137, 0.84313726, 1, 0, 0.7608209, 0.5209136, 1)
+metadata/_snap_enabled = true
 
 [resource]
 script = ExtResource("1_r255n")
-damage = 3
-statusInflictors = Array[Resource("res://object_scenes/specialResource/statusEffects/StatusInflictor.gd")]([])
+damage = 2
+bulletGradient = SubResource("Gradient_tv1lu")
 itemName = "Copper Bullet"
-subtext = ""
-desc = ""
+desc = "damage: 2"
 texture = ExtResource("2_n4i6e")
-maxStackSize = 99
-clickToUse = false
-infiniteReach = false

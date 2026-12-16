@@ -1,7 +1,13 @@
-# WAXWEAVER [community edition]
+# WAXWEAVER [reweaved]
 ![waxweaver](https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3599070/extras/444bcc1631004be78059731eb4e44089.avif?t=1766893565)
 
 ## Table of Contents
+
+### [Latest Windows release](https://drive.google.com/file/d/1N-ZBVvFCFcz_Hi7fTy25ulFhLlgA8k2S/view?usp=sharing)
+
+### [Latest Linux release](https://drive.google.com/file/d/1TbEmu3O5sT7U2Q5BqFQIdGbnyO6ga4gq/view?usp=sharing)
+
+### [Latest MacOs release](https://drive.google.com/file/d/1vN9Iq0OXHCDwcNmVtub-lACVYqqwdJR-/view?usp=sharing)
 
 * [How to Build](#how-to-build)
 * [Intro to Modding](MODDING.md)
