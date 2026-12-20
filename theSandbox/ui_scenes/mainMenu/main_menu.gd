@@ -336,3 +336,14 @@ func _on_back_pressed():
 func _on_lobbies_pressed():
 	enterState(10)
 	$joinLobbyScreen.getLobbyList()
+
+func _on_texture_packer_pressed():
+	var texture_packer = TEXTURE_PACKER_SCENE.instantiate()
+	texture_packer.closed.connect(_on_texture_packer_closed)
+	add_child(texture_packer)
+	$mainButtons.hide()
+	call_deferred("_focus_first_visible_button")
+
+func _on_texture_packer_closed():
+	$mainButtons.show()
+	call_deferred("_focus_first_visible_button")

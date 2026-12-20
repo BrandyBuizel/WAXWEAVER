@@ -1,0 +1,122 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://texture_packer/texture_packer.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://celgr5v0qm8m3" path="res://ui_scenes/mouseCursor/mouseIcon.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://csibj827o7h0h" path="res://ui_scenes/mainMenu/saveSlot/rect.png" id="3"]
+[ext_resource type="PackedScene" uid="uid://d0j06gpiq8jxo" path="res://ui_scenes/mainMenu/textbutton/text_button.tscn" id="4"]
+
+[node name="TexturePacker" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1")
+
+[node name="UI" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Backdrop" type="ColorRect" parent="UI"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0)
+
+[node name="Panel" type="NinePatchRect" parent="UI"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -165.0
+offset_top = -142.0
+offset_right = 165.0
+offset_bottom = 142.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3")
+patch_margin_left = 8
+patch_margin_top = 8
+patch_margin_right = 8
+patch_margin_bottom = 8
+
+[node name="Content" type="VBoxContainer" parent="UI"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -146.0
+offset_top = -127.0
+offset_right = 146.0
+offset_bottom = 127.0
+theme_override_constants/separation = 4
+
+[node name="Heading" type="Label" parent="UI/Content"]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.368627, 0.368627, 0.368627, 1)
+theme_override_font_sizes/font_size = 32
+text = "texture packer"
+horizontal_alignment = 1
+
+[node name="ExportButton" type="Button" parent="UI/Content"]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+text = "export texture spritesheet"
+
+[node name="ImportButton" type="Button" parent="UI/Content"]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+text = "import edited spritesheet"
+
+[node name="Instructions" type="Label" parent="UI/Content"]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+text = "* export a spritesheet\n* edit the png without resizing it\n* share your spritesheet with friends!"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="OpenFolderButton" type="Button" parent="UI/Content"]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+text = "open textures folder"
+
+[node name="Status" type="Label" parent="UI/Content"]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.784314, 0.333333, 1)
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Footer" type="HBoxContainer" parent="UI/Content"]
+custom_minimum_size = Vector2(0, 22)
+layout_mode = 2
+alignment = 2
+
+[node name="CloseButton" parent="UI/Content/Footer" instance=ExtResource("4")]
+custom_minimum_size = Vector2(24, 22)
+layout_mode = 2
+action_mode = 0
+buttonText = "OK"
+
+[node name="CursorLayer" type="CanvasLayer" parent="."]
+layer = 200
+
+[node name="MouseIcon" type="Sprite2D" parent="CursorLayer"]
+texture = ExtResource("2")
+centered = false
+
+[connection signal="pressed" from="UI/Content/ExportButton" to="." method="_on_export_button_pressed"]
+[connection signal="pressed" from="UI/Content/ImportButton" to="." method="_on_import_button_pressed"]
+[connection signal="pressed" from="UI/Content/OpenFolderButton" to="." method="_on_open_folder_button_pressed"]
+[connection signal="pressed" from="UI/Content/Footer/CloseButton" to="." method="_on_close_button_pressed"]
