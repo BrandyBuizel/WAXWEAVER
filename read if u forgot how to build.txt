@@ -8,6 +8,8 @@ scons platform=macos arch=arm64 generate_bundle=yes custom_api_file=godot-cpp/gd
 
 add "target=template_release" to build for release
 
+add "api_version=4.7" to force godot version
+
 TO BUILD FOR WEB:
 
 emsdk_env.bat

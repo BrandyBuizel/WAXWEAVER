@@ -1,6 +1,8 @@
 @tool
 extends Button
 
+const RAINBOW_HOVER_SHADER: Shader = preload("res://ui_scenes/mainMenu/textbutton/rainbow_hover.gdshader")
+
 @export var buttonText :String = "text" :
 	get:
 		return buttonText
@@ -9,7 +11,10 @@ extends Button
 		$shadow.text = buttonText
 		$Node2D/text.text = buttonText
 
+@export var rainbow_hue_on_hover := false
+
 var focused :bool= false
+var _rainbow_material: ShaderMaterial
 
 func _ready():
 	if OS.has_feature("macos"):
@@ -21,6 +26,11 @@ func _ready():
 	$Node2D/text.text = buttonText
 	
 	size = $shadow.size
+	if rainbow_hue_on_hover:
+		_rainbow_material = ShaderMaterial.new()
+		_rainbow_material.shader = RAINBOW_HOVER_SHADER
+		_rainbow_material.set_shader_parameter("rainbow_active", false)
+		$Node2D/text.material = _rainbow_material
 	focus_entered.connect(_on_focus_entered)
 	focus_exited.connect(_on_focus_exited)
 
@@ -39,12 +49,18 @@ func _physics_process(delta):
 
 func _on_mouse_entered():
 	focused = true
+	if rainbow_hue_on_hover:
+		_rainbow_material.set_shader_parameter("rainbow_active", true)
 	grab_focus()
 	$buttonUp.play()
 	
 
 func _on_mouse_exited():
-	focused = has_focus()
+	if rainbow_hue_on_hover:
+		focused = false
+		_rainbow_material.set_shader_parameter("rainbow_active", false)
+	else:
+		focused = has_focus()
 	if $buttonSelect.playing:
 		$buttonDown.play()
 

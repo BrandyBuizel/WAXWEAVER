@@ -20,13 +20,15 @@ git submodule update --init
 
 **Note that ```scons``` requires [Python](https://www.python.org/downloads/)!**
 
-* Windows: `scons platform=windows`
-* Linux: `scons platform=Linux`
-* macOS: `scons platform=macos`
-* web: `scons platform=web`
+* Windows: `scons platform=windows api_version=4.7`
+* Linux: `scons platform=Linux api_version=4.7`
+* macOS: `scons platform=macos api_version=4.7`
+* web: `scons platform=web api_version=4.7`
 
 ### GET EXTENSION API:
-[godot-cpp/gdextension/extension_api.json](godot-cpp/gdextension/extension_api.json) is the magic file!
+[./godot-cpp/gdextension/README.md](./godot-cpp/gdextension/README.md) is the magic file to export your "`custom_api_file`"
+
+`scons target=template_release custom_api_file=godot-cpp/gdextension/extension_api-4-7.json`
 
 #### For Windows:
 
@@ -37,7 +39,7 @@ scons platform=windows arch=x86_64 target=template_release custom_api_file=exten
 #### For macOS:
 
 ```bash
-scons platform=macos arch=arm64 target=template_release generate_bundle=yes custom_api_file=extension_api.json
+scons platform=macos arch=arm64 target=template_release custom_api_file=extension_api.json
 ```
 
 ### Ways to Contribute

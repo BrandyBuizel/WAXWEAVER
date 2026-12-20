@@ -25,13 +25,21 @@ var renameWorldContainer:String = "save1"
 
 var worldTypeSet :int = 0
 
-@onready var mouseIcon = get_node_or_null("MouseIcon")
+@onready var mouseIcon: Sprite2D = get_node_or_null("MouseIcon") as Sprite2D
+
+const TEXTURE_PACKER_SCENE = preload("res://texture_packer/texture_packer.tscn")
+
+var _system_cursor_fallback_active := false
 
 func _ready():
-	var useNativeCursor = mouseIcon == null
-	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE if useNativeCursor else Input.MOUSE_MODE_HIDDEN)
-	if mouseIcon != null:
-		mouseIcon.visible = !useNativeCursor
+	$mainButtons/buttons/textures.visible = not OS.has_feature("web")
+	var hasCustomCursor := _has_cursor_texture(mouseIcon)
+	if hasCustomCursor:
+		Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
+	else:
+		_use_system_cursor_fallback(mouseIcon)
+	if is_instance_valid(mouseIcon):
+		mouseIcon.visible = hasCustomCursor
 	$mainButtons/versionLabel.text = "v1." + str( GlobalRef.version )
 	SoundManager.deleteMusicNode()
 	SoundManager.randomMusicTick = 170
@@ -45,7 +53,7 @@ func _ready():
 	
 	Saving.mutliplayerInventories = {}
 	
-	if OS.has_feature("web"): # hide file directory buttons if on web
+	if OS.has_feature("web"): # hide file directory buttons if web build
 		$savefiles/openDirectory.hide()
 		$savefiles/reloadSaves.hide()
 		
@@ -55,8 +63,10 @@ func _ready():
 
 func _process(delta):
 	$bg/backgroundLayer.scroll(Vector2(0.1 * delta * 60.0,0))
-	if mouseIcon != null and mouseIcon.visible:
+	if _has_cursor_texture(mouseIcon) and mouseIcon.is_visible_in_tree():
 		mouseIcon.position = get_local_mouse_position()
+	else:
+		_use_system_cursor_fallback(mouseIcon)
 	if waitUntilMusic == 1200:
 		$Music.play()
 	waitUntilMusic += 1
@@ -83,6 +93,17 @@ func _process(delta):
 	if Input.is_action_just_pressed("debugMultiplayer") and state == 0:
 		enterState(10)
 		$joinLobbyScreen.getLobbyList()
+
+func _has_cursor_texture(cursor: Sprite2D) -> bool:
+	return is_instance_valid(cursor) and cursor.texture != null and cursor.texture.get_width() > 0 and cursor.texture.get_height() > 0
+
+func _use_system_cursor_fallback(cursor: Sprite2D) -> void:
+	if is_instance_valid(cursor):
+		cursor.hide()
+	if not _system_cursor_fallback_active:
+		Input.set_custom_mouse_cursor(null)
+		_system_cursor_fallback_active = true
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	
 func enterState(newstate):
 	match newstate:
@@ -193,6 +214,9 @@ func _on_yes_pressed():
 
 func _on_discord_pressed():
 	Saving.open_site("https://discord.com/invite/2EE8WAh9Hv")
+
+func _on_github_pressed():
+	Saving.open_site("https://github.com/BrandyBuizel/WAXWEAVER")
 
 
 func _on_open_directory_pressed():

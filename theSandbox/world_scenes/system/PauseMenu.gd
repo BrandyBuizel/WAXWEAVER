@@ -1,6 +1,9 @@
 extends CanvasLayer
 
 @onready var parent = get_parent()
+@onready var mouseIcon: Sprite2D = $MouseIcon
+
+var _system_cursor_fallback_active := false
 
 func _ready():
 	Steam.lobby_created.connect(_on_lobby_created) 
@@ -10,10 +13,28 @@ func _ready():
 		$lobbyID/Label2.text = "lobby id: " + str(Network.lobby_id)
 		$lobbyID.show()
 
+# cobbled bullshit to get the mouse icon to work on macOS
 func _process(delta):
+	if not visible:
+		return
+
 	var secsSinceSave = int( Time.get_unix_time_from_system() ) - int(parent.lastSave)
 	$lastsave.text = "last saved: " + str(secsSinceSave) + "s ago"
-	$MouseIcon.position = get_viewport().get_mouse_position()
+	if _has_cursor_texture(mouseIcon):
+		mouseIcon.position = get_viewport().get_mouse_position()
+	else:
+		_use_system_cursor_fallback(mouseIcon)
+
+func _has_cursor_texture(cursor: Sprite2D) -> bool:
+	return is_instance_valid(cursor) and cursor.is_visible_in_tree() and cursor.texture != null and cursor.texture.get_width() > 0 and cursor.texture.get_height() > 0
+
+func _use_system_cursor_fallback(cursor: Sprite2D) -> void:
+	if is_instance_valid(cursor):
+		cursor.hide()
+	if not _system_cursor_fallback_active:
+		Input.set_custom_mouse_cursor(null)
+		_system_cursor_fallback_active = true
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 
 # save game
 func _on_savegame_pressed():
