@@ -8,3 +8,7 @@ theSandbox/bin/~libgdexample.windows.template_debug.x86_64.dll
 .DS_Store
 /builds
 /.vscode
+
+#Ignore godot-cpp build files
+gdextension_interface.json
+.sconsign.dblite

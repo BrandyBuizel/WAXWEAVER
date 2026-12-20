@@ -33,7 +33,7 @@ private:
 	double time_passed;
     Array planetData;
 	LOOKUPBLOCK *cock;
-	BitMap *bitm;
+	Ref<BitMap> bitm;
 
 	Ref<Texture2D> texture;
     Ref<Image> texImage;

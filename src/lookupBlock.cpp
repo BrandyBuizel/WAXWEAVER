@@ -198,22 +198,19 @@ LOOKUPBLOCK::LOOKUPBLOCK() {
     penis[166] = memnew(BLOCKRUBBER);
     penis[167] = memnew(BLOCKARMORSTAND);
     penis[168] = memnew(BLOCKPINWHEEL);
-
-    for(BLOCK *i : penis){ // i increase automatically !
-        i->setLookUp(this);
-    }
+    
 }
 
 LOOKUPBLOCK::~LOOKUPBLOCK() {
-    for (BLOCK *block : penis) {
-        memdelete(block);
+    for (const Ref<BLOCK> &block : penis) { // i increase automatically !
+        block->setLookUp(this);
     }
 }
 
 Dictionary LOOKUPBLOCK::getBlockData(int id){
     Dictionary data ={};
 
-    BLOCK* g = penis[id];
+    BLOCK* g = penis[id].ptr();
     data["texture"] = g->texture;
     data["rotateTextureToGravity"] = g->rotateTextureToGravity;
     data["connectTexturesToMe"] = g->connectTexturesToMe;
@@ -235,80 +232,80 @@ Dictionary LOOKUPBLOCK::getBlockData(int id){
 }
 
 bool LOOKUPBLOCK::hasCollision(int id){
-    BLOCK* g = penis[id];
+    BLOCK* g = penis[id].ptr();
 
     return g->hasCollision;
 }
 
 bool LOOKUPBLOCK::isGravityRotate(int id){
-    BLOCK* g = penis[id];
+    BLOCK* g = penis[id].ptr();
 
     return g->rotateTextureToGravity;
 }
 
 bool LOOKUPBLOCK::isConnectedTexture(int id){
-    BLOCK* g = penis[id];
+    BLOCK* g = penis[id].ptr();
 
     return g->connectedTexture;
 }
 
 Ref<Image> LOOKUPBLOCK::getTextureImage(int id){
-    BLOCK* g = penis[id];
+    BLOCK* g = penis[id].ptr();
 
     return g->texImage;
 }
 
 
 bool LOOKUPBLOCK::isTextureConnector(int id){
-    BLOCK* g = penis[id];
+    BLOCK* g = penis[id].ptr();
 
     return g->connectTexturesToMe;
 }
 
 bool LOOKUPBLOCK::isMultitile(int id){
-    BLOCK* g = penis[id];
+    BLOCK* g = penis[id].ptr();
 
     return g->multitile;
 }
 
 bool LOOKUPBLOCK::isAnimated(int id){
-    BLOCK* g = penis[id];
+    BLOCK* g = penis[id].ptr();
 
     return g->animated;
 }
 
 double LOOKUPBLOCK::getLightMultiplier(int id){
-    BLOCK* g = penis[id];
+    BLOCK* g = penis[id].ptr();
 
     return g->lightMultiplier;
 }
 
 double LOOKUPBLOCK::getLightEmmission(int id){
-    BLOCK* g = penis[id];
+    BLOCK* g = penis[id].ptr();
 
     return g->lightEmmission;
 }
 
 bool LOOKUPBLOCK::isTransparent(int id){
-    BLOCK* g = penis[id];
+    BLOCK* g = penis[id].ptr();
 
     return g->isTransparent;
 }
 
 int LOOKUPBLOCK::getMiningLevel(int id){
-    BLOCK* g = penis[id];
+    BLOCK* g = penis[id].ptr();
 
     return g->miningLevel;
 }
 
 bool LOOKUPBLOCK::isBGImmune(int id){
-    BLOCK* g = penis[id];
+    BLOCK* g = penis[id].ptr();
 
     return g->backgroundColorImmune;
 }
 
 bool LOOKUPBLOCK::isOnlyConnectToSelf(int id){
-    BLOCK* g = penis[id];
+    BLOCK* g = penis[id].ptr();
 
     return g->connectToSelfOnly;
 }

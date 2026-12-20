@@ -1,4 +1,5 @@
 #include "chunkdraw.h"
+#include <godot_cpp/classes/node.hpp>
 #include <godot_cpp/core/class_db.hpp>
 
 
@@ -34,8 +35,6 @@ CHUNKDRAW::CHUNKDRAW() {
 
 CHUNKDRAW::~CHUNKDRAW() {
     // Add your cleanup here
-    memdelete(cock);
-    memdelete(bitm);
 }
 
 Dictionary CHUNKDRAW::getBlockDictionary(int id){
