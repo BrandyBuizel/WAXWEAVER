@@ -16,7 +16,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 
 config/name="waxweaver"
 config/description="A short sandbox rpg game that takes place on a square planet. Explore the world, gather resources, build a home and become stronger."
-config/version="1.3.2"
+config/version="1.4.0"
 run/main_scene="res://world_scenes/main_menu/shaderLoader/shader_loader.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 run/max_fps=60
