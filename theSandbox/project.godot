@@ -15,6 +15,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 [application]
 
 config/name="waxweaver"
+config/name.macos="WAXWEAVER"
 config/description="A short sandbox rpg game that takes place on a square planet. Explore the world, gather resources, build a home and become stronger."
 config/version="1.4.0"
 run/main_scene="res://world_scenes/main_menu/shaderLoader/shader_loader.tscn"
