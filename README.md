@@ -26,9 +26,12 @@ git submodule update --init
 * web: `scons platform=web api_version=4.7`
 
 ### GET EXTENSION API:
-[./godot-cpp/gdextension/README.md](./godot-cpp/gdextension/README.md) is the magic file to export your "`custom_api_file`"
+[./godot-cpp/gdextension/README.md](./godot-cpp/gdextension/README.md) is the magic file to export your "`custom_api_file.json`"
 
-`scons target=template_release custom_api_file=godot-cpp/gdextension/extension_api-4-7.json`
+```bash
+godot --dump-extension-api --dump-gdextension-interface-json
+scons target=template_release custom_api_file=extension_api.json
+```
 
 #### For Windows:
 
