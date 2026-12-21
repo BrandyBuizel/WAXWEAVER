@@ -1,4 +1,5 @@
 # WAXWEAVER [community edition]
+
 ![waxweaver](https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3599070/extras/444bcc1631004be78059731eb4e44089.avif?t=1766893565)
 
 ## Table of Contents
@@ -10,6 +11,8 @@
 *Feel free to ask questions in our community **[Discord Server](https://discord.gg/ZpERRbpwrP)** <3*
 
 ## How to Build
+
+[![godot-ci export](https://github.com/BrandyBuizel/WAXWEAVER/actions/workflows/godot-ci.yml/badge.svg?branch=main)](https://github.com/BrandyBuizel/WAXWEAVER/actions/workflows/godot-ci.yml)
 
 open terminal in the `waxweaver` folder and type in the following commands in order:
 

@@ -4,7 +4,6 @@ godot-cpp/
 
 #Ignore .godot folder
 theSandbox/.godot
-theSandbox/bin/~libgdexample.windows.template_debug.x86_64.dll
 .DS_Store
 /builds
 /.vscode
@@ -12,3 +11,4 @@ theSandbox/bin/~libgdexample.windows.template_debug.x86_64.dll
 #Ignore godot-cpp build files
 gdextension_interface.json
 .sconsign.dblite
+src/*.os
