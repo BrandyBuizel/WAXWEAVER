@@ -4,11 +4,11 @@ extends Node
 
 var major :int = 1
 var minor :int = 4
-var revision :int = 0
+var patch :int = 0
 
 var version :String:
 	get:
-		return "%d.%d.%d" % [major, minor, revision]
+		return "%d.%d.%d" % [major, minor, patch]
 
 ############# REFERENCE ###############
 
