@@ -158,7 +158,7 @@ func saveGameToFile():
 		var chestHex :String= var_to_bytes(chest).hex_encode() # compact string
 		chestDictionary.append( chestHex )
 	
-	gameData["version"] = GlobalRef.version
+	gameData["version"] = GlobalRef.version # general info, not save data
 	gameData["versionEra"] = 1 # 0:alpha, 1:release
 	gameData["planets"] = planetDictionary
 	gameData["chests"] = chestDictionary
