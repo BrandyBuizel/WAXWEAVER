@@ -1,6 +1,7 @@
 extends Node
 
-var longAssString = ""
+const RECIPE_FOLDER = "res://item_resources/crafting/recipies/"
+var longAssString = "" # starts empty, generate on play in editor
 
 func _ready():
 	
@@ -10,15 +11,20 @@ func _ready():
 		# need to run game twice to properly instantiate new recipies
 
 func initializeRecipies():
-	var folder = "res://item_resources/crafting/recipies/"
-	var dir = DirAccess.open(folder)
+	var dir = DirAccess.open(RECIPE_FOLDER)
 	if dir:
+		var file_names: Array[String] = []
 		dir.list_dir_begin()
+
 		var file_name = dir.get_next()
 		while file_name != "": # search through each file in crafting recipies
 			#var r :CraftingRecipe = load( folder + file_name )
-			longAssString += "load(\"" + folder + file_name + "\"),"
+			#longAssString += "load(\"" + folder + file_name + "\"),"
+			file_names.append(file_name)
 			file_name = dir.get_next()
+		file_names.sort() # makes Recipies.gd consistent
+		for recipe_file in file_names:
+			longAssString += "\tload(RECIPE_FOLDER + \"" + recipe_file + "\"),\n"
 	else:
 		print("An error occurred when trying to access the path.")
 	
@@ -28,9 +34,9 @@ func getRecipe(id:int) -> CraftingRecipe:
 	return Recipies.recipies[id]
 
 func createScript():
-	var text = "extends Node\n"+"var recipies :Array[CraftingRecipe]=["+longAssString+"]"
+	var text = "extends Node\nconst RECIPE_FOLDER = \"" + RECIPE_FOLDER + "\"\nvar recipies :Array[CraftingRecipe]= [ # sorted recipe list\n"+longAssString+"]"
 	
-	text += "\n\n\n"
+	text += "\n\n"
 	text += "func _ready():\n"
 	text += "\tvar i:int=0\n"
 	text += "\tfor r in recipies:\n"
