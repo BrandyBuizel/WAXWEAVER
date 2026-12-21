@@ -27,19 +27,25 @@ var worldTypeSet :int = 0
 
 @onready var mouseIcon: Sprite2D = get_node_or_null("MouseIcon") as Sprite2D
 
-const TEXTURE_PACKER_SCENE = preload("res://texture_packer/texture_packer.tscn")
+#const TEXTURE_PACKER_SCENE = preload("res://texture_packer/texture_packer.tscn")
 
 var _system_cursor_fallback_active := false
 
 func _ready():
-	$mainButtons/buttons/textures.visible = not OS.has_feature("web")
-	var hasCustomCursor := _has_cursor_texture(mouseIcon)
-	if hasCustomCursor:
-		Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
-	else:
-		_use_system_cursor_fallback(mouseIcon)
-	if is_instance_valid(mouseIcon):
-		mouseIcon.visible = hasCustomCursor
+	#$mainButtons/buttons/textures.visible = not OS.has_feature("web")
+	#var hasCustomCursor := _has_cursor_texture(mouseIcon)
+	#if hasCustomCursor:
+		#Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
+	#else:
+		#_use_system_cursor_fallback(mouseIcon)
+	#if is_instance_valid(mouseIcon):
+		#mouseIcon.visible = hasCustomCursor
+	
+	var useNativeCursor = mouseIcon == null
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE if useNativeCursor else Input.MOUSE_MODE_HIDDEN)
+	if mouseIcon != null:
+		mouseIcon.visible = !useNativeCursor
+	
 	$mainButtons/versionLabel.text = "v1." + str( GlobalRef.version )
 	SoundManager.deleteMusicNode()
 	SoundManager.randomMusicTick = 170

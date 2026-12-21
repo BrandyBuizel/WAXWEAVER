@@ -348,6 +348,17 @@ func normalMovement(delta):
 	if GlobalRef.chatIsOpen:
 		dir = 0
 	
+	var newVel = velocity.rotated(-rotSource)
+	
+	if Options.options["autoJump"]:
+		AJupd(dir)
+		if $FloorAngles/FloorCastAJ.is_colliding() and not $FloorAngles/FrontAJRev.is_colliding():
+			if $FloorAngles/FrontAJ2.is_colliding() and $FloorAngles/FrontAJ.is_colliding():
+				newVel.y = -120
+			elif $FloorAngles/FrontAJ.is_colliding():
+				#print("ass1")
+				newVel.y = -130
+	
 	var speedAdd :float= 0.0
 	match floorDetector.getFloorTile():
 		105:
@@ -355,7 +366,6 @@ func normalMovement(delta):
 		106:
 			speedAdd = -GlobalRef.conveyorspeed
 	
-	var newVel = velocity.rotated(-rotSource)
 	if beingKnockedback:
 		newVel.x = lerp(newVel.x, (dir * speed) + speedAdd, 1.0-pow(2.0,(-delta/0.4562))) # make framerate independent
 	else:
@@ -432,7 +442,18 @@ func normalMovement(delta):
 	if is_on_floor(): # prevents fall damage corner bug
 		airTime -= delta
 		airTime = max(airTime,0.0)
+
+func AJupd(dir):
+	$FloorAngles/FrontAJ.force_raycast_update()
+	$FloorAngles/FrontAJ2.force_raycast_update()
+	$FloorAngles/FrontAJRev.force_raycast_update()
+	$FloorAngles/FloorCastAJ.force_raycast_update()
 	
+	$FloorAngles/FrontAJ.target_position.x=12*dir
+	$FloorAngles/FrontAJ2.target_position.x=12*dir
+	$FloorAngles/FrontAJRev.target_position.x=12*dir
+	$FloorAngles/FloorCastAJ.target_position.x=2*dir
+
 func WATERJUMPCAMERALETSGO(body,vel,rot,onFloor,delta):
 	# uses world to alter velocity
 	if !is_instance_valid(body):
