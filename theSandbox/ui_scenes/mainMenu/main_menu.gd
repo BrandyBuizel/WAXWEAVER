@@ -45,7 +45,8 @@ func _ready():
 	if mouseIcon != null:
 		mouseIcon.visible = !useNativeCursor
 	
-	$mainButtons/versionLabel.text = "v1." + str( GlobalRef.version )
+	$mainButtons/versionLabel.text = "v" + str(GlobalRef.version)
+
 	SoundManager.deleteMusicNode()
 	SoundManager.randomMusicTick = 170
 	
