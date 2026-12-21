@@ -1,14 +1,15 @@
 
-#Ignore godot c++ repository
+# Ignore godot c++ repository
 godot-cpp/
+#gdextension_interface.json
+#gdextension_interface.h
 
-#Ignore .godot folder
+# Ignore .godot folder
 theSandbox/.godot
 .DS_Store
 /builds
 /.vscode
 
-#Ignore godot-cpp build files
-gdextension_interface.json
+# Ignore godot-cpp build files
 .sconsign.dblite
 src/*.os
