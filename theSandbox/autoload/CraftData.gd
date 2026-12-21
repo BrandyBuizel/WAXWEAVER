@@ -34,7 +34,7 @@ func getRecipe(id:int) -> CraftingRecipe:
 	return Recipies.recipies[id]
 
 func createScript():
-	var text = "extends Node\nconst RECIPE_FOLDER = \"" + RECIPE_FOLDER + "\"\nvar recipies :Array[CraftingRecipe]= [ # sorted recipe list\n"+longAssString+"]"
+	var text = "extends Node\n\nconst RECIPE_FOLDER = \"" + RECIPE_FOLDER + "\"\n\nvar recipies :Array[CraftingRecipe]= [ # sorted recipe list\n"+longAssString+"]"
 	
 	text += "\n\n"
 	text += "func _ready():\n"
