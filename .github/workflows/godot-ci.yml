@@ -75,7 +75,7 @@ jobs:
             export LINUX_CXX=aarch64-linux-gnu-g++
           fi
           scons platform=linux target=template_release arch="$ARCHITECTURE" \
-            custom_api_file=godot-cpp/gdextension/extension_api.json
+            custom_api_file=godot-cpp/gdextension/extension_api-4-7.json
           EXTENSION="theSandbox/bin/libgdexample.linux.template_release.${ARCHITECTURE}.so"
           test -f "$EXTENSION"
           case "$ARCHITECTURE" in
@@ -153,7 +153,10 @@ jobs:
           mkdir -v -p builds/mac
           EXPORT_DIR="$(readlink -f builds)"
           cd $PROJECT_PATH
-          godot --headless --verbose --export-release "macOS" "$EXPORT_DIR/mac/$EXPORT_NAME.zip"
+          MAC_ARCHIVE="$EXPORT_DIR/mac/$EXPORT_NAME.zip"
+          godot --headless --verbose --export-release "macOS" "$MAC_ARCHIVE"
+          unzip -q "$MAC_ARCHIVE" -d "$EXPORT_DIR/mac"
+          rm "$MAC_ARCHIVE"
       - name: Upload Artifact
         uses: actions/upload-artifact@v4
         with:

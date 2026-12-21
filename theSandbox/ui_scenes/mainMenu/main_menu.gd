@@ -27,7 +27,6 @@ var worldTypeSet :int = 0
 
 @onready var mouseIcon: Sprite2D = get_node_or_null("MouseIcon") as Sprite2D
 
-#const TEXTURE_PACKER_SCENE = preload("res://texture_packer/texture_packer.tscn")
 
 var _system_cursor_fallback_active := false
 

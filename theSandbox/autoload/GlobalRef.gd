@@ -1,7 +1,11 @@
 extends Node
 
 ########### GAME INFO #################
-var version :float = 3.2
+var version :float = 4.0
+
+var major :int = 1
+var minor :int = 4
+var revision :int = 0
 
 ############# REFERENCE ###############
 

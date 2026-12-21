@@ -504,6 +504,8 @@ func clearHandSlot():
 	inventory[49] = [-1,-1]
 
 func _unhandled_input(event):
+	if GlobalRef.player == null:
+		return
 	if event.is_action_pressed("mouse_right"):
 		if GlobalRef.player == null:
 			return
