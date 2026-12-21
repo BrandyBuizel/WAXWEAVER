@@ -42,7 +42,7 @@ jobs:
           mkdir -v -p builds/windows
           EXPORT_DIR="$(readlink -f builds)"
           cd $PROJECT_PATH
-          godot --headless --verbose --export-release "Windows Desktop" "$EXPORT_DIR/windows/community/$EXPORT_NAME.exe"
+          godot --headless --verbose --export-release "Windows Desktop" "$EXPORT_DIR/windows/$EXPORT_NAME.exe"
       - name: Upload Artifact
         uses: actions/upload-artifact@v4
         with:
@@ -97,7 +97,7 @@ jobs:
           mkdir -v -p "builds/linux/${{ matrix.architecture }}"
           EXPORT_DIR="$(readlink -f builds)"
           cd $PROJECT_PATH
-          godot --headless --verbose --export-release "${{ matrix.preset }}" "$EXPORT_DIR/linux/${{ matrix.architecture }}/community/$EXPORT_NAME.${{ matrix.architecture }}"
+          godot --headless --verbose --export-release "${{ matrix.preset }}" "$EXPORT_DIR/linux/${{ matrix.architecture }}/$EXPORT_NAME.${{ matrix.architecture }}"
       - name: Upload Artifact
         uses: actions/upload-artifact@v4
         with:
@@ -125,7 +125,7 @@ jobs:
           mkdir -v -p builds/web
           EXPORT_DIR="$(readlink -f builds)"
           cd $PROJECT_PATH
-          godot --headless --verbose --export-release "Web" "$EXPORT_DIR/web/community/index.html"
+          godot --headless --verbose --export-release "Web" "$EXPORT_DIR/web/index.html"
       - name: Upload Artifact
         uses: actions/upload-artifact@v4
         with:
