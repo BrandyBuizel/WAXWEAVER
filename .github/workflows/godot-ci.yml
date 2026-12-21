@@ -142,7 +142,7 @@ jobs:
 
   build-mac-extension:
     name: Install macOS Build Tools
-    runs-on: macos-26
+    runs-on: macos-15
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -179,7 +179,7 @@ jobs:
         with:
           name: mac-extension
           path: builds/mac-extension
-      - name: Install macOS extension
+      - name: Install macOS Extension
         run: tar -xzf builds/mac-extension/builds-mac-extension.tar.gz -C "$PROJECT_PATH/bin"
       - name: Setup
         run: |
@@ -192,36 +192,10 @@ jobs:
           mkdir -v -p builds/mac
           EXPORT_DIR="$(readlink -f builds)"
           cd $PROJECT_PATH
-          MAC_ARCHIVE="$EXPORT_DIR/mac/mac.zip"
+          MAC_ARCHIVE="$EXPORT_DIR/mac.zip"
           godot --headless --verbose --export-release "macOS" "$MAC_ARCHIVE"
-      - name: Upload raw Mac export
-        uses: actions/upload-artifact@v4
-        with:
-          name: mac-godot-export
-          path: builds/mac/mac.zip
-          retention-days: 1
-
-  # Extra Step! Repackage macOS Export so bundle metadata survives
-  package-mac:
-    name: Package macOS Export
-    needs: export-mac
-    runs-on: macos-26
-    steps:
-      - name: Download Raw macOS Export
-        uses: actions/download-artifact@v4
-        with:
-          name: mac-godot-export
-          path: ${{ runner.temp }}/mac-export
-      - name: Repackage macOS .app with ditto
-        run: |
-          mkdir -p "$RUNNER_TEMP/mac-unpacked"
-          ditto -x -k "$RUNNER_TEMP/mac-export/mac.zip" "$RUNNER_TEMP/mac-unpacked"
-          APP_PATH="$(find "$RUNNER_TEMP/mac-unpacked" -maxdepth 1 -type d -name '*.app' -print -quit)"
-          test -n "$APP_PATH"
-          ditto -c -k --sequesterRsrc --keepParent "$APP_PATH" "$RUNNER_TEMP/mac.zip"
-          unzip -t "$RUNNER_TEMP/mac.zip"
-      - name: Upload macOS Artifact # macOS is such a bitch to package
+      - name: Upload Artifact
         uses: actions/upload-artifact@v4
         with:
           name: mac
-          path: ${{ runner.temp }}/mac.zip
+          path: builds/mac.zip
