@@ -35,7 +35,7 @@ jobs:
           scons platform=windows target=template_release arch=x86_64 \
             custom_api_file=extension_api.json
           test -f theSandbox/bin/libgdexample.windows.template_release.x86_64.dll
-      - name: Import project
+      - name: Import Project
         run: godot --headless --editor --path "$PROJECT_PATH" --quit
       - name: Windows Build
         run: |
@@ -142,7 +142,7 @@ jobs:
         run: |
           mkdir -v -p ~/.local/share/godot/export_templates/
           mv /root/.local/share/godot/export_templates/${GODOT_VERSION}.stable ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
-      - name: Import project
+      - name: Import Project
         run: godot --headless --editor --path "$PROJECT_PATH" --quit
       - name: Mac Build
         run: |
@@ -170,7 +170,7 @@ jobs:
         run: |
           mkdir -v -p ~/.local/share/godot/export_templates/
           mv /root/.local/share/godot/export_templates/${GODOT_VERSION}.stable ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
-      - name: Import project
+      - name: Import Project
         run: godot --headless --editor --path "$PROJECT_PATH" --quit
       - name: Web Build
         run: |
