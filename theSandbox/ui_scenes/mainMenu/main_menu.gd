@@ -40,7 +40,7 @@ func _ready():
 		_use_system_cursor_fallback(mouseIcon)
 	if is_instance_valid(mouseIcon):
 		mouseIcon.visible = hasCustomCursor
-	$mainButtons/versionLabel.text = "v1." + str( GlobalRef.version )
+	$mainButtons/versionLabel.text = "v" + str( GlobalRef.version )
 	SoundManager.deleteMusicNode()
 	SoundManager.randomMusicTick = 170
 	
