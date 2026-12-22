@@ -1,5 +1,4 @@
 extends Node2D
-
 @onready var sfxSlider = $ScrollContainer/g/buttons/sfxslider/sfxslide
 @onready var musicSlider = $ScrollContainer/g/buttons/musicslider/musslide
 @onready var ambientSlider = $ScrollContainer/g/buttons/ambientslider/ambslide
@@ -15,7 +14,7 @@ func loadOptions():
 	musicSlider.value = Options.options["musicVolume"]
 	ambientSlider.value = Options.options["ambientVolume"]
 	rotationSlider.value = int(Options.options["cameraRotationOverwrite"] * 100.0)
-	
+	setAjText()
 	setShadowText()
 	setAutosaveText()
 	
@@ -28,7 +27,18 @@ func loadOptions():
 	
 	#await get_tree().create_timer(2.0).timeout
 	changevsynctext()
-	
+
+func _on_aj_pressed():
+	Options.options["autoJump"] = !Options.options["autoJump"]
+	Options.applyOptions()
+	setAjText()
+
+func setAjText():
+	if Options.options["autoJump"]:
+		$ScrollContainer/g/buttons/autoJump.buttonText = "auto jump: true"
+	else:
+		$ScrollContainer/g/buttons/autoJump.buttonText = "auto jump: false"
+
 func _on_dropshadow_pressed():
 	Options.options["showShadow"] = !Options.options["showShadow"]
 	Options.applyOptions()

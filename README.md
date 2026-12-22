@@ -1,4 +1,5 @@
 # WAXWEAVER [community edition]
+
 ![waxweaver](https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3599070/extras/444bcc1631004be78059731eb4e44089.avif?t=1766893565)
 
 ## Table of Contents
@@ -10,6 +11,8 @@
 *Feel free to ask questions in our community **[Discord Server](https://discord.gg/ZpERRbpwrP)** <3*
 
 ## How to Build
+
+[![godot-ci export](https://github.com/BrandyBuizel/WAXWEAVER/actions/workflows/godot-ci.yml/badge.svg?branch=main)](https://github.com/BrandyBuizel/WAXWEAVER/actions/workflows/godot-ci.yml)
 
 open terminal in the `waxweaver` folder and type in the following commands in order:
 
@@ -26,9 +29,12 @@ git submodule update --init
 * web: `scons platform=web api_version=4.7`
 
 ### GET EXTENSION API:
-[./godot-cpp/gdextension/README.md](./godot-cpp/gdextension/README.md) is the magic file to export your "`custom_api_file`"
+[./godot-cpp/gdextension/README.md](./godot-cpp/gdextension/README.md) is the magic file to export your "`custom_api_file.json`"
 
-`scons target=template_release custom_api_file=godot-cpp/gdextension/extension_api-4-7.json`
+```bash
+godot --dump-extension-api --dump-gdextension-interface-json
+scons target=template_release custom_api_file=extension_api.json
+```
 
 #### For Windows:
 

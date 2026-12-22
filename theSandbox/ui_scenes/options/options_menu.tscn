@@ -1,6 +1,6 @@
-[gd_scene load_steps=14 format=3 uid="uid://crkseldnn7m4"]
+[gd_scene format=3 uid="uid://crkseldnn7m4"]
 
-[ext_resource type="Script" path="res://ui_scenes/options/options_menu.gd" id="1_6t7st"]
+[ext_resource type="Script" uid="uid://dificdpev4tiu" path="res://ui_scenes/options/options_menu.gd" id="1_6t7st"]
 [ext_resource type="Texture2D" uid="uid://csibj827o7h0h" path="res://ui_scenes/mainMenu/saveSlot/rect.png" id="1_hp6kx"]
 [ext_resource type="PackedScene" uid="uid://d0j06gpiq8jxo" path="res://ui_scenes/mainMenu/textbutton/text_button.tscn" id="2_6rvf4"]
 [ext_resource type="Texture2D" uid="uid://dlexgb4yfmn38" path="res://items/food/birdMeat.png" id="4_p3wdg"]
@@ -89,10 +89,10 @@ corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 anti_aliasing = false
 
-[node name="optionsMenu" type="Node2D"]
+[node name="optionsMenu" type="Node2D" unique_id=584891545]
 script = ExtResource("1_6t7st")
 
-[node name="NinePatchRect" type="NinePatchRect" parent="."]
+[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=223431051]
 offset_left = 5.0
 offset_top = 5.0
 offset_right = 197.0
@@ -104,7 +104,7 @@ patch_margin_top = 8
 patch_margin_right = 8
 patch_margin_bottom = 8
 
-[node name="title" type="Label" parent="."]
+[node name="title" type="Label" parent="." unique_id=44253342]
 offset_left = 9.0
 offset_top = 11.0
 offset_right = 189.0
@@ -113,14 +113,14 @@ text = "options"
 label_settings = SubResource("LabelSettings_21cv2")
 horizontal_alignment = 1
 
-[node name="done" parent="." instance=ExtResource("2_6rvf4")]
+[node name="done" parent="." unique_id=1648056799 instance=ExtResource("2_6rvf4")]
 offset_left = 170.0
 offset_top = 267.0
 offset_right = 186.0
 offset_bottom = 284.0
 buttonText = "OK"
 
-[node name="ScrollContainer" type="ScrollContainer" parent="."]
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=571353725]
 offset_left = 9.0
 offset_top = 49.0
 offset_right = 186.0
@@ -129,45 +129,57 @@ theme = SubResource("Theme_kajlr")
 horizontal_scroll_mode = 0
 vertical_scroll_mode = 2
 
-[node name="g" type="ColorRect" parent="ScrollContainer"]
-custom_minimum_size = Vector2(3, 328.53)
+[node name="g" type="ColorRect" parent="ScrollContainer" unique_id=1371820368]
+custom_minimum_size = Vector2(3, 360.53)
 layout_mode = 2
 mouse_filter = 2
 color = Color(1, 1, 1, 0)
 
-[node name="buttons" type="Node2D" parent="ScrollContainer/g"]
+[node name="buttons" type="Node2D" parent="ScrollContainer/g" unique_id=1161476122]
 
-[node name="dropshadow" parent="ScrollContainer/g/buttons" instance=ExtResource("2_6rvf4")]
-offset_left = 8.0
-offset_top = 175.0
-offset_right = 160.0
-offset_bottom = 192.0
-tooltip_text = "this can help with performance"
-buttonText = "show drop shadow: true"
-
-[node name="autosaving" parent="ScrollContainer/g/buttons" instance=ExtResource("2_6rvf4")]
-offset_left = 8.0
-offset_top = 203.0
-offset_right = 115.0
-offset_bottom = 220.0
-tooltip_text = "saves world every 3 minutes"
-buttonText = "autosaving: true"
-
-[node name="fullscreen" parent="ScrollContainer/g/buttons" instance=ExtResource("2_6rvf4")]
+[node name="fullscreen" parent="ScrollContainer/g/buttons" unique_id=217779398 instance=ExtResource("2_6rvf4")]
 offset_left = 8.0
 offset_top = 148.0
 offset_right = 115.0
 offset_bottom = 165.0
+tooltip_text = "toggle fullscreen"
 buttonText = "toggle fullscreen"
 
-[node name="sfxslider" type="Node2D" parent="ScrollContainer/g/buttons"]
+[node name="dropshadow" parent="ScrollContainer/g/buttons" unique_id=1817439902 instance=ExtResource("2_6rvf4")]
+offset_left = 8.0
+offset_top = 175.0
+offset_right = 160.0
+offset_bottom = 192.0
+tooltip_text = "toggle pixel-wide shadows
+this can help with performance"
+buttonText = "show drop shadow: true"
+
+[node name="autosaving" parent="ScrollContainer/g/buttons" unique_id=620002123 instance=ExtResource("2_6rvf4")]
+offset_left = 8.0
+offset_top = 203.0
+offset_right = 115.0
+offset_bottom = 220.0
+tooltip_text = "toggle autosaving
+auto-saves the world every 3 minutes"
+buttonText = "autosaving: true"
+
+[node name="autoJump" parent="ScrollContainer/g/buttons" unique_id=1357830430 instance=ExtResource("2_6rvf4")]
+offset_left = 8.0
+offset_top = 333.0
+offset_right = 109.0
+offset_bottom = 350.0
+tooltip_text = "toggle auto jump"
+buttonText = "auto jump: true"
+
+[node name="sfxslider" type="Node2D" parent="ScrollContainer/g/buttons" unique_id=390293057]
 position = Vector2(10, 18)
 
-[node name="sfx" parent="ScrollContainer/g/buttons/sfxslider" instance=ExtResource("2_6rvf4")]
+[node name="sfx" parent="ScrollContainer/g/buttons/sfxslider" unique_id=2094621539 instance=ExtResource("2_6rvf4")]
 offset_right = 21.0
+tooltip_text = "sound effects volume"
 buttonText = "sfx"
 
-[node name="sfxslide" type="HSlider" parent="ScrollContainer/g/buttons/sfxslider"]
+[node name="sfxslide" type="HSlider" parent="ScrollContainer/g/buttons/sfxslider" unique_id=1155764394]
 offset_left = -1.0
 offset_top = 16.0
 offset_right = 152.0
@@ -186,7 +198,7 @@ step = 0.01
 value = 1.0
 scrollable = false
 
-[node name="Label" type="Label" parent="ScrollContainer/g/buttons/sfxslider"]
+[node name="Label" type="Label" parent="ScrollContainer/g/buttons/sfxslider" unique_id=2080622516]
 modulate = Color(0.368627, 0.368627, 0.368627, 1)
 offset_left = 85.0
 offset_top = 1.0
@@ -195,14 +207,15 @@ offset_bottom = 17.0
 text = "100"
 horizontal_alignment = 2
 
-[node name="musicslider" type="Node2D" parent="ScrollContainer/g/buttons"]
+[node name="musicslider" type="Node2D" parent="ScrollContainer/g/buttons" unique_id=1854031068]
 position = Vector2(10, 58)
 
-[node name="music" parent="ScrollContainer/g/buttons/musicslider" instance=ExtResource("2_6rvf4")]
+[node name="music" parent="ScrollContainer/g/buttons/musicslider" unique_id=1561830048 instance=ExtResource("2_6rvf4")]
 offset_right = 35.0
+tooltip_text = "music volume"
 buttonText = "music"
 
-[node name="musslide" type="HSlider" parent="ScrollContainer/g/buttons/musicslider"]
+[node name="musslide" type="HSlider" parent="ScrollContainer/g/buttons/musicslider" unique_id=132217245]
 offset_left = -1.0
 offset_top = 16.0
 offset_right = 152.0
@@ -221,7 +234,7 @@ step = 0.01
 value = 1.0
 scrollable = false
 
-[node name="Label" type="Label" parent="ScrollContainer/g/buttons/musicslider"]
+[node name="Label" type="Label" parent="ScrollContainer/g/buttons/musicslider" unique_id=558902867]
 modulate = Color(0.368627, 0.368627, 0.368627, 1)
 offset_left = 85.0
 offset_top = 1.0
@@ -230,14 +243,15 @@ offset_bottom = 17.0
 text = "100"
 horizontal_alignment = 2
 
-[node name="ambientslider" type="Node2D" parent="ScrollContainer/g/buttons"]
+[node name="ambientslider" type="Node2D" parent="ScrollContainer/g/buttons" unique_id=798933022]
 position = Vector2(10, 102)
 
-[node name="ambient" parent="ScrollContainer/g/buttons/ambientslider" instance=ExtResource("2_6rvf4")]
+[node name="ambient" parent="ScrollContainer/g/buttons/ambientslider" unique_id=62831107 instance=ExtResource("2_6rvf4")]
 offset_right = 51.0
+tooltip_text = "ambient volume"
 buttonText = "ambient"
 
-[node name="ambslide" type="HSlider" parent="ScrollContainer/g/buttons/ambientslider"]
+[node name="ambslide" type="HSlider" parent="ScrollContainer/g/buttons/ambientslider" unique_id=1480505922]
 offset_left = -1.0
 offset_top = 16.0
 offset_right = 152.0
@@ -256,7 +270,7 @@ step = 0.01
 value = 1.0
 scrollable = false
 
-[node name="Label" type="Label" parent="ScrollContainer/g/buttons/ambientslider"]
+[node name="Label" type="Label" parent="ScrollContainer/g/buttons/ambientslider" unique_id=1168652870]
 modulate = Color(0.368627, 0.368627, 0.368627, 1)
 offset_left = 85.0
 offset_top = 1.0
@@ -265,14 +279,15 @@ offset_bottom = 17.0
 text = "100"
 horizontal_alignment = 2
 
-[node name="rotateSlider" type="Node2D" parent="ScrollContainer/g/buttons"]
+[node name="rotateSlider" type="Node2D" parent="ScrollContainer/g/buttons" unique_id=694361130]
 position = Vector2(9, 232)
 
-[node name="rotation" parent="ScrollContainer/g/buttons/rotateSlider" instance=ExtResource("2_6rvf4")]
+[node name="rotation" parent="ScrollContainer/g/buttons/rotateSlider" unique_id=2080229863 instance=ExtResource("2_6rvf4")]
 offset_right = 80.0
+tooltip_text = "changes how smooth camera rotates when changing gravity"
 buttonText = "camera ease"
 
-[node name="rotslide" type="HSlider" parent="ScrollContainer/g/buttons/rotateSlider"]
+[node name="rotslide" type="HSlider" parent="ScrollContainer/g/buttons/rotateSlider" unique_id=1540386634]
 offset_left = -1.0
 offset_top = 16.0
 offset_right = 152.0
@@ -289,7 +304,7 @@ theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_3lk7d")
 value = 1.0
 scrollable = false
 
-[node name="Label" type="Label" parent="ScrollContainer/g/buttons/rotateSlider"]
+[node name="Label" type="Label" parent="ScrollContainer/g/buttons/rotateSlider" unique_id=1262845691]
 modulate = Color(0.368627, 0.368627, 0.368627, 1)
 offset_left = 85.0
 offset_top = 1.0
@@ -298,15 +313,16 @@ offset_bottom = 17.0
 text = "normal"
 horizontal_alignment = 2
 
-[node name="maxfps" type="Node2D" parent="ScrollContainer/g/buttons"]
+[node name="maxfps" type="Node2D" parent="ScrollContainer/g/buttons" unique_id=879001801]
 position = Vector2(9, 275)
 
-[node name="maxfps" parent="ScrollContainer/g/buttons/maxfps" instance=ExtResource("2_6rvf4")]
+[node name="maxfps" parent="ScrollContainer/g/buttons/maxfps" unique_id=61329368 instance=ExtResource("2_6rvf4")]
 offset_right = 52.0
-tooltip_text = "experimental. may encounter bugs."
+tooltip_text = "change maximum frames per second
+experimental. may encounter bugs."
 buttonText = "max fps"
 
-[node name="maxfpsslider" type="HSlider" parent="ScrollContainer/g/buttons/maxfps"]
+[node name="maxfpsslider" type="HSlider" parent="ScrollContainer/g/buttons/maxfps" unique_id=1371642395]
 offset_left = -1.0
 offset_top = 16.0
 offset_right = 152.0
@@ -324,7 +340,7 @@ max_value = 300.0
 value = 60.0
 scrollable = false
 
-[node name="maxfpslabel" type="Label" parent="ScrollContainer/g/buttons/maxfps"]
+[node name="maxfpslabel" type="Label" parent="ScrollContainer/g/buttons/maxfps" unique_id=1261143240]
 modulate = Color(0.368627, 0.368627, 0.368627, 1)
 offset_left = 85.0
 offset_top = 1.0
@@ -333,17 +349,19 @@ offset_bottom = 17.0
 text = "60"
 horizontal_alignment = 2
 
-[node name="vsync" parent="ScrollContainer/g/buttons/maxfps" instance=ExtResource("2_6rvf4")]
+[node name="vsync" parent="ScrollContainer/g/buttons/maxfps" unique_id=1681794574 instance=ExtResource("2_6rvf4")]
 offset_left = -1.0
 offset_top = 34.0
 offset_right = 93.0
 offset_bottom = 51.0
+tooltip_text = "toggle vertical synchronization"
 buttonText = "vsync: enabled"
 
 [connection signal="button_down" from="done" to="." method="_on_done_pressed"]
+[connection signal="button_down" from="ScrollContainer/g/buttons/fullscreen" to="." method="_on_fullscreen_pressed"]
 [connection signal="button_down" from="ScrollContainer/g/buttons/dropshadow" to="." method="_on_dropshadow_pressed"]
 [connection signal="button_down" from="ScrollContainer/g/buttons/autosaving" to="." method="_on_autosaving_pressed"]
-[connection signal="button_down" from="ScrollContainer/g/buttons/fullscreen" to="." method="_on_fullscreen_pressed"]
+[connection signal="button_down" from="ScrollContainer/g/buttons/autoJump" to="." method="_on_aj_pressed"]
 [connection signal="button_down" from="ScrollContainer/g/buttons/sfxslider/sfx" to="." method="_on_sfx_pressed"]
 [connection signal="value_changed" from="ScrollContainer/g/buttons/sfxslider/sfxslide" to="." method="_on_sfxslide_value_changed"]
 [connection signal="button_down" from="ScrollContainer/g/buttons/musicslider/music" to="." method="_on_music_pressed"]

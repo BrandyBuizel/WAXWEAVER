@@ -1,11 +1,19 @@
 extends Node
 
 ########### GAME INFO #################
-var version :float = 3.2
+
+var major :int = 1
+var minor :int = 4
+var patch :int = 0
+
+var version :String:
+	get:
+		return "%d.%d.%d" % [major, minor, patch]
 
 ############# REFERENCE ###############
 
 var immortalTiles :Array[int]= [5,63,34,128,113,147]
+
 #######################################
 
 var player : Player = null
