@@ -120,35 +120,36 @@ jobs:
           GODOT_RELEASE="${GODOT_VERSION}-stable"
           GODOT_ARCHIVE="Godot_v${GODOT_VERSION}-stable_macos.universal.zip"
           TEMPLATE_ARCHIVE="Godot_v${GODOT_VERSION}-stable_export_templates.tpz"
+          BASE_URL="https://github.com"
+          REPO_PATH="godotengine/godot/releases/download"
           curl --fail --location --retry 3 \
-            "https://github.com/godotengine/godot/releases/download/${GODOT_RELEASE}/${GODOT_ARCHIVE}" \
+            "${BASE_URL}/${REPO_PATH}/${GODOT_RELEASE}/${GODOT_ARCHIVE}" \
             --output "$RUNNER_TEMP/$GODOT_ARCHIVE"
           curl --fail --location --retry 3 \
-            "https://github.com/godotengine/godot/releases/download/${GODOT_RELEASE}/${TEMPLATE_ARCHIVE}" \
+            "${BASE_URL}/${REPO_PATH}/${GODOT_RELEASE}/${TEMPLATE_ARCHIVE}" \
             --output "$RUNNER_TEMP/$TEMPLATE_ARCHIVE"
           mkdir -p "$RUNNER_TEMP/godot"
           unzip -q "$RUNNER_TEMP/$GODOT_ARCHIVE" -d "$RUNNER_TEMP/godot"
           TEMPLATE_DIR="$HOME/Library/Application Support/Godot/export_templates/${GODOT_VERSION}.stable"
-          mkdir -p "$TEMPLATE_DIR"
-          unzip -q "$RUNNER_TEMP/$TEMPLATE_ARCHIVE" -d "$TEMPLATE_DIR"
-          echo "GODOT_BIN=$RUNNER_TEMP/godot/Godot.app/Contents/MacOS/Godot" >> "$GITHUB_ENV"
-          "$RUNNER_TEMP/godot/Godot.app/Contents/MacOS/Godot" --headless --version
+          mkdir -p "$RUNNER_TEMP/templates_extracted" "$TEMPLATE_DIR"
+          unzip -q "$RUNNER_TEMP/$TEMPLATE_ARCHIVE" -d "$RUNNER_TEMP/templates_extracted"
+          mv "$RUNNER_TEMP/templates_extracted/templates/"* "$TEMPLATE_DIR/"
+          mkdir -p "$RUNNER_TEMP/bin"
+          ln -s "$RUNNER_TEMP/godot/Godot.app/Contents/MacOS/Godot" "$RUNNER_TEMP/bin/godot"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/bin/godot" --headless --version
       - name: Build macOS Extension
         run: |
-          scons platform=macos target=template_release arch=arm64 \
+          scons platform=macos target=template_release arch=universal \
             custom_api_file=extension_api.json
           test -d theSandbox/bin/gdexample.macos.template_release.framework
-      - name: Setup
-        run: |
-          mkdir -v -p ~/.local/share/godot/export_templates/
-          mv /root/.local/share/godot/export_templates/${GODOT_VERSION}.stable ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
       - name: Import Project
         run: godot --headless --editor --path "$PROJECT_PATH" --quit
       - name: Mac Build
         run: |
           mkdir -v -p builds/mac
-          EXPORT_DIR="$(readlink -f builds)"
-          cd $PROJECT_PATH
+          EXPORT_DIR="$PWD/builds"
+          cd "$PROJECT_PATH"
           godot --headless --verbose --export-release "macOS" "$EXPORT_DIR/mac/$EXPORT_NAME.zip"
       - name: Upload Artifact
         uses: actions/upload-artifact@v4
