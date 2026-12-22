@@ -104,42 +104,6 @@ jobs:
           name: linux-${{ matrix.architecture }}
           path: builds/linux/${{ matrix.architecture }}
 
-  export-web:
-    name: Web Export
-    runs-on: ubuntu-24.04 # Use 24.04 with godot 4
-    container:
-      image: barichello/godot-ci:4.7
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          lfs: true
-      - name: Setup
-        run: |
-          mkdir -v -p ~/.local/share/godot/export_templates/
-          mv /root/.local/share/godot/export_templates/${GODOT_VERSION}.stable ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
-      - name: Import project
-        run: godot --headless --editor --path "$PROJECT_PATH" --quit
-      - name: Web Build
-        run: |
-          mkdir -v -p builds/web
-          EXPORT_DIR="$(readlink -f builds)"
-          cd $PROJECT_PATH
-          godot --headless --verbose --export-release "Web" "$EXPORT_DIR/web/index.html"
-      - name: Upload Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: web
-          path: builds/web
-      - name: Install rsync 📚
-        run: |
-          apt-get update && apt-get install -y rsync
-      - name: Deploy to GitHub Pages 🚀
-        uses: JamesIves/github-pages-deploy-action@releases/v4
-        with:
-          branch: builds # The branch the action should deploy to.
-          folder: builds/web # The folder the action should deploy.
-
   export-mac:
     name: Mac Export
     runs-on: ubuntu-24.04 # Use 24.04 with godot 4
@@ -150,7 +114,7 @@ jobs:
           lfs: true
           submodules: recursive
       - name: Install SCons
-        run: brew install scons
+        run: apt-get update && apt-get install -y build-essential scons g++-aarch64-linux-gnu
       - name: Install Godot
         run: |
           GODOT_RELEASE="${GODOT_VERSION}-stable"
@@ -188,3 +152,39 @@ jobs:
         with:
           name: mac
           path: builds/mac
+
+  export-web:
+    name: Web Export
+    runs-on: ubuntu-24.04 # Use 24.04 with godot 4
+    container:
+      image: barichello/godot-ci:4.7
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+      - name: Setup
+        run: |
+          mkdir -v -p ~/.local/share/godot/export_templates/
+          mv /root/.local/share/godot/export_templates/${GODOT_VERSION}.stable ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+      - name: Import project
+        run: godot --headless --editor --path "$PROJECT_PATH" --quit
+      - name: Web Build
+        run: |
+          mkdir -v -p builds/web
+          EXPORT_DIR="$(readlink -f builds)"
+          cd $PROJECT_PATH
+          godot --headless --verbose --export-release "Web" "$EXPORT_DIR/web/index.html"
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: web
+          path: builds/web
+      - name: Install rsync 📚
+        run: |
+          apt-get update && apt-get install -y rsync
+      - name: Deploy to GitHub Pages 🚀
+        uses: JamesIves/github-pages-deploy-action@releases/v4
+        with:
+          branch: builds # The branch the action should deploy to.
+          folder: builds/web # The folder the action should deploy.
