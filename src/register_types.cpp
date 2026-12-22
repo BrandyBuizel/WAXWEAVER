@@ -7,8 +7,9 @@
 #include "planetData.h"
 #include "planetGen.h"
 
-//ADD BLOCKS HERE
+// ADD BLOCKS HERE
 #include "block.h"
+
 // We don't necessarily NEED these, it will still work without but it will print ERRORS without them.
 #include "blockAir.h"
 #include "blockCaveAir.h"
@@ -36,7 +37,7 @@ void initialize_example_module(ModuleInitializationLevel p_level) {
 	ClassDB::register_class<PLANETDATA>();
 	ClassDB::register_class<PLANETGEN>();
 
-	//ADD BLOCKS HERE
+	// ADD BLOCKS HERE
 	ClassDB::register_class<BLOCK>();
 	ClassDB::register_class<BLOCKAIR>();
 	ClassDB::register_class<BLOCKCAVEAIR>();
