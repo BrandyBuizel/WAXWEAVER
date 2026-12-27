@@ -87,7 +87,7 @@ func _on_export_button_pressed() -> void:
 	_show_native_file_dialog(
 		DisplayServer.FILE_DIALOG_MODE_SAVE_FILE,
 		"export spritesheet",
-		"spritesheet.png",
+		"spritesheet.png", # default name
 		_on_export_path_selected
 	)
 

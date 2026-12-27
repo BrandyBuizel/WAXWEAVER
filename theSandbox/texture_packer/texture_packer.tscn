@@ -91,9 +91,24 @@ horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
 
-[node name="OpenFolderButton" type="Button" parent="UI/Content" unique_id=1640075545]
+[node name="WorkshopUploader" type="Button" parent="UI/Content" unique_id=1792713047]
 modulate = Color(1.8247963, 1.8247963, 1.8247963, 1)
 custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+text = "upload to steam workshop"
+
+[node name="TwoButtons" type="HBoxContainer" parent="UI/Content" unique_id=171890431]
+layout_mode = 2
+
+[node name="BrowseWorkshop" type="Button" parent="UI/Content/TwoButtons" unique_id=303504148]
+modulate = Color(1.8247963, 1.8247963, 1.8247963, 1)
+custom_minimum_size = Vector2(144, 24)
+layout_mode = 2
+text = "browse workshop"
+
+[node name="OpenFolderButton" type="Button" parent="UI/Content/TwoButtons" unique_id=25911527]
+modulate = Color(1.8247963, 1.8247963, 1.8247963, 1)
+custom_minimum_size = Vector2(144, 24)
 layout_mode = 2
 text = "open textures folder"
 
@@ -120,10 +135,13 @@ buttonText = "OK"
 layer = 200
 
 [node name="MouseIcon" type="Sprite2D" parent="CursorLayer" unique_id=344271193]
+z_index = 1
 texture = ExtResource("2")
 centered = false
 
 [connection signal="pressed" from="UI/Content/ExportButton" to="." method="_on_export_button_pressed"]
 [connection signal="pressed" from="UI/Content/ImportButton" to="." method="_on_import_button_pressed"]
-[connection signal="pressed" from="UI/Content/OpenFolderButton" to="." method="_on_open_folder_button_pressed"]
+[connection signal="pressed" from="UI/Content/WorkshopUploader" to="." method="_on_workshop_uploader_button_pressed"]
+[connection signal="pressed" from="UI/Content/TwoButtons/BrowseWorkshop" to="." method="_on_browse_workshop_button_pressed"]
+[connection signal="pressed" from="UI/Content/TwoButtons/OpenFolderButton" to="." method="_on_open_folder_button_pressed"]
 [connection signal="pressed" from="UI/Content/Footer/CloseButton" to="." method="_on_close_button_pressed"]
