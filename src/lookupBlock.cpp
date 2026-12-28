@@ -205,6 +205,7 @@ LOOKUPBLOCK::LOOKUPBLOCK() {
 }
 
 LOOKUPBLOCK::~LOOKUPBLOCK() {
+	// Add your cleanup here
 }
 
 Dictionary LOOKUPBLOCK::getBlockData(int id){
@@ -232,80 +233,80 @@ Dictionary LOOKUPBLOCK::getBlockData(int id){
 }
 
 bool LOOKUPBLOCK::hasCollision(int id){
-    BLOCK* g = penis[id].ptr();
+    Ref<BLOCK> g = penis[id].ptr();
 
     return g->hasCollision;
 }
 
 bool LOOKUPBLOCK::isGravityRotate(int id){
-    BLOCK* g = penis[id].ptr();
+    Ref<BLOCK> g = penis[id].ptr();
 
     return g->rotateTextureToGravity;
 }
 
 bool LOOKUPBLOCK::isConnectedTexture(int id){
-    BLOCK* g = penis[id].ptr();
+    Ref<BLOCK> g = penis[id].ptr();
 
     return g->connectedTexture;
 }
 
 Ref<Image> LOOKUPBLOCK::getTextureImage(int id){
-    BLOCK* g = penis[id].ptr();
+    Ref<BLOCK> g = penis[id].ptr();
 
     return g->texImage;
 }
 
 
 bool LOOKUPBLOCK::isTextureConnector(int id){
-    BLOCK* g = penis[id].ptr();
+    Ref<BLOCK> g = penis[id].ptr();
 
     return g->connectTexturesToMe;
 }
 
 bool LOOKUPBLOCK::isMultitile(int id){
-    BLOCK* g = penis[id].ptr();
+    Ref<BLOCK> g = penis[id].ptr();
 
     return g->multitile;
 }
 
 bool LOOKUPBLOCK::isAnimated(int id){
-    BLOCK* g = penis[id].ptr();
+    Ref<BLOCK> g = penis[id].ptr();
 
     return g->animated;
 }
 
 double LOOKUPBLOCK::getLightMultiplier(int id){
-    BLOCK* g = penis[id].ptr();
+    Ref<BLOCK> g = penis[id].ptr();
 
     return g->lightMultiplier;
 }
 
 double LOOKUPBLOCK::getLightEmmission(int id){
-    BLOCK* g = penis[id].ptr();
+    Ref<BLOCK> g = penis[id].ptr();
 
     return g->lightEmmission;
 }
 
 bool LOOKUPBLOCK::isTransparent(int id){
-    BLOCK* g = penis[id].ptr();
+    Ref<BLOCK> g = penis[id].ptr();
 
     return g->isTransparent;
 }
 
 int LOOKUPBLOCK::getMiningLevel(int id){
-    BLOCK* g = penis[id].ptr();
+    Ref<BLOCK> g = penis[id].ptr();
 
     return g->miningLevel;
 }
 
 bool LOOKUPBLOCK::isBGImmune(int id){
-    BLOCK* g = penis[id].ptr();
+    Ref<BLOCK> g = penis[id].ptr();
 
     return g->backgroundColorImmune;
 }
 
 bool LOOKUPBLOCK::isOnlyConnectToSelf(int id){
-    BLOCK* g = penis[id].ptr();
+    Ref<BLOCK> g = penis[id].ptr();
 
     return g->connectToSelfOnly;
 }
@@ -333,4 +334,3 @@ Dictionary LOOKUPBLOCK::runOnLoad(int x, int y, PLANETDATA *planet, int dir, int
     return penis[blockID]->onLoad(x,y,planet,dir);
 
 }
-
