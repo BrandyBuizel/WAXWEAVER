@@ -14,4 +14,6 @@ theSandbox/.godot
 .sconsign.dblite
 src/*.os
 build.log
+build_debug.log
+build_release.log
 compile_commands.json

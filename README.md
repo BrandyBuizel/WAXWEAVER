@@ -47,8 +47,8 @@ scons target=template_release custom_api_file=godot-cpp/gdextension/extension_ap
 
 ```bash
 scons api_version=4.7 --clean
-scons api_version=4.7 compiledb=yes generate_bindings=yes target=template_debug
-scons api_version=4.7 compiledb=yes generate_bindings=yes target=template_release
+scons api_version=4.7 compiledb=yes generate_bindings=yes target=template_debug > build_debug.log 2>&1
+scons api_version=4.7 compiledb=yes generate_bindings=yes target=template_release -j1 > build_release.log 2>&1
 ```
 
 ```bash
