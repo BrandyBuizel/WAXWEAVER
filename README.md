@@ -51,10 +51,15 @@ scons api_version=4.7 compiledb=yes generate_bindings=yes target=template_debug
 scons api_version=4.7 compiledb=yes generate_bindings=yes target=template_release
 ```
 
+```bash
+scons api_version=4.7 -j1 > build.log 2>&1
+```
+
 #### For Windows:
 
 ```bash
-scons platform=windows arch=x86_64 target=template_release custom_api_file=extension_api.json
+scons platform=windows arch=x86_64 use_mingw=yes target=template_release custom_api_file=extension_api.json
+
 ```
 
 #### For macOS:

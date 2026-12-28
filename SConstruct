@@ -18,7 +18,7 @@ if env["platform"] == "linux":
 # - CPPDEFINES are for pre-processor defines
 # - LINKFLAGS are for linking flags
 
-# tweak this if you want to use different folders, or more folders, to store your source code in.
+# tweak this if you want to use different folders, or more folders, to store your source code in
 env.Append(CPPPATH=["src/"])
 sources = Glob("src/*.cpp")
 

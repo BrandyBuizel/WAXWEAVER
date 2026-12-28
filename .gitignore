@@ -13,3 +13,5 @@ theSandbox/.godot
 # Ignore godot-cpp build files
 .sconsign.dblite
 src/*.os
+build.log
+compile_commands.json
