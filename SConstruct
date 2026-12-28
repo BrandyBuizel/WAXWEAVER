@@ -3,6 +3,7 @@ import os
 import sys
 
 env = SConscript("godot-cpp/SConstruct")
+#localEnv["custom_api_file"] = "extension_api.json"
 
 if env["platform"] == "linux":
     if os.environ.get("LINUX_CC") and os.environ.get("LINUX_CXX"):

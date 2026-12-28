@@ -14,12 +14,15 @@
 
 [![godot-ci export](https://github.com/BrandyBuizel/WAXWEAVER/actions/workflows/godot-ci.yml/badge.svg?branch=main)](https://github.com/BrandyBuizel/WAXWEAVER/actions/workflows/godot-ci.yml)
 
-open terminal in the `waxweaver` folder and type in the following commands in order:
+Open Terminal in the `WAXWEAVER` folder and type the following commands in order:
 
 ```bash
 git submodule add -f -b master https://github.com/godotengine/godot-cpp ./godot-cpp
 git submodule update --init
+git pull --recurse-submodules
 ```
+
+`git clone https://github.com/godotengine/godot-cpp -b master`
 
 **Note that ```scons``` requires [Python](https://www.python.org/downloads/)!**
 
@@ -33,7 +36,19 @@ git submodule update --init
 
 ```bash
 godot --dump-extension-api --dump-gdextension-interface-json
+scons target=template_debug custom_api_file=extension_api.json
 scons target=template_release custom_api_file=extension_api.json
+```
+
+```bash
+scons target=template_debug custom_api_file=godot-cpp/gdextension/extension_api-4-7.json
+scons target=template_release custom_api_file=godot-cpp/gdextension/extension_api-4-7.json
+```
+
+```bash
+scons api_version=4.7 --clean
+scons api_version=4.7 compiledb=yes generate_bindings=yes target=template_debug
+scons api_version=4.7 compiledb=yes generate_bindings=yes target=template_release
 ```
 
 #### For Windows:

@@ -208,7 +208,6 @@ public:
 	Ref<BLOCK> penis[169]; // must be largest id + 1
 
 	LOOKUPBLOCK();
-	~LOOKUPBLOCK();
     Dictionary getBlockData(int id);
 
 

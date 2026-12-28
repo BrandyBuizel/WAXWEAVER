@@ -199,11 +199,10 @@ LOOKUPBLOCK::LOOKUPBLOCK() {
     penis[167] = memnew(BLOCKARMORSTAND);
     penis[168] = memnew(BLOCKPINWHEEL);
     
-}
-
-LOOKUPBLOCK::~LOOKUPBLOCK() {
     for (const Ref<BLOCK> &block : penis) { // i increase automatically !
-        block->setLookUp(this);
+        if (block.is_valid()) {
+            block->setLookUp(this);
+        }
     }
 }
 
